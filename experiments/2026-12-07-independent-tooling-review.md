@@ -35,5 +35,5 @@
   - Probe before the fix: offline mode rejected the published sample report (UTF-8 BOM) with a JSON decode error.
 - Evidence reference (redacted): `tools/smartcast_monitor.py`, `tests/test_smartcast_monitor.py`, `tools/firmware_entropy.py`, `tests/test_firmware_entropy.py`, `data/public/smartcast-monitor.sample.json`; synthetic fixtures only.
 - Confidence: Confirmed for the synthetic/loopback cases exercised. This is not a hardware test and not a live-target test.
-- Limitations: no live target contact; no real SmartCast response was parsed; the fixes are branch-level and await integration review. The review covered the four offline tools listed, not the firmware container contents or toolchain beyond them.
-- Follow-up or stop reason: the integration owner decides whether to adopt the branch and how to handle R-5, R-6 and R-7. No live behavior, firmware claim or vulnerability claim is made here.
+- Limitations: no live target contact; no real SmartCast response was parsed; the fixes were verified and integrated into main on 2026-12-07. The review covered the four offline tools listed, not the firmware container contents or toolchain beyond them.
+- Follow-up or stop reason: the review was adopted and integrated; R-5, R-6 and R-7 remain documented review notes. No live behavior, firmware claim or vulnerability claim is made here.
