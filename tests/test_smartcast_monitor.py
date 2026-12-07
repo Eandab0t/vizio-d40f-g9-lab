@@ -133,6 +133,18 @@ class MonitorUnitTests(unittest.TestCase):
         self.assertEqual(out["SYSTEM_VERSION"], "1.2.3")
         self.assertNotIn("EXTRA_SECRET", json.dumps(out))
 
+    def test_cast_name_validation_r6(self):
+        # valid technical platform build identifier
+        good = {"ITEMS": [{"NAME": "CAST_NAME", "VALUE": "MTK5581-1.3.1127.946.1-b591289-793345a"}]}
+        self.assertEqual(sm.pick_deviceinfo(good)["CAST_NAME"], "MTK5581-1.3.1127.946.1-b591289-793345a")
+        # personalized / unrecognized values are omitted
+        for bad in ["Living Room TV", "My TV", "John's Chromecast", "mtk", "12345", "", "   ", "CAST NAME ONLY", "ABCDEF"]:
+            out = sm.pick_deviceinfo({"ITEMS": [{"NAME": "CAST_NAME", "VALUE": bad}]})
+            self.assertNotIn("CAST_NAME", out, bad)
+        # non-string
+        out = sm.pick_deviceinfo({"ITEMS": [{"NAME": "CAST_NAME", "VALUE": 12345}]})
+        self.assertNotIn("CAST_NAME", out)
+
     def test_compare_versions_baseline(self):
         diff = sm.compare_versions({"SYSTEM_VERSION": "4.600.601.0-8"}, {"SYSTEM_VERSION": "4.600.601.0-7"})
         self.assertEqual(diff["SYSTEM_VERSION"]["baseline"], "4.600.601.0-7")
@@ -234,9 +246,11 @@ class MonitorUnitTests(unittest.TestCase):
         self.assertEqual(s["success_count"], 2)
         self.assertEqual(s["failure_count"], 1)
         self.assertEqual(s["errors"], {"TimeoutError": 1})
-        self.assertEqual(s["latency_ms"]["min"], 10)
-        self.assertEqual(s["latency_ms"]["median"], 20)
-        self.assertEqual(s["latency_ms"]["max"], 30)
+        # R-5: success latency stats are separate from failure durations
+        self.assertEqual(s["success_latency_ms"], {"min": 10.0, "median": 15.0, "max": 20.0})
+        self.assertEqual(s["failure_duration_ms"], {"min": 30.0, "median": 30.0, "max": 30.0})
+        # compatibility alias reports successful requests only
+        self.assertEqual(s["latency_ms"], {"min": 10.0, "median": 15.0, "max": 20.0})
 
     def test_offline_cli_parses_fixture_files(self):
         with tempfile.TemporaryDirectory() as td:

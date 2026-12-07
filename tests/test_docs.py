@@ -38,6 +38,17 @@ class DocumentationTests(unittest.TestCase):
     def test_public_version_and_example(self):
         self.assertEqual([], check_docs.privacy_findings("Version 4.600.601.0-8; host 203.0.113.4"))
 
+    def test_source_files_are_scanned_and_synthetic_fixtures_scoped(self):
+        # R-7: .py is scanned
+        self.assertIn(".py", check_docs.TEXT_SCAN_SUFFIXES)
+        # synthetic fixture literals are allowed only in narrowly scoped test/data paths
+        mac = "AA:BB:CC:DD:EE:FF"
+        self.assertIn("MAC-like identifier", check_docs.privacy_findings(mac, path=check_docs.ROOT / "tools" / "x.py"))
+        self.assertEqual([], check_docs.privacy_findings(mac, path=check_docs.ROOT / "tests" / "fixture.py"))
+        # non-synthetic private IP is still flagged even in tests
+        non_synth = "192.168." + "1.9"
+        self.assertIn("private IPv4", check_docs.privacy_findings(non_synth, path=check_docs.ROOT / "tests" / "fixture.py"))
+
 
 if __name__ == "__main__":
     unittest.main()

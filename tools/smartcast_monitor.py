@@ -41,6 +41,9 @@ DEVICEINFO_ALLOW = {
     "RELEASE_VERSION",
     "YEAR",
 }
+
+# CAST_NAME should be a technical platform/build identifier, not a personalized label.
+CAST_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{2,127}$")
 EUREKA_ALLOW = {
     "build_version",
     "cast_build_revision",
@@ -85,6 +88,12 @@ def sanitize_value(value: Any, *, max_len: int = 256) -> Any:
             cleaned = cleaned[:max_len]
         return cleaned
     return None
+
+
+def is_valid_cast_name(value: Any) -> bool:
+    if not isinstance(value, str):
+        return False
+    return bool(CAST_NAME_RE.match(value)) and any(ch.isdigit() for ch in value) and any(ch in ".-_" for ch in value)
 
 
 def _is_http_url(url: str) -> bool:
@@ -145,10 +154,14 @@ def pick_deviceinfo(data: dict[str, Any]) -> dict[str, Any]:
             for k, v in value.items():
                 if k in DEVICEINFO_ALLOW and k not in out:
                     sv = sanitize_value(v)
+                    if k == "CAST_NAME" and not is_valid_cast_name(sv):
+                        continue
                     if sv is not None or isinstance(v, (bool, type(None))):
                         out[k] = sv
             return
         sv = sanitize_value(value)
+        if name == "CAST_NAME" and not is_valid_cast_name(sv):
+            return
         if sv is not None or isinstance(value, (bool, type(None))):
             out[name] = sv
 
@@ -239,28 +252,42 @@ def _endpoint_result(*, name: str, url: str, timeout: float, insecure_tls: bool,
     return {"status": "ok", "error": None, "latency_ms": ms, "fields": fields, "missing_fields": _missing_fields(fields, allow)}
 
 
+def _latency_stats(values: list[float]) -> dict[str, float] | None:
+    if not values:
+        return None
+    ordered = sorted(values)
+    mid = len(ordered) // 2
+    median = ordered[mid] if len(ordered) % 2 == 1 else round((ordered[mid - 1] + ordered[mid]) / 2, 2)
+    return {"min": ordered[0], "median": median, "max": ordered[-1]}
+
+
 def summarize_samples(samples: list[dict[str, Any]], endpoint: str) -> dict[str, Any]:
-    latencies = [s[endpoint]["latency_ms"] for s in samples if endpoint in s and isinstance(s[endpoint].get("latency_ms"), (int, float))]
-    ok = sum(1 for s in samples if s.get(endpoint, {}).get("status") == "ok")
+    success_latencies: list[float] = []
+    failure_durations: list[float] = []
     errors: dict[str, int] = {}
     for s in samples:
-        err = s.get(endpoint, {}).get("error")
-        if err:
-            errors[err] = errors.get(err, 0) + 1
-    out: dict[str, Any] = {
+        ep = s.get(endpoint, {})
+        ms = ep.get("latency_ms")
+        if ep.get("status") == "ok":
+            if isinstance(ms, (int, float)):
+                success_latencies.append(float(ms))
+        else:
+            if isinstance(ms, (int, float)):
+                failure_durations.append(float(ms))
+            err = ep.get("error")
+            if err:
+                errors[err] = errors.get(err, 0) + 1
+    ok = len(success_latencies)
+    failed = sum(1 for s in samples if s.get(endpoint, {}).get("status") != "ok")
+    return {
         "samples": len(samples),
         "success_count": ok,
-        "failure_count": len(samples) - ok,
+        "failure_count": failed,
         "errors": errors,
+        "success_latency_ms": _latency_stats(success_latencies),
+        "failure_duration_ms": _latency_stats(failure_durations),
+        "latency_ms": _latency_stats(success_latencies),  # compatibility alias (successful requests only)
     }
-    if latencies:
-        ordered = sorted(latencies)
-        mid = len(ordered) // 2
-        median = ordered[mid] if len(ordered) % 2 == 1 else round((ordered[mid - 1] + ordered[mid]) / 2, 2)
-        out["latency_ms"] = {"min": ordered[0], "median": median, "max": ordered[-1]}
-    else:
-        out["latency_ms"] = None
-    return out
 
 
 def fetch_target(host: str, *, timeout: float, insecure_tls: bool = False, baseline: dict[str, Any] | None = None) -> dict[str, Any]:
