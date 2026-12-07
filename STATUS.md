@@ -1,6 +1,6 @@
 ﻿# Project status
 
-Last reconciled: 2026-12-07 (phase 4 independent tooling review integrated).
+Last reconciled: 2026-12-07 (phase 5 platform-support evaluation).
 
 ## Confirmed
 - Target: Vizio D40f-G9, mainboard TP.MT5581.PB761, MediaTek MT5581/MTK5581P family (exact board identity confirmed by owner-observed physical power-off/power-on correlation with the SmartCast device disappearing and returning; same device identity returned with fresh uptime).
@@ -30,7 +30,7 @@ The owner reports a USB flash drive is physically connected. Enumeration, mount,
 - Exact CPU core/clock, RAM, eMMC capacity, kernel version, userspace ABI/libc, filesystem layout, and USB controller/enumeration details unknown (not exposed by SmartCast APIs; no shell).
 - DEBUG connector protocol, pinout, voltage, and baud unknown (visually labeled `DEBUG` only).
 - CVE-2021-27944 / ViziOwn (MT5581VHBJ) applicability to this exact D40f-G9 firmware is **unverified** (same SCPL API family exists; CVE-listed models/firmwares differ). No exploit/auth-bypass/command-injection test executed or authorized.
-- No exact-board Linux port/device tree / no Vizio public MT5581 OSS source package found.
+- No exact-board Linux port/device tree: no MT5581/MTK5581 DTB target in Linux mainline (arm/arm64) or U-Boot at the recorded revisions (L-004), and no Vizio public MT5581 OSS source package found. A new port with device tree, drivers and boot chain would be required.
 - No documented USB boot-to-Linux or USB shell mode for this model.
 - D40f-G9 exact supported codec/container/bitrate matrix not fully published in cited manual pages (examples only: .mp3/.jpg).
 

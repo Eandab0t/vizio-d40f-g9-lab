@@ -8,6 +8,7 @@
 | **P65-F1 (6.0.31.4-2) / E50x-E1 (10.0.31.4-2)** | CVE-2021-27944 (MITRE) / L9 advisory | Older specific SmartCast unauth file-upload -> OS command execution examples | Not target model/firmware; service-family relevance only |
 | **onn. 65S4V4 / W4K65M-1030** | smartcast-backdoor research | Newer VIZIO OS/SmartCast research on different hardware | Not compatible evidence |
 | **Vizio OSS 5583/5586/5691/5693/5695/NT72690** | opensource-vizio GitHub API enumeration (2026-12-07) | Public source package structure for other chipsets | **No MT5581 package found**; nearest-family reference only |
+| **Linux mainline / U-Boot** | Linux master `13781efe819f`, U-Boot master `ece349ade297` DTS Makefiles (2026-12-07) | No MT5581/MTK5581 DTB target; the SoC is not mainlined | **No mainline base**; exact-platform Linux requires a port with DTS, drivers and boot chain |
 
 ## Rules
 

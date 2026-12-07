@@ -62,3 +62,9 @@ See the [baseline report](../experiments/2026-12-07-baseline.md) for the consoli
 | ID | Finding | Evidence basis | Confidence | Limitation |
 |---|---|---|---|---|
 | E-027 | Public SmartCast client source reviewed shows no USB/storage/media enumeration field or endpoint | get-air/vizio source (`Protocol.ts`, `Client.ts`, `Schemas.ts`, `Remote.ts`, fetched 2026-12-07) | Confirmed for reviewed snapshot | Not proof firmware lacks USB-state field; U-003 live read-only check still blocked by safety gate |
+
+## 2026-12-07 Linux platform support check
+
+| ID | Finding | Evidence basis | Confidence | Limitation |
+|---|---|---|---|---|
+| E-028 | No MT5581/MTK5581 device-tree target exists in Linux mainline (arm/arm64 Mediatek) or U-Boot as of the recorded revisions; exact-platform Linux would require a new port | Linux master `13781efe819f` (2026-12-07) and U-Boot master `ece349ade297` (2026-07-06) Makefile inspection; [Linux platform support check](../experiments/2026-12-07-linux-platform-support-check.md) | Confirmed for reviewed branches | Name-based search; no vendor kernel source; no hardware ABI measurement |
