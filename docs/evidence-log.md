@@ -56,3 +56,9 @@ See the [baseline report](../experiments/2026-12-07-baseline.md) for the consoli
 | ID | Finding | Evidence basis | Confidence | Limitation |
 |---|---|---|---|---|
 | E-026 | Public-source component identification is inconclusive: a limited FCC index search did not locate a filing from the model/board identifiers, and public board photographs show the SoC under a heatsink with no visible RAM/eMMC markings | Public FCC equipment-authorization indexes and public replacement-part listings reviewed 2026-12-07; [public hardware source review](../experiments/2026-12-07-public-hardware-source-review.md) | Inconclusive (limited search; photographs not of the specimen) | Not exhaustive; label FCC ID unavailable; no disassembly or heatsink removal attempted |
+
+## 2026-12-07 offline USB metadata prep
+
+| ID | Finding | Evidence basis | Confidence | Limitation |
+|---|---|---|---|---|
+| E-027 | Public SmartCast client source reviewed shows no USB/storage/media enumeration field or endpoint | get-air/vizio source (`Protocol.ts`, `Client.ts`, `Schemas.ts`, `Remote.ts`, fetched 2026-12-07) | Confirmed for reviewed snapshot | Not proof firmware lacks USB-state field; U-003 live read-only check still blocked by safety gate |

@@ -17,6 +17,7 @@ Last reconciled: 2026-12-07 (phase 4 independent tooling review integrated).
 - opensource-vizio GitHub org rechecked 2026-12-07 (API): 20 repos, chipset families 5583/5586/5691/5693/5695/NT72690 only; no MT5581/D40f-G9/MG156 package.
 - Read-only SmartCast monitor tool added (`tools/smartcast_monitor.py`) with offline parsing/safety tests (synthetic fixtures only; no live TV contact).
 - Independent offline tooling review verified and integrated (2026-12-07): monitor response-size flag now enforced, host/timeout validation bounds added, entropy sample capped, BOM-prefixed fixtures parsed, success-only latency statistics, CAST_NAME value validation, source-file privacy scanning; 10 regression tests added (Q-001, Q-002; 48 offline tests total). No live TV contact.
+- Offline review of the public get-air/vizio SmartCast client found no USB/storage/media enumeration field (U-004, E-027); live U-003 remains blocked by the safety/identity gate. A `MEDIA_STATE` playback field exists but was not tested.
 
 ## USB
 The owner reports a USB flash drive is physically connected. Enumeration, mount, media playback, boot, and application execution are **not verified** on this specimen.
