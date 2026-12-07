@@ -1,9 +1,10 @@
-# Tools
+﻿# Tools
 
-`check_docs.py` performs offline Markdown link and privacy-pattern checks. It does not contact the TV or the internet.
+Offline, stdlib-only utilities. No TV/network access unless explicitly stated.
 
-Any future SmartCast monitor must be read-only by default, use a locally configured host, redact identifiers, avoid subnet scans, and never write device settings.
+- `check_docs.py` — validates tracked Markdown links and common privacy-pattern leaks. No TV or internet access.
+- `firmware_manifest.py PATH_TO_LOCAL_ZIP` — computes SHA-256 and lists ZIP member names/sizes without extracting or executing anything. Run only against a locally retained, lawfully obtained archive.
+- `firmware_entropy.py ARCHIVE --member NAME [--sample-bytes N]` — reads a bounded sample from a ZIP member (no extraction to disk) and reports header bytes and Shannon entropy. High entropy is reported as an observation, not proof of encryption.
+- `smartcast_monitor.py` — read-only SmartCast metadata reporter for a single explicitly configured target. Default mode parses saved JSON fixtures offline (`--deviceinfo-json` / `--eureka-json`). Live mode (`--fetch --host <host>`) performs only known read-only GETs (deviceinfo/eureka), uses bounded timeout, rejects redirects, redacts identifiers by allowlist, and never scans, pairs, writes settings, or runs exploit tests.
 
-## Offline firmware manifest
-
-`python tools/firmware_manifest.py PATH_TO_LOCAL_ZIP` computes a SHA-256 digest and lists ZIP member names and sizes without extracting or executing anything. Run against a locally retained, lawfully obtained archive. Output is local research data; review names and metadata before publishing any excerpt. No firmware file is provided or downloaded by this tool.
+Review outputs before publishing; do not commit raw captures, firmware, or identifiers.

@@ -27,3 +27,12 @@ This summarizes recorded specimen observations and offline verification. Private
 For each new finding record: date/time/timezone, exact target firmware, method (read-only/live/offline), source, result, confidence, and limitations. Redact private identifiers before publication.
 
 See the [baseline report](../experiments/2026-12-07-baseline.md) for the consolidated historical record and the [methodology](methodology.md) for future entries.
+
+## 2026-12-07 offline cycle additions
+
+| ID | Finding | Evidence basis | Confidence | Limitation |
+|---|---|---|---|---|
+| E-018 | Local MG156 ZIP manifest recorded (size/SHA-256/members) | `tools/firmware_manifest.py` output on locally retained `71582904638.zip`; see experiment `2026-12-07-firmware-offline-analysis.md` | Confirmed for local copy | Hash not compared to a second independent download in this cycle; vendor package not redistributed |
+| E-019 | MG156 `.utv` bounded header/entropy probe recorded | `tools/firmware_entropy.py` (1 MiB sample, no extraction): header `BDC\tCDB\t...`, entropy 7.999841 bits/byte | Confirmed for sampled bytes | Not proof of encryption/signing; no decryption/extraction |
+| E-020 | opensource-vizio repo index rechecked; no MT5581 package | GitHub API `orgs/opensource-vizio/repos` on 2026-12-07 (20 repos, 5583/5586/5691/5693/5695/NT72690 only) | Confirmed at check time | Future repo additions possible |
+| E-021 | Read-only SmartCast monitor + offline safety tests added | `tools/smartcast_monitor.py`, `tests/test_smartcast_monitor.py` (synthetic fixtures; redirect/malformed/missing/timeout/unavailable/privacy cases) | Confirmed (software simulation) | No live TV test performed |

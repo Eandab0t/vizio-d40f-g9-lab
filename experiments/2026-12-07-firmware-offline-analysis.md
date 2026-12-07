@@ -1,0 +1,21 @@
+﻿# Experiment: F-004/F-005/F-006 �?" Offline MG156 package manifest and bounded container inspection
+
+- Record date / UTC time: 2026-12-07 (UTC date; exact time not recorded)
+- Specimen label: D40F-G9-01 (package associated with this model line via vendor support article)
+- Model, board, firmware: Vizio D40f-G9 / TP.MT5581.PB761; package declares `4.600.601.0-10.utv` (system line 4.600.601.0-10 per vendor support)
+- Test catalog ID: F-004, F-005, F-006
+- Mode: offline
+- Tool and version: `python tools/firmware_manifest.py` (repo commit working tree), `python tools/firmware_entropy.py` (working tree), Python 3.11.9 (local), zipfile/hashlib stdlib
+- Prerequisites and safety conditions: Locally retained vendor ZIP present in ignored local storage; no extraction to disk; no firmware execution; no network access; no TV contact.
+- Expected observation: Manifest records size/SHA-256 and member metadata; bounded header/entropy probe reports sample header bytes and entropy without extracting.
+- Method: (1) Ran `firmware_manifest.py` on local ZIP. (2) Ran `firmware_entropy.py --member 4.600.601.0-10.utv --sample-bytes 1048576` to read a 1 MiB bounded sample from the ZIP member stream. (3) Compared member name/declared size with `updatelogic.txt` content observed previously.
+- Outcome: OBSERVED
+- Measured results and units:
+  - ZIP (local copy): size 506,045,930 bytes; SHA-256 `28456439317a290a7acb65ea3ff569ce3d2eb15e8461bf0a73af45ba7927face`.
+  - Members (2): `4.600.601.0-10.utv` (size 506,045,600 bytes, compressed 506,045,600, stored); `updatelogic.txt` (18 bytes, stored).
+  - `updatelogic.txt` content previously observed offline: `4.600.601.0-10.utv` (matches member name).
+  - `.utv` bounded sample (first 1,048,576 bytes): header hex starts `42 44 43 09 43 44 42 09 ...` (ASCII `BDC\tCDB\t...`); SHA-256(sample) `77a1c93e1838a4f859cd8f64b0a4c2899051a4e6944a07172bf64e04dfb7aa6e`; Shannon entropy 7.999841 bits/byte (max 8.0).
+- Evidence reference (redacted): Local-only manifest/entropy command outputs; local ZIP retained under ignored `local-only/firmware/` (not published). Public artifact identity: Vizio support article Firmware Information 156 / CDN URL `https://cdn.vizio.com/misc/FW/MG156/71582904638.zip`.
+- Confidence: Confirmed for manifest/hash/header/sample-entropy observations on the local ZIP copy. Inferred (not proof): high entropy and opaque header are consistent with a signed/compressed/encrypted vendor container; cryptographic protection is not independently proven.
+- Limitations: No full-file entropy; no extraction/decryption; no key analysis; no boot image/kernel/rootfs identification; no comparison against a second independently downloaded copy in this run (hash is reproducible for this local copy only). Vendor package is not redistributed.
+- Follow-up or stop reason: F-008 can compare observed version strings. Do not attempt decryption/key extraction or firmware modification.

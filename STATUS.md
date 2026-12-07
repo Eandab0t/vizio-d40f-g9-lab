@@ -1,4 +1,4 @@
-# Project status
+﻿# Project status
 
 Last reconciled: 2026-12-07.
 
@@ -13,25 +13,25 @@ Last reconciled: 2026-12-07.
 - SSH/Telnet/ADB ports 22/23/5555 were closed during the recorded check.
 - Vizio serial-confirmed support lookup (owner-performed, browser) listed most recent firmware `4.600.601.0-10` for this unit.
 - Official MG156 package located and inspected offline (public Vizio CDN): `71582904638.zip` containing `updatelogic.txt` + `4.600.601.0-10.utv` (~506 MB). `.utv` header begins with `BDC<TAB>CDB<TAB>...` followed by high-entropy data (consistent with proprietary signed/encrypted container). No plaintext kernel/rootfs/userspace extracted.
+- Offline manifest (local copy): ZIP SHA-256 `28456439317a290a7acb65ea3ff569ce3d2eb15e8461bf0a73af45ba7927face`, 506,045,930 bytes; members `4.600.601.0-10.utv` (506,045,600 B, stored) + `updatelogic.txt` (18 B). Bounded 1 MiB sample entropy 7.999841 bits/byte (observation, not proof of encryption).
+- opensource-vizio GitHub org rechecked 2026-12-07 (API): 20 repos, chipset families 5583/5586/5691/5693/5695/NT72690 only; no MT5581/D40f-G9/MG156 package.
+- Read-only SmartCast monitor tool added (`tools/smartcast_monitor.py`) with offline parsing/safety tests (synthetic fixtures only; no live TV contact).
 
 ## USB
-A USB flash drive was reported physically connected. Enumeration, mount, media playback, boot, and application execution are **not verified**. Firmware Information 156 documents an official `.utv` update flow; ordinary media functionality is a separate research question. No USB execution path has been documented. Do not write to or format the drive.
+The owner reports a USB flash drive is physically connected. Enumeration, mount, media playback, boot, and application execution are **not verified**. The only model-documented USB behavior found is the official `.utv` firmware-update flow (Firmware Information 156). Do not write to or format the drive.
 
 ## Blockers / unknowns (exact blockers)
-- No supported shell or arbitrary application execution path found on stock firmware (network control APIs only; the reviewed USB update uses a proprietary `.utv` container).
+- No supported shell or arbitrary application execution path found on stock firmware (network control APIs only; USB update is signed/encrypted `.utv` only).
 - Exact CPU core/clock, RAM, eMMC capacity, kernel version, userspace ABI/libc, filesystem layout, and USB controller/enumeration details unknown (not exposed by SmartCast APIs; no shell).
 - DEBUG connector protocol, pinout, voltage, and baud unknown (visually labeled `DEBUG` only).
 - CVE-2021-27944 / ViziOwn (MT5581VHBJ) applicability to this exact D40f-G9 firmware is **unverified** (same SCPL API family exists; CVE-listed models/firmwares differ). No exploit/auth-bypass/command-injection test executed or authorized.
-- No exact-board Linux port/device tree / no Vizio public MT5581 OSS source package found (GitHub API enumeration on 2026-12-07: 20 repos, chipset families 5583/5586/5691/5693/5695/NT72690 only).
+- No exact-board Linux port/device tree / no Vizio public MT5581 OSS source package found.
 - No documented USB boot-to-Linux or USB shell mode for this model.
+- D40f-G9 exact audio/media codec/container support not fully extracted from JS-rendered Vizio support/manual in this cycle (model page located; manual review needed).
 
 ## Next priorities
 1. Keep repo/docs sanitized and tested; maintain evidence ledger (offline-first).
-2. Compare ViziOwn's MT5581VHBJ / CVE-2021-27944 claims against the exact target platform/SCPL version at document level only (no exploit execution).
-3. Read Vizio-Root MG186 case study and record non-transferable assumptions (different board/SoC family/toolchain).
-4. If any future live test is considered, limit to read-only documented SmartCast observation on the confirmed target only; no exploit, no auth bypass, no pairing, no writes, no scans.
-5. Decide whether separate explicit authorization is ever warranted for a scoped, non-persistent CVE applicability test. **Not authorized by this status.**
-
-## Reproducibility
-
-See the [test catalog](docs/test-catalog.md), [baseline report](experiments/2026-12-07-baseline.md) and [data management policy](docs/data-management.md). The catalog separates previously recorded observations from planned or blocked tests. No new physical test is claimed by the repository reorganization.
+2. Manually review D40f-G9 user manual/spec PDF (Vizio support) for exact media/audio/USB-supported-format statements; record with citation (offline).
+3. If safe/isolated/enclosed and identity-verified hardware is available, run only the read-only SmartCast monitor against the known single target (N-004..N-010/U-003) with local-only raw output; no scan/pairing/writes/exploits.
+4. Do not attempt CVE applicability testing without separate explicit written authorization and a scoped non-destructive plan. **Not authorized.**
+5. Keep Linux-agent/USB-boot tracks blocked until a legitimate, authorized execution path and measured ABI/kernel/storage exist.
