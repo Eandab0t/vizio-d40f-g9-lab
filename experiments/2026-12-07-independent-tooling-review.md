@@ -19,7 +19,7 @@
 | R-3 | `smartcast_monitor.py` | `--timeout` accepted unbounded values (for example 100000 s), so a sampling run could block for roughly count × timeout after a configuration typo. | Hardening | Fixed: 0.1–60 s enforced in the library and rejected by the CLI with exit status 2 |
 | R-4 | `firmware_entropy.py` | `--sample-bytes` was checked only for positivity; `probe()` read the whole member for larger values, contradicting the "bounded sample" description. | Hardening | Fixed: maximum 64 MiB, exit status 2 above it |
 | R-5 | `smartcast_monitor.py` | `summarize_samples` included failed-attempt latency in min/median/max, mixing time-to-failure with successful response time. | Review note -> Defect fixed | Fixed: `success_latency_ms` and `failure_duration_ms` reported separately; `latency_ms` retained as compatibility alias for successful requests only |
-| R-6 | `smartcast_monitor.py` | `CAST_NAME` was allowlisted without value validation. On this firmware it holds a platform build string, but the field name could carry a personalized/unrecognized value on other firmware. | Review note -> Defect fixed | Fixed: `CAST_NAME` accepted only when it matches a conservative technical build-identifier pattern (digit + separator, no spaces/personalized text); otherwise omitted |
+| R-6 | `smartcast_monitor.py` | `CAST_NAME` was allowlisted without value validation. On this firmware it holds a platform build string, but the field name could carry a personalized/unrecognized value on other firmware. | Review note -> Defect fixed | Fixed: `CAST_NAME` accepted only when it matches a technical build-identifier heuristic (allowed charset, at least two separators and four digits); otherwise omitted. Heuristic only; manual review remains required |
 | R-7 | `check_docs.py` | The privacy-pattern scan covered `.md`, `.txt`, `.csv`, `.json`, `.yaml` and `.yml` only, so an identifier committed in a source/config file would not be flagged by this heuristic. | Review note -> Defect fixed | Fixed: scan extended to relevant tracked source/config suffixes (`.py`, `.toml`, `.ini`, `.cfg`, `.ps1`, `.sh`, `.js`, `.ts`); narrowly scoped synthetic-fixture exceptions added for test/data fixtures and the scanner-definition file |
 | R-8 | `smartcast_monitor.py` | The published sample report `data/public/smartcast-monitor.sample.json` carries a UTF-8 BOM, but offline mode read plain UTF-8, so the repository's own sample could not be parsed. | Defect | Fixed: JSON inputs are read as UTF-8 with BOM tolerated; a regression test reads the published sample |
 
@@ -27,7 +27,7 @@
 
 - Outcome: PASS (software simulation; Q-002)
 - Measured results and units:
-  - `python -m unittest discover -s tests -v` — 46 tests, OK (38 before the review; 8 regression tests added).
+  - `python -m unittest discover -s tests -v` — 48 tests, OK (38 before the review; 10 regression tests added).
   - `python tools/check_docs.py` — passed.
   - `git diff --check` — clean.
   - Probe before the fix: a synthetic 5,000-byte JSON response was accepted with the monitor's byte cap set to 1,024.

@@ -16,7 +16,7 @@ Last reconciled: 2026-12-07 (phase 4 independent tooling review integrated).
 - Offline manifest (local copy): ZIP SHA-256 `28456439317a290a7acb65ea3ff569ce3d2eb15e8461bf0a73af45ba7927face`, 506,045,930 bytes; members `4.600.601.0-10.utv` (506,045,600 B, stored) + `updatelogic.txt` (18 B). Bounded 1 MiB sample entropy 7.999841 bits/byte (observation, not proof of encryption).
 - opensource-vizio GitHub org rechecked 2026-12-07 (API): 20 repos, chipset families 5583/5586/5691/5693/5695/NT72690 only; no MT5581/D40f-G9/MG156 package.
 - Read-only SmartCast monitor tool added (`tools/smartcast_monitor.py`) with offline parsing/safety tests (synthetic fixtures only; no live TV contact).
-- Independent offline tooling review verified and integrated (2026-12-07): monitor response-size flag now enforced, host/timeout validation bounds added, entropy sample capped, BOM-prefixed fixtures parsed; 8 regression tests added (Q-001, Q-002; 46 offline tests total). No live TV contact.
+- Independent offline tooling review verified and integrated (2026-12-07): monitor response-size flag now enforced, host/timeout validation bounds added, entropy sample capped, BOM-prefixed fixtures parsed, success-only latency statistics, CAST_NAME value validation, source-file privacy scanning; 10 regression tests added (Q-001, Q-002; 48 offline tests total). No live TV contact.
 
 ## USB
 The owner reports a USB flash drive is physically connected. Enumeration, mount, media playback, boot, and application execution are **not verified** on this specimen.

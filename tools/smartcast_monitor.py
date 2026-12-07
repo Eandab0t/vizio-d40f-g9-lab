@@ -91,9 +91,11 @@ def sanitize_value(value: Any, *, max_len: int = 256) -> Any:
 
 
 def is_valid_cast_name(value: Any) -> bool:
-    if not isinstance(value, str):
+    if not isinstance(value, str) or not CAST_NAME_RE.match(value):
         return False
-    return bool(CAST_NAME_RE.match(value)) and any(ch.isdigit() for ch in value) and any(ch in ".-_" for ch in value)
+    separators = sum(1 for ch in value if ch in ".-_")
+    digits = sum(1 for ch in value if ch.isdigit())
+    return separators >= 2 and digits >= 4
 
 
 def _is_http_url(url: str) -> bool:

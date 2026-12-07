@@ -44,7 +44,7 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 | ID | Mode | Test | Outcome | Evidence |
 | --- | --- | --- | --- | --- |
 | Q-001 | Offline | Independent static review of offline tooling safety bounds and input validation (monitor limits and host validation, entropy sample bound, publication checks) | OBSERVED (5 defects/hardening items fixed; verified and integrated) | [independent tooling review](../experiments/2026-12-07-independent-tooling-review.md) |
-| Q-002 | Offline | Regression tests for the review fixes: runtime response-size cap, dotted-host validation, timeout bounds, entropy sample cap, UTF-8 BOM fixtures, clean CLI rejection | PASS (software simulation) | [independent tooling review](../experiments/2026-12-07-independent-tooling-review.md) |
+| Q-002 | Offline | Regression tests for the review fixes: runtime response-size cap, dotted-host validation, timeout bounds, entropy sample cap, UTF-8 BOM fixtures, success-only latency statistics, CAST_NAME validation, source-file privacy scanning, clean CLI rejection | PASS (software simulation) | [independent tooling review](../experiments/2026-12-07-independent-tooling-review.md) |
 
 ## Proposed tests - not yet performed
 

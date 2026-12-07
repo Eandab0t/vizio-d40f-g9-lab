@@ -138,7 +138,7 @@ class MonitorUnitTests(unittest.TestCase):
         good = {"ITEMS": [{"NAME": "CAST_NAME", "VALUE": "MTK5581-1.3.1127.946.1-b591289-793345a"}]}
         self.assertEqual(sm.pick_deviceinfo(good)["CAST_NAME"], "MTK5581-1.3.1127.946.1-b591289-793345a")
         # personalized / unrecognized values are omitted
-        for bad in ["Living Room TV", "My TV", "John's Chromecast", "mtk", "12345", "", "   ", "CAST NAME ONLY", "ABCDEF"]:
+        for bad in ["Living Room TV", "My TV", "John's Chromecast", "mtk", "12345", "", "   ", "CAST NAME ONLY", "ABCDEF", "Bobs-TV-2", "VISIO_2020", "TV-2020"]:
             out = sm.pick_deviceinfo({"ITEMS": [{"NAME": "CAST_NAME", "VALUE": bad}]})
             self.assertNotIn("CAST_NAME", out, bad)
         # non-string
