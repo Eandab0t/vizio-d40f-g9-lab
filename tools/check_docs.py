@@ -25,8 +25,25 @@ HOME_PATH = re.compile(r"/(?:Users|home)/[^/\s]+/")
 PRIVATE_NETWORKS = tuple(ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"))
 PRIVATE_DIRS = {"local-only", "private", "notes-private", "raw", "firmware", "captures", "logs", "secrets", "vendor-blobs", "flash-dumps"}
 FORBIDDEN_SUFFIXES = {".utv", ".bin", ".img", ".rom", ".dump", ".raw", ".flash", ".emmc", ".zip", ".7z", ".pcap", ".pcapng", ".pem", ".key", ".p12", ".pfx", ".jsonl", ".sqlite", ".db", ".log"}
+TEXT_SCAN_SUFFIXES = {".md", ".txt", ".csv", ".json", ".yaml", ".yml", ".toml", ".ini", ".cfg", ".py", ".ps1", ".sh", ".js", ".ts"}
 # A cited firmware version happens to start with a valid private IPv4.
 VERSION_LITERAL = "10.0.31.4-2"
+# Narrowly scoped synthetic fixtures used by offline tests (not real device identifiers).
+SYNTHETIC_LITERALS = {
+    "AA:BB:CC:DD:EE:FF",
+    "02:00:00:00:00:01",
+    "00000000-0000-4000-8000-000000000000",
+    "SECRET_SERIAL",
+    "secret-udn",
+    "Living Room TV",
+    "10.42.0.8",
+    "172.20.1.3",
+    "192.168.42.7",
+    "D:/example/project",
+    "/home/example/project",
+}
+# Scanner definition contains pattern literals; exempt only this file.
+PRIVACY_SCAN_EXEMPT = {"tools/check_docs.py"}
 
 
 def tracked_files():
@@ -50,13 +67,21 @@ def link_errors():
     return errors
 
 
-def privacy_findings(text):
+def privacy_findings(text, *, path: Path | None = None):
     findings = []
+    # Narrowly scoped synthetic fixture allowance: only for test fixtures/data fixtures.
+    rel = path.relative_to(ROOT).as_posix() if path is not None else ""
+    if rel in PRIVACY_SCAN_EXEMPT:
+        return []
+    allow_synthetic = rel.startswith("tests/") or rel.startswith("data/public/")
+    checked = text.replace(VERSION_LITERAL, "[public firmware version]")
+    if allow_synthetic:
+        for lit in SYNTHETIC_LITERALS:
+            checked = checked.replace(lit, "[synthetic-fixture]")
     for label, pattern in (("MAC-like identifier", MAC_RE), ("UUID-like identifier", UUID_RE),
                            ("absolute Windows path", WINDOWS_PATH), ("personal home path", HOME_PATH)):
-        if pattern.search(text):
+        if pattern.search(checked):
             findings.append(label)
-    checked = text.replace(VERSION_LITERAL, "[public firmware version]")
     for match in IP_RE.finditer(checked):
         try:
             address = ipaddress.ip_address(match.group())
@@ -74,8 +99,8 @@ def privacy_errors():
         rel = path.relative_to(ROOT)
         if PRIVATE_DIRS.intersection(rel.parts[:-1]) or path.suffix.lower() in FORBIDDEN_SUFFIXES or path.name == ".env" or path.name.startswith(".env."):
             errors.append(f"{rel}: forbidden tracked path")
-        if path.is_file() and (path.suffix.lower() in {".md", ".txt", ".csv", ".json", ".yaml", ".yml"}):
-            for label in privacy_findings(path.read_text(encoding="utf-8")):
+        if path.is_file() and (path.suffix.lower() in TEXT_SCAN_SUFFIXES):
+            for label in privacy_findings(path.read_text(encoding="utf-8"), path=path):
                 errors.append(f"{rel}: possible {label}")
     return errors
 
