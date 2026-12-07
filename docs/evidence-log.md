@@ -50,3 +50,9 @@ See the [baseline report](../experiments/2026-12-07-baseline.md) for the consoli
 | ID | Finding | Evidence basis | Confidence | Limitation |
 |---|---|---|---|---|
 | E-025 | Independent review found and fixed five offline-tooling gaps: the monitor's response-size flag was parsed but not applied, dotted hostnames raised an uncaught `ValueError`, the request timeout had no upper bound, the entropy probe's sample size was unbounded, and the offline reader rejected the published BOM-prefixed JSON sample | Static review plus synthetic/loopback regression tests; [independent tooling review](../experiments/2026-12-07-independent-tooling-review.md) | Confirmed (software simulation) | Offline/synthetic only; no TV contact; verified and integrated into main (2026-12-07) |
+
+## 2026-12-07 public hardware source review
+
+| ID | Finding | Evidence basis | Confidence | Limitation |
+|---|---|---|---|---|
+| E-026 | Public-source component identification is inconclusive: a limited FCC index search did not locate a filing from the model/board identifiers, and public board photographs show the SoC under a heatsink with no visible RAM/eMMC markings | Public FCC equipment-authorization indexes and public replacement-part listings reviewed 2026-12-07; [public hardware source review](../experiments/2026-12-07-public-hardware-source-review.md) | Inconclusive (limited search; photographs not of the specimen) | Not exhaustive; label FCC ID unavailable; no disassembly or heatsink removal attempted |

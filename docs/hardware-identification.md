@@ -25,6 +25,8 @@ Private identifiers (serial, MAC, DIID, local IP) are intentionally omitted. Kee
 - CPU model/core count/clock
 - RAM size/type
 - eMMC capacity/layout/partitions
+
+Public component-level identification is also blocked: replacement-part photographs show the SoC under a heatsink with no visible RAM/eMMC markings, and a limited FCC index search without the label FCC ID was inconclusive (H-004, E-026). These remain unmeasured, not assumed.
 - Kernel version / userspace ABI / libc
 - USB controller and enumeration behavior
 - DEBUG connector protocol/pinout/voltage/baud

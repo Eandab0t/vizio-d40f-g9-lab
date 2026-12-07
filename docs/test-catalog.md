@@ -37,6 +37,7 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 | M-001 | Offline | Review exact-model supported audio/media formats and outputs | OBSERVED / PARTIAL (manufacturer-documented) | [manual review](../experiments/2026-12-07-manual-review.md), [offline source review](../experiments/2026-12-07-offline-source-review.md) |
 | C-003 | Offline | Record model/firmware coverage from public advisories without exploit reproduction | OBSERVED (scope-limited) | [offline source review](../experiments/2026-12-07-offline-source-review.md) |
 | C-004 | Offline | Compare documented platform, kernel, ABI and storage differences with related projects | OBSERVED | [offline source review](../experiments/2026-12-07-offline-source-review.md) |
+| H-004 | Offline | Attempt component-level identification from public board photographs and FCC indexes | INCONCLUSIVE | [public hardware source review](../experiments/2026-12-07-public-hardware-source-review.md) |
 
 ## Independent review (offline, 2026-12-07)
 
