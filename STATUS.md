@@ -1,6 +1,6 @@
 ﻿# Project status
 
-Last reconciled: 2026-12-07.
+Last reconciled: 2026-12-07 (phase 3 offline hardening/manual review).
 
 ## Confirmed
 - Target: Vizio D40f-G9, mainboard TP.MT5581.PB761, MediaTek MT5581/MTK5581P family (exact board identity confirmed by owner-observed physical power-off/power-on correlation with the SmartCast device disappearing and returning; same device identity returned with fresh uptime).
@@ -18,7 +18,10 @@ Last reconciled: 2026-12-07.
 - Read-only SmartCast monitor tool added (`tools/smartcast_monitor.py`) with offline parsing/safety tests (synthetic fixtures only; no live TV contact).
 
 ## USB
-The owner reports a USB flash drive is physically connected. Enumeration, mount, media playback, boot, and application execution are **not verified**. The only model-documented USB behavior found is the official `.utv` firmware-update flow (Firmware Information 156). Do not write to or format the drive.
+The owner reports a USB flash drive is physically connected. Enumeration, mount, media playback, boot, and application execution are **not verified** on this specimen.
+- Manufacturer-documented (D24h-G9/D40f-G9 manual, 2019, pp. 9, 42-45, 50): USB thumb-drive media playback (music/video/photos), FAT32, supported-extension examples `.mp3`/`.jpg` etc.; not for external HDD/MP3 players/cameras/smartphones. D40f-G9 ports/outputs: 1 USB, 1 Ethernet, 2 HDMI, 1 Component, 1 Composite, 1 RF, audio out HDMI ARC/RCA/Digital Optical; Wireless-N (p.25). Complete codec/container matrix not published in cited pages.
+- Manufacturer-documented (Firmware Information 156): USB `.utv` firmware update flow (FAT32, two files, "No Signal" input). Proprietary update container, not app/boot path.
+- No documented USB boot-to-Linux, USB shell/ADB, autorun script, or arbitrary executable loading for this model. Do not write to or format the drive.
 
 ## Blockers / unknowns (exact blockers)
 - No supported shell or arbitrary application execution path found on stock firmware (network control APIs only; USB update is signed/encrypted `.utv` only).
@@ -27,11 +30,11 @@ The owner reports a USB flash drive is physically connected. Enumeration, mount,
 - CVE-2021-27944 / ViziOwn (MT5581VHBJ) applicability to this exact D40f-G9 firmware is **unverified** (same SCPL API family exists; CVE-listed models/firmwares differ). No exploit/auth-bypass/command-injection test executed or authorized.
 - No exact-board Linux port/device tree / no Vizio public MT5581 OSS source package found.
 - No documented USB boot-to-Linux or USB shell mode for this model.
-- D40f-G9 exact audio/media codec/container support not fully extracted from JS-rendered Vizio support/manual in this cycle (model page located; manual review needed).
+- D40f-G9 exact supported codec/container/bitrate matrix not fully published in cited manual pages (examples only: .mp3/.jpg).
 
 ## Next priorities
 1. Keep repo/docs sanitized and tested; maintain evidence ledger (offline-first).
-2. Manually review D40f-G9 user manual/spec PDF (Vizio support) for exact media/audio/USB-supported-format statements; record with citation (offline).
+2. If a full codec/container matrix is needed, locate any additional Vizio-published spec sheet for D40f-G9; otherwise treat manual examples as the documented limit.
 3. If safe/isolated/enclosed and identity-verified hardware is available, run only the read-only SmartCast monitor against the known single target (N-004..N-010/U-003) with local-only raw output; no scan/pairing/writes/exploits.
 4. Do not attempt CVE applicability testing without separate explicit written authorization and a scoped non-destructive plan. **Not authorized.**
 5. Keep Linux-agent/USB-boot tracks blocked until a legitimate, authorized execution path and measured ABI/kernel/storage exist.

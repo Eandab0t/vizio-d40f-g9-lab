@@ -1,13 +1,16 @@
 ﻿#!/usr/bin/env python3
-"""Read-only SmartCast monitor for a single explicitly configured target.
+"""Read-only SmartCast metadata monitor for a single explicitly configured target.
 
-No scanning, no pairing, no settings writes, no exploit testing.
-Only fetches known read-only metadata endpoints when --fetch is used.
+Offline mode parses saved JSON fixtures. Live mode fetches only known read-only
+endpoints (deviceinfo/eureka) with bounded timeout/size, no redirects, no proxy,
+no pairing, no settings writes, and no exploit testing.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import math
+import re
 import ssl
 import time
 import urllib.error
@@ -17,28 +20,28 @@ from typing import Any
 
 DEVICEINFO_PATH = "/state/device/deviceinfo"
 EUREKA_PATH = "/setup/eureka_info"
+MAX_BYTES = 256 * 1024
+MAX_SAMPLES = 20
+MAX_INTERVAL_S = 60.0
+HOST_RE = re.compile(r"^(?:localhost|[A-Za-z0-9](?:[A-Za-z0-9.-]{0,253}[A-Za-z0-9])?|\d{1,3}(?:\.\d{1,3}){3})$")
 
+# Allowlisted public fields (non-identifying technical metadata only).
 DEVICEINFO_ALLOW = {
     "MODEL_NAME",
     "CAST_NAME",
-    "YEAR",
     "CHIPSET_MODEL",
     "SCPL_VERSION",
     "SYSTEM_VERSION",
     "CAST_BUILD",
     "CAST_VERSION",
     "RELEASE_VERSION",
+    "YEAR",
 }
 EUREKA_ALLOW = {
-    "name",  # device display name can be personal; caller may redact via --redact-name
     "build_version",
     "cast_build_revision",
     "uptime",
-    "locale",
-    "time_zone",
-    "current_app",
     "setup_state",
-    "setup_state_detail",
     "is_enrolled_to_fdp",
 }
 
@@ -47,28 +50,44 @@ class MonitorError(ValueError):
     pass
 
 
+def normalize_host(host: str) -> str:
+    host = (host or "").strip()
+    if not host or not HOST_RE.match(host):
+        raise MonitorError("invalid host")
+    if host.count(".") == 3:
+        parts = host.split(".")
+        for p in parts:
+            n = int(p)
+            if n < 0 or n > 255 or str(n) != p:
+                raise MonitorError("invalid host")
+    return host
+
+
+def sanitize_value(value: Any, *, max_len: int = 256) -> Any:
+    if isinstance(value, bool) or value is None:
+        return value
+    if isinstance(value, int):
+        if -2**63 <= value <= 2**63 - 1:
+            return value
+        return None
+    if isinstance(value, float):
+        if math.isfinite(value):
+            return value
+        return None
+    if isinstance(value, str):
+        cleaned = "".join(ch for ch in value if ch == "\t" or ch == " " or (ord(ch) >= 32 and ch != "\x7f"))
+        cleaned = cleaned.strip()
+        if len(cleaned) > max_len:
+            cleaned = cleaned[:max_len]
+        return cleaned
+    return None
+
+
 def _is_http_url(url: str) -> bool:
     return url.startswith("http://") or url.startswith("https://")
 
 
-def _reject_redirect(url: str, timeout: float, context: ssl.SSLContext | None = None) -> bytes:
-    req = urllib.request.Request(url, method="GET", headers={"Accept": "application/json"})
-
-    class NoRedirect(urllib.request.HTTPRedirectHandler):
-        def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001
-            raise MonitorError(f"redirect rejected: {code} -> {newurl}")
-
-    handlers = [NoRedirect()]
-    if context is not None:
-        handlers.append(urllib.request.HTTPSHandler(context=context))
-    opener = urllib.request.build_opener(*handlers)
-    with opener.open(req, timeout=timeout) as resp:
-        ctype = (resp.headers.get("Content-Type") or "").lower()
-        # still read body; caller validates JSON
-        return resp.read()
-
-
-def fetch_json(url: str, *, timeout: float, insecure_tls: bool = False) -> dict[str, Any]:
+def fetch_json(url: str, *, timeout: float, insecure_tls: bool = False, max_bytes: int = MAX_BYTES) -> dict[str, Any]:
     if not _is_http_url(url):
         raise MonitorError("unsupported URL scheme")
     ctx = None
@@ -77,7 +96,20 @@ def fetch_json(url: str, *, timeout: float, insecure_tls: bool = False) -> dict[
         if insecure_tls:
             ctx.check_hostname = False
             ctx.verify_mode = ssl.CERT_NONE
-    raw = _reject_redirect(url, timeout=timeout, context=ctx)
+    req = urllib.request.Request(url, method="GET", headers={"Accept": "application/json"})
+
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001
+            raise MonitorError(f"redirect rejected: {code}")
+
+    handlers: list[Any] = [NoRedirect(), urllib.request.ProxyHandler({})]
+    if ctx is not None:
+        handlers.append(urllib.request.HTTPSHandler(context=ctx))
+    opener = urllib.request.build_opener(*handlers)
+    with opener.open(req, timeout=timeout) as resp:
+        raw = resp.read(max_bytes + 1)
+    if len(raw) > max_bytes:
+        raise MonitorError("response too large")
     try:
         data = json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
@@ -87,62 +119,55 @@ def fetch_json(url: str, *, timeout: float, insecure_tls: bool = False) -> dict[
     return data
 
 
-def pick_deviceinfo(data: dict[str, Any], *, redact_name: bool = True) -> dict[str, Any]:
-    # Deviceinfo payload is nested (e.g. VALUE/ITEMS). Walk and pick allowlisted keys.
+def pick_deviceinfo(data: dict[str, Any]) -> dict[str, Any]:
     out: dict[str, Any] = {}
+
+    def set_allowed(name: Any, value: Any) -> None:
+        if not isinstance(name, str) or name not in DEVICEINFO_ALLOW or name in out:
+            return
+        if isinstance(value, dict):
+            for k, v in value.items():
+                if k in DEVICEINFO_ALLOW and k not in out:
+                    sv = sanitize_value(v)
+                    if sv is not None or isinstance(v, (bool, type(None))):
+                        out[k] = sv
+            return
+        sv = sanitize_value(value)
+        if sv is not None or isinstance(value, (bool, type(None))):
+            out[name] = sv
 
     def walk(obj: Any) -> None:
         if isinstance(obj, dict):
-            # Some deviceinfo shapes use NAME/VALUE pairs
             name = obj.get("NAME") or obj.get("name")
             value = obj.get("VALUE") if "VALUE" in obj else obj.get("value")
-            if isinstance(name, str) and name in DEVICEINFO_ALLOW and name not in out:
-                if isinstance(value, (str, int, float, bool)) or value is None:
-                    out[name] = value
-                elif isinstance(value, dict):
-                    # flatten common nested value maps
-                    for k, v in value.items():
-                        if k in DEVICEINFO_ALLOW and isinstance(v, (str, int, float, bool, type(None))):
-                            out.setdefault(k, v)
+            if isinstance(name, str):
+                set_allowed(name, value)
             for k, v in obj.items():
-                if k in DEVICEINFO_ALLOW and isinstance(v, (str, int, float, bool, type(None))):
-                    out.setdefault(k, v)
+                set_allowed(k, v)
                 walk(v)
         elif isinstance(obj, list):
             for item in obj:
                 walk(item)
 
     walk(data)
-    # also handle flat shape
-    for k, v in data.items():
-        if k in DEVICEINFO_ALLOW and isinstance(v, (str, int, float, bool, type(None))):
-            out.setdefault(k, v)
     return out
 
 
-def pick_eureka(data: dict[str, Any], *, redact_name: bool = True) -> dict[str, Any]:
+def pick_eureka(data: dict[str, Any]) -> dict[str, Any]:
     out: dict[str, Any] = {}
-    for k in EUREKA_ALLOW:
-        if k not in data:
-            continue
-        v = data[k]
-        if k == "name" and redact_name:
-            out[k] = "<redacted>"
-            continue
-        if isinstance(v, (str, int, float, bool)) or v is None:
-            out[k] = v
+
+    def take(src: dict[str, Any]) -> None:
+        for k in EUREKA_ALLOW:
+            if k in out or k not in src:
+                continue
+            sv = sanitize_value(src[k])
+            if sv is not None or isinstance(src[k], (bool, type(None))):
+                out[k] = sv
+
+    take(data)
     detail = data.get("detail")
     if isinstance(detail, dict):
-        # eureka_info sometimes nests fields under detail
-        for k in EUREKA_ALLOW:
-            if k in out or k not in detail:
-                continue
-            v = detail[k]
-            if k == "name" and redact_name:
-                out[k] = "<redacted>"
-                continue
-            if isinstance(v, (str, int, float, bool)) or v is None:
-                out[k] = v
+        take(detail)
     return out
 
 
@@ -155,67 +180,138 @@ def compare_versions(observed: dict[str, Any], baseline: dict[str, Any]) -> dict
         if o is None and b is None:
             continue
         if o != b:
-            diff[k] = {"baseline": b, "observed": o}
+            diff[k] = {"baseline": sanitize_value(b), "observed": sanitize_value(o)}
     return diff
 
 
-def build_report(*, deviceinfo: dict[str, Any] | None, eureka: dict[str, Any] | None, baseline: dict[str, Any] | None = None, redact_name: bool = True) -> dict[str, Any]:
-    report: dict[str, Any] = {"schema": "eanhost-tv.smartcast-monitor/v1"}
+def _missing_fields(extracted: dict[str, Any], allow: set[str]) -> list[str]:
+    return sorted(k for k in allow if k not in extracted)
+
+
+def build_report(*, deviceinfo: dict[str, Any] | None, eureka: dict[str, Any] | None, baseline: dict[str, Any] | None = None) -> dict[str, Any]:
+    report: dict[str, Any] = {"schema": "research.smartcast-monitor/v2", "mode": "offline"}
     if deviceinfo is not None:
-        report["deviceinfo"] = pick_deviceinfo(deviceinfo, redact_name=redact_name)
+        di = pick_deviceinfo(deviceinfo)
+        report["deviceinfo"] = {"status": "ok", "fields": di, "missing_fields": _missing_fields(di, DEVICEINFO_ALLOW)}
     if eureka is not None:
-        report["eureka"] = pick_eureka(eureka, redact_name=redact_name)
+        eu = pick_eureka(eureka)
+        report["eureka"] = {"status": "ok", "fields": eu, "missing_fields": _missing_fields(eu, EUREKA_ALLOW)}
     observed_flat: dict[str, Any] = {}
-    observed_flat.update(report.get("deviceinfo", {}))
-    observed_flat.update(report.get("eureka", {}))
+    if "deviceinfo" in report:
+        observed_flat.update(report["deviceinfo"]["fields"])
+    if "eureka" in report:
+        observed_flat.update(report["eureka"]["fields"])
     if baseline:
         report["baseline_diff"] = compare_versions(observed_flat, baseline)
     return report
 
 
-def fetch_target(host: str, *, timeout: float, insecure_tls: bool = False, redact_name: bool = True, baseline: dict[str, Any] | None = None) -> dict[str, Any]:
-    # host must be explicit; no discovery.
-    if not host or "/" in host or " " in host:
-        raise MonitorError("host must be an explicit hostname/IP with no path")
-    base_https = f"https://{host}:7345{DEVICEINFO_PATH}"
-    base_http = f"http://{host}:8008{EUREKA_PATH}"
-    result: dict[str, Any] = {"schema": "eanhost-tv.smartcast-monitor/v1", "target": {"host_redacted": True}}
+def _fetch_one(url: str, *, timeout: float, insecure_tls: bool) -> tuple[dict[str, Any] | None, float, str | None]:
     t0 = time.monotonic()
     try:
-        di = fetch_json(base_https, timeout=timeout, insecure_tls=insecure_tls)
-        result["deviceinfo_ms"] = round((time.monotonic() - t0) * 1000, 2)
-        result["deviceinfo"] = pick_deviceinfo(di, redact_name=redact_name)
+        data = fetch_json(url, timeout=timeout, insecure_tls=insecure_tls)
+        return data, round((time.monotonic() - t0) * 1000, 2), None
     except Exception as exc:  # noqa: BLE001
-        result["deviceinfo_error"] = exc.__class__.__name__
-        result["deviceinfo_ms"] = round((time.monotonic() - t0) * 1000, 2)
-    t1 = time.monotonic()
-    try:
-        eu = fetch_json(base_http, timeout=timeout, insecure_tls=False)
-        result["eureka_ms"] = round((time.monotonic() - t1) * 1000, 2)
-        result["eureka"] = pick_eureka(eu, redact_name=redact_name)
-    except Exception as exc:  # noqa: BLE001
-        result["eureka_error"] = exc.__class__.__name__
-        result["eureka_ms"] = round((time.monotonic() - t1) * 1000, 2)
-    observed_flat = {}
-    observed_flat.update(result.get("deviceinfo", {}))
-    observed_flat.update(result.get("eureka", {}))
+        return None, round((time.monotonic() - t0) * 1000, 2), exc.__class__.__name__
+
+
+def _endpoint_result(*, name: str, url: str, timeout: float, insecure_tls: bool, picker, allow: set[str]) -> dict[str, Any]:
+    data, ms, err = _fetch_one(url, timeout=timeout, insecure_tls=insecure_tls)
+    if err is not None:
+        return {"status": "error", "error": err, "latency_ms": ms, "fields": {}, "missing_fields": sorted(allow)}
+    fields = picker(data or {})
+    return {"status": "ok", "error": None, "latency_ms": ms, "fields": fields, "missing_fields": _missing_fields(fields, allow)}
+
+
+def summarize_samples(samples: list[dict[str, Any]], endpoint: str) -> dict[str, Any]:
+    latencies = [s[endpoint]["latency_ms"] for s in samples if endpoint in s and isinstance(s[endpoint].get("latency_ms"), (int, float))]
+    ok = sum(1 for s in samples if s.get(endpoint, {}).get("status") == "ok")
+    errors: dict[str, int] = {}
+    for s in samples:
+        err = s.get(endpoint, {}).get("error")
+        if err:
+            errors[err] = errors.get(err, 0) + 1
+    out: dict[str, Any] = {
+        "samples": len(samples),
+        "success_count": ok,
+        "failure_count": len(samples) - ok,
+        "errors": errors,
+    }
+    if latencies:
+        ordered = sorted(latencies)
+        mid = len(ordered) // 2
+        median = ordered[mid] if len(ordered) % 2 == 1 else round((ordered[mid - 1] + ordered[mid]) / 2, 2)
+        out["latency_ms"] = {"min": ordered[0], "median": median, "max": ordered[-1]}
+    else:
+        out["latency_ms"] = None
+    return out
+
+
+def fetch_target(host: str, *, timeout: float, insecure_tls: bool = False, baseline: dict[str, Any] | None = None) -> dict[str, Any]:
+    host = normalize_host(host)
+    report: dict[str, Any] = {"schema": "research.smartcast-monitor/v2", "mode": "live-single", "target": {"host_configured": True}}
+    report["deviceinfo"] = _endpoint_result(name="deviceinfo", url=f"https://{host}:7345{DEVICEINFO_PATH}", timeout=timeout, insecure_tls=insecure_tls, picker=pick_deviceinfo, allow=DEVICEINFO_ALLOW)
+    report["eureka"] = _endpoint_result(name="eureka", url=f"http://{host}:8008{EUREKA_PATH}", timeout=timeout, insecure_tls=False, picker=pick_eureka, allow=EUREKA_ALLOW)
+    observed_flat: dict[str, Any] = {}
+    observed_flat.update(report["deviceinfo"].get("fields", {}))
+    observed_flat.update(report["eureka"].get("fields", {}))
     if baseline:
-        result["baseline_diff"] = compare_versions(observed_flat, baseline)
-    return result
+        report["baseline_diff"] = compare_versions(observed_flat, baseline)
+    return report
+
+
+def sample_target(host: str, *, count: int, interval_s: float, timeout: float, insecure_tls: bool = False, baseline: dict[str, Any] | None = None) -> dict[str, Any]:
+    host = normalize_host(host)
+    if count < 1 or count > MAX_SAMPLES:
+        raise MonitorError(f"sample count must be 1..{MAX_SAMPLES}")
+    if interval_s < 0 or interval_s > MAX_INTERVAL_S:
+        raise MonitorError(f"interval must be 0..{MAX_INTERVAL_S}")
+    samples: list[dict[str, Any]] = []
+    for i in range(count):
+        sample = fetch_target(host, timeout=timeout, insecure_tls=insecure_tls, baseline=None)
+        sample["sample_index"] = i + 1
+        samples.append(sample)
+        if i < count - 1 and interval_s > 0:
+            time.sleep(interval_s)
+    summary: dict[str, Any] = {
+        "schema": "research.smartcast-monitor/v2",
+        "mode": "live-sample",
+        "target": {"host_configured": True},
+        "sample_count": count,
+        "interval_s": interval_s,
+        "deviceinfo_summary": summarize_samples(samples, "deviceinfo"),
+        "eureka_summary": summarize_samples(samples, "eureka"),
+        "samples": samples,
+    }
+    # baseline diff from last successful observed fields (if any)
+    if baseline:
+        observed_flat: dict[str, Any] = {}
+        for s in samples:
+            for ep in ("deviceinfo", "eureka"):
+                if s.get(ep, {}).get("status") == "ok":
+                    observed_flat.update(s[ep].get("fields", {}))
+        summary["baseline_diff"] = compare_versions(observed_flat, baseline)
+    return summary
 
 
 def main() -> None:
+    global MAX_BYTES
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--host", help="Explicit single target host/IP (no scan). Required with --fetch.")
-    p.add_argument("--fetch", action="store_true", help="Perform read-only GETs to known endpoints.")
+    p.add_argument("--host", help="Explicit single target host/IP (no scan). Required with --fetch/--sample.")
+    p.add_argument("--fetch", action="store_true", help="Perform one read-only fetch per known endpoint.")
+    p.add_argument("--sample", type=int, help=f"Repeat fetch N times (1..{MAX_SAMPLES}) for latency/availability summary.")
+    p.add_argument("--interval", type=float, default=1.0, help=f"Seconds between samples (0..{MAX_INTERVAL_S}).")
     p.add_argument("--timeout", type=float, default=5.0)
-    p.add_argument("--insecure-tls", action="store_true", help="Disable TLS cert verification (for device self-signed cert).")
-    p.add_argument("--redact-name", action="store_true", default=True)
-    p.add_argument("--no-redact-name", dest="redact_name", action="store_false")
+    p.add_argument("--max-bytes", type=int, default=MAX_BYTES, help="Max bytes per response (bounded).")
+    p.add_argument("--insecure-tls", action="store_true", help="Disable TLS cert verification for device self-signed cert.")
     p.add_argument("--baseline-json", type=Path, help="JSON file with baseline version fields.")
     p.add_argument("--deviceinfo-json", type=Path, help="Offline: parse a saved deviceinfo JSON file.")
     p.add_argument("--eureka-json", type=Path, help="Offline: parse a saved eureka JSON file.")
     args = p.parse_args()
+
+    if args.max_bytes < 1024 or args.max_bytes > 5 * 1024 * 1024:
+        p.exit(2, "--max-bytes out of range\n")
+    MAX_BYTES = args.max_bytes
 
     baseline = None
     if args.baseline_json:
@@ -223,10 +319,16 @@ def main() -> None:
         if not isinstance(baseline, dict):
             p.exit(2, "baseline JSON must be an object\n")
 
+    if args.sample is not None:
+        if not args.host:
+            p.exit(2, "--host is required with --sample\n")
+        print(json.dumps(sample_target(args.host, count=args.sample, interval_s=args.interval, timeout=args.timeout, insecure_tls=args.insecure_tls, baseline=baseline), indent=2, ensure_ascii=True))
+        return
+
     if args.fetch:
         if not args.host:
             p.exit(2, "--host is required with --fetch\n")
-        print(json.dumps(fetch_target(args.host, timeout=args.timeout, insecure_tls=args.insecure_tls, redact_name=args.redact_name, baseline=baseline), indent=2, ensure_ascii=True))
+        print(json.dumps(fetch_target(args.host, timeout=args.timeout, insecure_tls=args.insecure_tls, baseline=baseline), indent=2, ensure_ascii=True))
         return
 
     if args.deviceinfo_json or args.eureka_json:
@@ -235,10 +337,10 @@ def main() -> None:
         for name, obj in (("deviceinfo", di), ("eureka", eu)):
             if obj is not None and not isinstance(obj, dict):
                 p.exit(2, f"{name} JSON must be an object\n")
-        print(json.dumps(build_report(deviceinfo=di, eureka=eu, baseline=baseline, redact_name=args.redact_name), indent=2, ensure_ascii=True))
+        print(json.dumps(build_report(deviceinfo=di, eureka=eu, baseline=baseline), indent=2, ensure_ascii=True))
         return
 
-    p.exit(2, "choose --fetch or --deviceinfo-json/--eureka-json\n")
+    p.exit(2, "choose --fetch, --sample, or --deviceinfo-json/--eureka-json\n")
 
 
 if __name__ == "__main__":

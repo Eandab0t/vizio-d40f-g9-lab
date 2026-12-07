@@ -36,3 +36,11 @@ See the [baseline report](../experiments/2026-12-07-baseline.md) for the consoli
 | E-019 | MG156 `.utv` bounded header/entropy probe recorded | `tools/firmware_entropy.py` (1 MiB sample, no extraction): header `BDC\tCDB\t...`, entropy 7.999841 bits/byte | Confirmed for sampled bytes | Not proof of encryption/signing; no decryption/extraction |
 | E-020 | opensource-vizio repo index rechecked; no MT5581 package | GitHub API `orgs/opensource-vizio/repos` on 2026-12-07 (20 repos, 5583/5586/5691/5693/5695/NT72690 only) | Confirmed at check time | Future repo additions possible |
 | E-021 | Read-only SmartCast monitor + offline safety tests added | `tools/smartcast_monitor.py`, `tests/test_smartcast_monitor.py` (synthetic fixtures; redirect/malformed/missing/timeout/unavailable/privacy cases) | Confirmed (software simulation) | No live TV test performed |
+
+## 2026-12-07 phase 3 additions
+
+| ID | Finding | Evidence basis | Confidence | Limitation |
+|---|---|---|---|---|
+| E-022 | D40f-G9 manual documents USB media playback (FAT32, music/video/photos, .mp3/.jpg examples) in addition to firmware-update USB flow | Vizio UM D24h-G9/D40f-G9/D50x-G9/V505-G9 (2019), pp. 9, 42-45 | Confirmed (manufacturer documentation) | Not physically verified on specimen; codec/container matrix incomplete |
+| E-023 | D40f-G9 manual documents ports/outputs: 1 USB, 1 Ethernet, 2 HDMI, 1 Component, 1 Composite, 1 RF, audio out HDMI ARC/RCA/Digital Optical; Wireless-N | Vizio UM (pp. 9, 25, 50) | Confirmed (manufacturer documentation) | Not physically verified on specimen |
+| E-024 | SmartCast monitor hardened with bounded/offline-safe controls | `tools/smartcast_monitor.py` + `tests/test_smartcast_monitor.py` (synthetic/local servers) | Confirmed (software simulation) | No live TV test; real device response shapes may vary |

@@ -1,0 +1,22 @@
+﻿# Experiment: M-001/U-002 - Manufacturer manual review (USB/media/audio/connectivity)
+
+- Record date / UTC time: 2026-12-07 (UTC date)
+- Specimen label: D40F-G9-01 (documentation reference only; no device interaction)
+- Model, board, firmware: Vizio D40f-G9 / TP.MT5581.PB761; manual covers D24h-G9/D40f-G9/D50x-G9/V505-G9 (UM-ENG, 2019).
+- Test catalog ID: M-001, U-002
+- Mode: offline (manufacturer documentation review)
+- Tool and version: pypdf 6.9.2 (local text extraction), manual PDF SHA not recorded in this report; source URL cited.
+- Prerequisites and safety conditions: No TV contact; no USB writes; no firmware changes.
+- Expected observation: Confirm manufacturer-documented USB/media/audio/network capabilities for D40f-G9 and distinguish from physically verified behavior.
+- Method: Downloaded Vizio manual PDF to local temp, extracted text from cited pages (9, 25, 42-45, 50) and reviewed D40f-G9-specific entries.
+- Outcome: OBSERVED (manufacturer-documented capabilities) / PARTIAL (codec matrix incomplete)
+- Measured results and units (manufacturer-documented, not physically verified on specimen):
+  - USB (p.9): "Connect a USB thumb drive to play photo, music, or video" (D40f-G9 rear panel).
+  - USB Media Player (p.42): FAT32 required; files must end in supported extension (examples `.mp3`, `.jpg`, etc.); plays music/video/photos; not designed for external HDD/MP3 players/cameras/smartphones.
+  - Media UI (p.43-45): music browser (track/album/artist/duration), video browser (file/date/duration), photo browser (filename/resolution/size, slideshow/fullscreen).
+  - Connectivity/outputs (p.9, p.25, p.50 D40f-G9): 1 USB, 1 Ethernet input, 2 HDMI, 1 Component, 1 Composite, 1 RF antenna input; Audio outputs HDMI ARC, RCA, Digital Optical; Wireless-N (D24h/D32h/D40f support Wireless-N; D50x/V405/V505/V655 support Wireless-AC). Power 75W.
+  - USB firmware update remains separately documented by Firmware Information 156 (FAT32, two files, "No Signal" input) - documented update flow, not app/boot path.
+- Evidence reference (redacted): Vizio manual PDF URL: https://cdn.vizio.com/user-manual/PDF/2019/TV/UM/D24h-G9_D40f-G9_D50x-G9_V505-G9_UM-ENG.pdf?language=en_US (pages 9, 25, 42-45, 50). Local extracted text not published.
+- Confidence: Confirmed as manufacturer documentation for the stated model/manual. Not physically verified on specimen D40F-G9-01.
+- Limitations: Manual gives extension examples only; no full codec/container/bitrate/subtitle matrix in cited pages. No physical USB playback, audio output, Wi-Fi, or Ethernet re-test performed in this cycle.
+- Follow-up or stop reason: If needed, locate a Vizio-published spec sheet with codec matrix; otherwise physical verification requires safe/enclosed hardware and authorized read-only/normal-use tests only.

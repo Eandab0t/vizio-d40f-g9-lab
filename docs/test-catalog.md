@@ -33,8 +33,8 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 | F-006 | Offline | Inspect bounded header and calculate sample entropy; distinguish inference from proof | OBSERVED | [firmware offline analysis](../experiments/2026-12-07-firmware-offline-analysis.md) |
 | F-007 | Offline | Recheck vendor source index and cite source revision/date | OBSERVED | [offline source review](../experiments/2026-12-07-offline-source-review.md) |
 | F-008 | Offline | Compare observed component version strings and document hypotheses | OBSERVED / INFERRED | [offline source review](../experiments/2026-12-07-offline-source-review.md) |
-| U-002 | Offline | Locate exact-model USB media documentation; cite model and limitations | OBSERVED | [offline source review](../experiments/2026-12-07-offline-source-review.md) |
-| M-001 | Offline | Review exact-model supported audio/media formats and outputs | INCONCLUSIVE / PARTIAL | [offline source review](../experiments/2026-12-07-offline-source-review.md) |
+| U-002 | Offline | Locate exact-model USB media documentation; cite model and limitations | OBSERVED | [offline source review](../experiments/2026-12-07-offline-source-review.md), [manual review](../experiments/2026-12-07-manual-review.md) |
+| M-001 | Offline | Review exact-model supported audio/media formats and outputs | OBSERVED / PARTIAL (manufacturer-documented) | [manual review](../experiments/2026-12-07-manual-review.md), [offline source review](../experiments/2026-12-07-offline-source-review.md) |
 | C-003 | Offline | Record model/firmware coverage from public advisories without exploit reproduction | OBSERVED (scope-limited) | [offline source review](../experiments/2026-12-07-offline-source-review.md) |
 | C-004 | Offline | Compare documented platform, kernel, ABI and storage differences with related projects | OBSERVED | [offline source review](../experiments/2026-12-07-offline-source-review.md) |
 

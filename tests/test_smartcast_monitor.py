@@ -1,16 +1,16 @@
 ﻿import json
+import os
 import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MON = ROOT / "tools" / "smartcast_monitor.py"
-
-# Import module under test
 sys.path.insert(0, str(ROOT / "tools"))
 import smartcast_monitor as sm  # noqa: E402
 
@@ -40,86 +40,127 @@ EUREKA_SAMPLE = {
     "uptime": 1234,
     "mac_address": "AA:BB:CC:DD:EE:FF",
     "ssdp_udn": "uuid:secret-udn",
+    "locale": "en_US",
+    "time_zone": "America/Chicago",
+    "current_app": "netflix",
     "detail": {"manufacturer": "VIZIO", "model_name": "D40f-G9"},
 }
 
 
+class _Handler(BaseHTTPRequestHandler):
+    body = b"{}"
+    status = 200
+    headers = {"Content-Type": "application/json"}
+    sleep_s = 0
+
+    def do_GET(self):  # noqa: N802
+        if self.sleep_s:
+            time.sleep(self.sleep_s)
+        body = self.body
+        self.send_response(self.status)
+        for k, v in self.headers.items():
+            self.send_header(k, v)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *a):  # noqa: ANN002
+        pass
+
+
+def start_server(handler_cls):
+    srv = HTTPServer(("127.0.0.1", 0), handler_cls)
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    return srv
+
+
 class MonitorUnitTests(unittest.TestCase):
-    def test_pick_deviceinfo_allowlist(self):
+    def test_normalize_host_accepts_valid(self):
+        self.assertEqual(sm.normalize_host("127.0.0.1"), "127.0.0.1")
+        self.assertEqual(sm.normalize_host("localhost"), "localhost")
+        self.assertEqual(sm.normalize_host("tv.local"), "tv.local")
+
+    def test_normalize_host_rejects_invalid(self):
+        for bad in ["", "http://127.0.0.1", "127.0.0.1/evil", "127.0.0.1:8008", "user@host", "a b", "256.1.1.1", "example.com:80"]:
+            with self.assertRaises(sm.MonitorError):
+                sm.normalize_host(bad)
+
+    def test_pick_deviceinfo_allowlist_and_nested(self):
         out = sm.pick_deviceinfo(DEVICEINFO_SAMPLE)
         self.assertEqual(out["MODEL_NAME"], "D40f-G9")
         self.assertEqual(out["CAST_NAME"], "MTK5581-1.3.1127.946.1-b591289-793345a")
         self.assertEqual(out["SYSTEM_VERSION"], "4.600.601.0-8")
-        self.assertNotIn("SERIAL_NUMBER", out)
-        self.assertNotIn("MAC_ADDRESS_WIFI", out)
+        for forbidden in ["SERIAL_NUMBER", "MAC_ADDRESS_WIFI", "STATUS", "URI"]:
+            self.assertNotIn(forbidden, out)
+        self.assertNotIn("SECRET_SERIAL", json.dumps(out))
         self.assertNotIn("AA:BB:CC:DD:EE:FF", json.dumps(out))
 
-    def test_pick_eureka_redacts_name_and_strips_private(self):
-        out = sm.pick_eureka(EUREKA_SAMPLE, redact_name=True)
-        self.assertEqual(out["name"], "<redacted>")
-        self.assertEqual(out["uptime"], 1234)
-        self.assertNotIn("mac_address", out)
-        self.assertNotIn("ssdp_udn", out)
-        self.assertNotIn("detail", out)
-        self.assertNotIn("AA:BB:CC:DD:EE:FF", json.dumps(out))
-
-    def test_pick_eureka_no_redact(self):
-        out = sm.pick_eureka(EUREKA_SAMPLE, redact_name=False)
-        self.assertEqual(out["name"], "Living Room TV")
-
-    def test_build_report_never_includes_unallowlisted(self):
-        report = sm.build_report(deviceinfo=DEVICEINFO_SAMPLE, eureka=EUREKA_SAMPLE, redact_name=True)
-        text = json.dumps(report)
-        for forbidden in ["SECRET_SERIAL", "AA:BB:CC:DD:EE:FF", "secret-udn", "Living Room TV"]:
+    def test_pick_eureka_excludes_sensitive_and_personalized(self):
+        out = sm.pick_eureka(EUREKA_SAMPLE)
+        for forbidden in ["name", "mac_address", "ssdp_udn", "locale", "time_zone", "current_app", "detail"]:
+            self.assertNotIn(forbidden, out)
+        text = json.dumps(out)
+        for forbidden in ["Living Room TV", "AA:BB:CC:DD:EE:FF", "secret-udn", "America/Chicago", "netflix"]:
             self.assertNotIn(forbidden, text)
+        self.assertEqual(out["uptime"], 1234)
 
-    def test_compare_versions_diff(self):
+    def test_allowed_value_is_sanitized(self):
+        data = {"ITEMS": [{"NAME": "MODEL_NAME", "VALUE": "D40f-G9\n\tBAD\x00X"}]}
+        out = sm.pick_deviceinfo(data)
+        self.assertNotIn("\n", out["MODEL_NAME"])
+        self.assertNotIn("\x00", out["MODEL_NAME"])
+        self.assertTrue(out["MODEL_NAME"].startswith("D40f-G9"))
+        # length cap
+        longv = {"ITEMS": [{"NAME": "MODEL_NAME", "VALUE": "A" * 500}]}
+        out2 = sm.pick_deviceinfo(longv)
+        self.assertEqual(len(out2["MODEL_NAME"]), 256)
+
+    def test_build_report_missing_fields_distinguished(self):
+        report = sm.build_report(deviceinfo={"ITEMS": []}, eureka={})
+        self.assertEqual(report["deviceinfo"]["status"], "ok")
+        self.assertEqual(report["deviceinfo"]["fields"], {})
+        self.assertIn("MODEL_NAME", report["deviceinfo"]["missing_fields"])
+        self.assertEqual(report["eureka"]["status"], "ok")
+
+    def test_empty_responses(self):
+        self.assertEqual(sm.pick_deviceinfo({}), {})
+        self.assertEqual(sm.pick_eureka({}), {})
+
+    def test_unexpected_nested_structure(self):
+        weird = {"wrapper": [{"ITEMS": [{"NAME": "VERSION", "VALUE": {"SYSTEM_VERSION": "1.2.3", "EXTRA_SECRET": "x"}}]}]}
+        out = sm.pick_deviceinfo(weird)
+        self.assertEqual(out["SYSTEM_VERSION"], "1.2.3")
+        self.assertNotIn("EXTRA_SECRET", json.dumps(out))
+
+    def test_compare_versions_baseline(self):
         diff = sm.compare_versions({"SYSTEM_VERSION": "4.600.601.0-8"}, {"SYSTEM_VERSION": "4.600.601.0-7"})
         self.assertEqual(diff["SYSTEM_VERSION"]["baseline"], "4.600.601.0-7")
         self.assertEqual(diff["SYSTEM_VERSION"]["observed"], "4.600.601.0-8")
+        self.assertEqual(sm.compare_versions({"SYSTEM_VERSION": "x"}, {"SYSTEM_VERSION": "x"}), {})
 
-    def test_compare_versions_no_diff(self):
-        diff = sm.compare_versions({"SYSTEM_VERSION": "4.600.601.0-8"}, {"SYSTEM_VERSION": "4.600.601.0-8"})
-        self.assertEqual(diff, {})
+    def test_fetch_json_rejects_non_object_and_malformed(self):
+        for body in [b"[1,2,3]", b"{not json", b"\"hello\""]:
+            class H(_Handler):
+                pass
+            H.body = body
+            srv = start_server(H)
+            try:
+                with self.assertRaises(sm.MonitorError):
+                    sm.fetch_json(f"http://127.0.0.1:{srv.server_port}/x", timeout=2)
+            finally:
+                srv.shutdown(); srv.server_close()
 
-    def test_invalid_json_root_rejected(self):
-        # fetch_json would reject non-object; test via local server
-        class H(BaseHTTPRequestHandler):
-            def do_GET(self):
-                body = b"[1,2,3]"
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
-            def log_message(self, *a): pass
-        srv = HTTPServer(("127.0.0.1", 0), H)
-        t = threading.Thread(target=srv.handle_request, daemon=True)
-        t.start()
+    def test_fetch_json_rejects_oversized(self):
+        class H(_Handler):
+            body = b"{" + b"a" * 5000 + b"}"
+        srv = start_server(H)
         try:
-            with self.assertRaises(sm.MonitorError):
-                sm.fetch_json(f"http://127.0.0.1:{srv.server_port}/x", timeout=2)
+            with self.assertRaises(sm.MonitorError) as ctx:
+                sm.fetch_json(f"http://127.0.0.1:{srv.server_port}/x", timeout=2, max_bytes=1024)
+            self.assertIn("too large", str(ctx.exception))
         finally:
-            srv.server_close()
-
-    def test_malformed_json_rejected(self):
-        class H(BaseHTTPRequestHandler):
-            def do_GET(self):
-                body = b"{not json"
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
-            def log_message(self, *a): pass
-        srv = HTTPServer(("127.0.0.1", 0), H)
-        t = threading.Thread(target=srv.handle_request, daemon=True)
-        t.start()
-        try:
-            with self.assertRaises(sm.MonitorError):
-                sm.fetch_json(f"http://127.0.0.1:{srv.server_port}/x", timeout=2)
-        finally:
-            srv.server_close()
+            srv.shutdown(); srv.server_close()
 
     def test_redirect_rejected(self):
         class H(BaseHTTPRequestHandler):
@@ -138,29 +179,64 @@ class MonitorUnitTests(unittest.TestCase):
             srv.server_close()
 
     def test_timeout(self):
-        class H(BaseHTTPRequestHandler):
-            def do_GET(self):
-                import time as _t
-                _t.sleep(2)
-                body = b"{}"
-                self.send_response(200)
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
-            def log_message(self, *a): pass
-        srv = HTTPServer(("127.0.0.1", 0), H)
-        t = threading.Thread(target=srv.handle_request, daemon=True)
-        t.start()
+        class H(_Handler):
+            sleep_s = 2
+        srv = start_server(H)
         try:
             with self.assertRaises(Exception):
                 sm.fetch_json(f"http://127.0.0.1:{srv.server_port}/x", timeout=0.2)
         finally:
-            srv.server_close()
+            srv.shutdown(); srv.server_close()
 
     def test_unavailable_endpoint(self):
-        # closed port
         with self.assertRaises(Exception):
             sm.fetch_json("http://127.0.0.1:1/x", timeout=0.5)
+
+    def test_tls_verification_failure(self):
+        # Plain HTTP server contacted via HTTPS should fail TLS verification/handshake.
+        class H(_Handler):
+            body = b"{}"
+        srv = start_server(H)
+        try:
+            with self.assertRaises(Exception):
+                sm.fetch_json(f"https://127.0.0.1:{srv.server_port}/x", timeout=2, insecure_tls=False)
+        finally:
+            srv.shutdown(); srv.server_close()
+
+    def test_proxy_is_not_used(self):
+        class H(_Handler):
+            body = b'{"ok": true}'
+        srv = start_server(H)
+        old = os.environ.copy()
+        try:
+            os.environ["HTTP_PROXY"] = "http://127.0.0.1:1"
+            os.environ["HTTPS_PROXY"] = "http://127.0.0.1:1"
+            data = sm.fetch_json(f"http://127.0.0.1:{srv.server_port}/x", timeout=2)
+            self.assertEqual(data["ok"], True)
+        finally:
+            os.environ.clear(); os.environ.update(old)
+            srv.shutdown(); srv.server_close()
+
+    def test_partial_endpoint_availability_via_build_report_shape(self):
+        # Simulate one endpoint ok, one missing by building report only for one.
+        report = sm.build_report(deviceinfo=DEVICEINFO_SAMPLE, eureka=None)
+        self.assertIn("deviceinfo", report)
+        self.assertNotIn("eureka", report)
+
+    def test_summarize_samples(self):
+        samples = [
+            {"deviceinfo": {"status": "ok", "latency_ms": 10}},
+            {"deviceinfo": {"status": "error", "latency_ms": 30, "error": "TimeoutError"}},
+            {"deviceinfo": {"status": "ok", "latency_ms": 20}},
+        ]
+        s = sm.summarize_samples(samples, "deviceinfo")
+        self.assertEqual(s["samples"], 3)
+        self.assertEqual(s["success_count"], 2)
+        self.assertEqual(s["failure_count"], 1)
+        self.assertEqual(s["errors"], {"TimeoutError": 1})
+        self.assertEqual(s["latency_ms"]["min"], 10)
+        self.assertEqual(s["latency_ms"]["median"], 20)
+        self.assertEqual(s["latency_ms"]["max"], 30)
 
     def test_offline_cli_parses_fixture_files(self):
         with tempfile.TemporaryDirectory() as td:
@@ -168,20 +244,37 @@ class MonitorUnitTests(unittest.TestCase):
             eu = Path(td) / "eu.json"
             di.write_text(json.dumps(DEVICEINFO_SAMPLE), encoding="utf-8")
             eu.write_text(json.dumps(EUREKA_SAMPLE), encoding="utf-8")
-            r = subprocess.run(
-                [sys.executable, str(MON), "--deviceinfo-json", str(di), "--eureka-json", str(eu)],
-                capture_output=True, text=True, check=True,
-            )
+            r = subprocess.run([sys.executable, str(MON), "--deviceinfo-json", str(di), "--eureka-json", str(eu)], capture_output=True, text=True, check=True)
             report = json.loads(r.stdout)
-            self.assertNotIn("SECRET_SERIAL", r.stdout)
-            self.assertNotIn("AA:BB:CC:DD:EE:FF", r.stdout)
-            self.assertEqual(report["deviceinfo"]["MODEL_NAME"], "D40f-G9")
-            self.assertEqual(report["eureka"]["name"], "<redacted>")
+            text = r.stdout
+            for forbidden in ["SECRET_SERIAL", "AA:BB:CC:DD:EE:FF", "Living Room TV", "America/Chicago", "netflix", "secret-udn"]:
+                self.assertNotIn(forbidden, text)
+            self.assertEqual(report["schema"], "research.smartcast-monitor/v2")
+            self.assertEqual(report["deviceinfo"]["fields"]["MODEL_NAME"], "D40f-G9")
+            self.assertEqual(report["deviceinfo"]["status"], "ok")
 
-    def test_missing_fields_tolerated(self):
-        report = sm.build_report(deviceinfo={"ITEMS": []}, eureka={}, redact_name=True)
-        self.assertEqual(report["deviceinfo"], {})
-        self.assertEqual(report["eureka"], {})
+    def test_cli_rejects_bad_host(self):
+        r = subprocess.run([sys.executable, str(MON), "--fetch", "--host", "http://127.0.0.1"], capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+
+    def test_sample_target_bounds_and_structure(self):
+        with self.assertRaises(sm.MonitorError):
+            sm.sample_target("127.0.0.1", count=0, interval_s=0, timeout=0.1)
+        with self.assertRaises(sm.MonitorError):
+            sm.sample_target("127.0.0.1", count=999, interval_s=0, timeout=0.1)
+        # No TV contact: localhost only; closed ports produce fast errors.
+        report = sm.sample_target("127.0.0.1", count=2, interval_s=0, timeout=0.2)
+        self.assertEqual(report["schema"], "research.smartcast-monitor/v2")
+        self.assertEqual(report["mode"], "live-sample")
+        self.assertEqual(report["sample_count"], 2)
+        self.assertEqual(len(report["samples"]), 2)
+        self.assertEqual(report["deviceinfo_summary"]["samples"], 2)
+        self.assertIn("failure_count", report["deviceinfo_summary"])
+        self.assertIn("latency_ms", report["deviceinfo_summary"])
+
+    def test_fetch_target_rejects_bad_host(self):
+        with self.assertRaises(sm.MonitorError):
+            sm.fetch_target("127.0.0.1:7345", timeout=0.1)
 
 
 if __name__ == "__main__":
