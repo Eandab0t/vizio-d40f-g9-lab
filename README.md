@@ -1,85 +1,56 @@
-# vizio-d40f-g9-lab
+# Vizio D40f-G9 Research Lab
 
-Independent, evidence-led research into repurposing a salvaged **Vizio D40f-G9 / TP.MT5581.PB761 / MediaTek MT5581-family** motherboard.
+[![Research checks](https://github.com/Eandab0t/vizio-d40f-g9-lab/actions/workflows/docs.yml/badge.svg)](https://github.com/Eandab0t/vizio-d40f-g9-lab/actions/workflows/docs.yml)
 
-## Goals
-1. Preserve and document stock SmartCast functionality.
-2. Investigate local media, audio, and networking capabilities.
-3. Compare public Vizio/Linux research with this exact board and firmware.
-4. Determine whether a supported, reversible, owner-controlled Linux execution path exists.
-5. If access is legitimately established, prototype a minimal service and measure actual hardware resources.
+Independent hardware and embedded-Linux research on the **Vizio D40f-G9 (MG156), TP.MT5581.PB761 motherboard, MediaTek MT5581 family**. The aim is to characterize stock SmartCast, network and media functionality and evaluate reversible, owner-controlled computing possibilities. This is a research record, not an installation guide or a supported Linux port.
 
-> **Status (2026-12-07):** Board identity confirmed (power-state correlation). Headless Ethernet operation confirmed. Read-only SmartCast/Cast metadata observed. No supported shell or arbitrary-code execution path established. USB drive physically connected; enumeration/mount/boot/execution unverified. No exploit, auth-bypass, firmware modification, or partition write performed.
+## Research snapshot
 
-## Target hardware (redacted)
+| Capability | Evidence status |
+| --- | --- |
+| Board/model identification | Confirmed by device information and physical correlation |
+| Headless Ethernet boot | Confirmed on one specimen |
+| SmartCast/Cast metadata | Confirmed on one specimen |
+| CPU, RAM, storage and kernel specifications | Unmeasured |
+| USB insertion | Reported; enumeration/mount unknown |
+| Supported terminal or custom execution | Not established |
+| External Linux boot | Not established |
+| Exact-firmware vulnerability applicability | Unverified |
 
-| Field | Current record |
-|---|---|
-| TV | Vizio D40f-G9 |
-| Mainboard | TP.MT5581.PB761 |
-| SoC family | MediaTek MT5581 / MTK5581P |
-| Platform string | `MTK5581-1.3.1127.946.1-b591289-793345a` |
-| System version | `4.600.601.0-8` |
-| SCPL/API | `3.0.9-2450.0001` |
-| Cast build | `1.50.243780` |
-| Display | Broken/disconnected |
-| Network | Headless Ethernet boot confirmed |
-| USB | Flash drive inserted; behavior unverified |
-| DEBUG header | 4-position connector marked `DEBUG`; protocol/pinout/voltage unknown |
+Baseline firmware: system `4.600.601.0-8`, platform `MTK5581-1.3.1127.946.1-b591289-793345a`, SCPL/API `3.0.9-2450.0001`, Cast `1.50.243780`. A newer vendor update package was examined offline, not installed. Results apply to the recorded specimen and firmware, not every Vizio TV.
 
-Private identifiers (serial, MAC, DIID, local IP, tokens) are intentionally excluded.
+## Research navigation
 
-## Confirmed findings
-- Exact board confirmed by physical power-off/power-on correlation (device disappeared/returned with same identity, fresh uptime).
-- Read-only SmartCast/Cast info available over Ethernet.
-- Ports observed open (targeted check): 7345, 9000, 8008, 8443. Closed: 22, 23, 5555.
-- SmartCast/Cast APIs are control/metadata surfaces, not a documented Linux shell.
-- Vizio support lookup (serial-confirmed by owner) listed `4.600.601.0-10`; installed system observed `4.600.601.0-8`.
-- Official MG156 `.utv` package inspected offline; proprietary/encrypted container (no plaintext kernel/rootfs extracted).
-- No MT5581/D40f-G9 public OSS source package found in opensource-vizio (2026-12-07 API enumeration).
-- No model-specific USB boot-to-Linux or USB shell mode documented.
+| Area | Document |
+| --- | --- |
+| Current findings and blockers | [Status](STATUS.md) |
+| Board, SoC and unknown specifications | [Hardware identification](docs/hardware-identification.md) |
+| Firmware provenance and container observations | [Firmware analysis](docs/firmware-analysis.md) |
+| Stock network interfaces | [SmartCast and network](docs/smartcast-network.md) |
+| USB and media | [USB research](docs/usb-research.md) |
+| Comparable projects and publications | [Prior art](docs/prior-art.md) · [Compatibility matrix](docs/compatibility-matrix.md) |
+| Evidence and provenance | [Evidence ledger](docs/evidence-log.md) |
+| Experiments and test coverage | [Test catalog](docs/test-catalog.md) · [Experiment records](experiments/README.md) |
+| Methods, privacy and data management | [Research methodology](docs/methodology.md) · [Storage and publication](docs/data-management.md) |
+| Next work | [Research plan](docs/research-plan.md) |
+| Independent contributions | [Contributing](CONTRIBUTING.md) · [Research boundaries](SECURITY.md) |
 
-## Prior art (compatibility-aware)
-- [ViziOwn (2021)](https://blog.exploitee.rs/?p=901) — MT5581VHBJ SmartCast vuln research; different stack/payload note; applicability to this exact firmware unverified.
-- [CVE-2021-27944 (MITRE)](https://cveawg.mitre.org/api/cve/CVE-2021-27944) / [L9 advisory](https://www.l9group.com/advisories/vizio-tv-unauthenticated-remote-code-execution/) — specific older models/firmwares; not this D40f-G9 firmware.
-- [Vizio-Root (MG186/V505-G9)](https://github.com/Alexflo98/Vizio-Root) — different platform case study (root SSH/warm-handoff/Alpine USB OS reported by author); **not transferable**.
-- [opensource-vizio](https://github.com/opensource-vizio) — chipset map includes 5581; no matching MT5581 package found.
-- [get-air/vizio](https://github.com/get-air/vizio) — SmartCast control library; not root/arbitrary execution.
+## Reproduce offline checks
 
-See `docs/prior-art.md` and `docs/compatibility-matrix.md`.
+Python 3.10+ and Git; no additional dependencies.
 
-## Safety and boundaries
-- Do not operate exposed mains PSU on fabric or unattended; enclose before powered operation.
-- Do not guess DEBUG pinout/voltage or connect unverified adapters.
-- Do not flash/downgrade/reset or modify firmware/boot partitions.
-- Do not execute exploits, auth bypasses, command injection, persistence, or arbitrary payloads.
-- Do not scan/test other network devices.
-- Do not commit proprietary firmware, extracted binaries, dumps, private identifiers, credentials/tokens/keys, or exploit payloads.
-- Do not format or write to the connected USB drive.
-
-## Repository map
-- `STATUS.md` — current state/blockers
-- `AGENTS.md` — agent instructions
-- `SECURITY.md` — scope/handling rules
-- `docs/` — hardware, firmware, network, USB, prior art, evidence, plan
-- `tools/check_docs.py` and `tests/` — offline documentation checks
-- `prompts/OPENCODE-INITIAL-SETUP.md` — setup/research prompt
-
-## Checks (offline)
-
-Requires Python 3.10+; no third-party packages.
-
-```powershell
+```sh
 python tools/check_docs.py
 python -m unittest discover -s tests -v
 git diff --check
 ```
 
-## Evidence vocabulary
-- **Confirmed:** observed on this exact target or supported by exact-model primary documentation.
-- **Reported:** claimed by an external project for their own device.
-- **Inferred:** plausible from platform-family info, not measured here.
-- **Unknown:** no reliable evidence yet.
-- **Not documented:** no supported method found in reviewed sources; not proof none exists.
+These checks validate the repository and offline tooling, not physical hardware. The firmware manifest utility reads an existing local ZIP without extracting or modifying it; see [Tools](tools/README.md).
 
-No license selected. Do not copy third-party code without reviewing its license.
+## Scope and safety
+
+Only a single D40f-G9 specimen has been characterized. Do not assume compatibility with MG186/V505-G9 or other MT55xx platforms. Do not operate exposed mains circuitry unattended, probe an unverified connector, modify firmware, or run exploit code. Live observations are restricted to documented read-only interfaces on the explicitly identified device. No root access or custom Linux execution is claimed.
+
+The repository contains only neutral, redacted research records. Private identifiers, operator notes, captures, vendor firmware and raw dumps are excluded. Git history and public issue comments are not private.
+
+No license has been selected; do not copy third-party code without checking its license. This project is independent of Vizio.

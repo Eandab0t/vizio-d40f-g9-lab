@@ -1,11 +1,11 @@
 # Evidence log
 
-This summarizes owner-provided observations and this session's read-only/offline verification. Private identifiers (serial, MAC, DIID, private IP, tokens) are intentionally omitted.
+This summarizes recorded specimen observations and offline verification. Private identifiers (serial, MAC, DIID, private IP, tokens) are intentionally omitted.
 
 | ID | Finding | Evidence basis | Confidence | Limitation |
 |---|---|---|---|---|
 | E-001 | Target is Vizio D40f-G9 | Read-only SmartCast deviceinfo (`/state/device/deviceinfo`, port 7345) | Confirmed | Private identifiers omitted |
-| E-002 | Mainboard is TP.MT5581.PB761 | Owner board label/photo + YouTube repair video metadata matching exact board/model | Confirmed (owner-reported visual + public metadata) | Full BOM not decoded |
+| E-002 | Mainboard is TP.MT5581.PB761 | Board label/photo + YouTube repair video metadata matching exact board/model | Confirmed (reported visual + public metadata) | Full BOM not decoded |
 | E-003 | SoC family MT5581 / MTK5581P | Platform strings in read-only deviceinfo (`VIZIOS`, ACR/DAI binaries) | Confirmed at family level | Exact silicon revision unknown |
 | E-004 | Headless Ethernet boot works | Physical power-off/power-on correlation: device disappeared then returned with same identity and fresh uptime | Confirmed | No shell; no display |
 | E-005 | Platform build observed `MTK5581-1.3.1127.946.1-b591289-793345a` (post power-cycle) | Read-only deviceinfo | Confirmed observation | Earlier session observed `MTK5581-1.3.1119.943.1-a4dbf13-8cd88c6`; same hardware IDs |
@@ -13,9 +13,9 @@ This summarizes owner-provided observations and this session's read-only/offline
 | E-007 | SCPL/API `3.0.9-2450.0001`; Cast build `1.50.243780` | Read-only deviceinfo + Eureka info | Confirmed observation | Version strings do not prove vulnerability or safety |
 | E-008 | Ports 7345/9000/8008/8443 open (targeted check) | Targeted local port check against confirmed target only | Confirmed at check time | Point-in-time snapshot |
 | E-009 | SSH/Telnet/ADB 22/23/5555 closed (targeted check) | Targeted local port check | Confirmed at check time | Does not rule out all access methods |
-| E-010 | Four-position connector marked `DEBUG` on PCB | Owner photo/visual report | Visual observation (owner-reported) | Protocol/pinout/voltage/baud unknown; not probed |
-| E-011 | USB flash drive physically connected | Owner statement | Confirmed physical insertion | Enumeration/mount/boot/execution unknown |
-| E-012 | Official MG156 firmware package located for D40f-G9 | Vizio support firmware-search (serial-confirmed by owner) + Firmware Information 156 page + CDN URL | Confirmed (public Vizio source) | Package is update container, not installer |
+| E-010 | Four-position connector marked `DEBUG` on PCB | Board photograph/visual report | Visual observation (operator-reported) | Protocol/pinout/voltage/baud unknown; not probed |
+| E-011 | USB flash drive physically connected | Operator report | Confirmed physical insertion | Enumeration/mount/boot/execution unknown |
+| E-012 | Official MG156 firmware package located for D40f-G9 | Vizio support firmware-search (serial-confirmed locally) + Firmware Information 156 page + CDN URL | Confirmed (public Vizio source) | Package is update container, not installer |
 | E-013 | MG156 ZIP contents inspected offline | Downloaded `https://cdn.vizio.com/misc/FW/MG156/71582904638.zip`; zip contains `updatelogic.txt` + `4.600.601.0-10.utv`; `.utv` magic `BDC\tCDB\t...` + high entropy | Confirmed offline | Not decrypted/extracted; no plaintext kernel/rootfs |
 | E-014 | opensource-vizio has no MT5581/D40f-G9 package (2026-12-07) | GitHub API enumeration of `opensource-vizio` repos (20 repos): 5583/5586/5691/5693/5695/NT72690 only | Confirmed at check time | Repo availability may change |
 | E-015 | CVE-2021-27944 targets specific older SmartCast configs | MITRE CVE record (CVE-2021-27944): lists P65-F1 `6.0.31.4-2` and E50x-E1 `10.0.31.4-2`; L9 advisory describes SCPL upload/install path | Confirmed (public record) | Does not prove applicability/non-applicability to D40f-G9 4.600.601.0-8 |
@@ -25,3 +25,5 @@ This summarizes owner-provided observations and this session's read-only/offline
 ## Evidence update rule
 
 For each new finding record: date/time/timezone, exact target firmware, method (read-only/live/offline), source, result, confidence, and limitations. Redact private identifiers before publication.
+
+See the [baseline report](../experiments/2026-12-07-baseline.md) for the consolidated historical record and the [methodology](methodology.md) for future entries.

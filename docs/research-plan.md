@@ -1,6 +1,6 @@
 # Research plan
 
-Goal: obtain the most useful, safe functionality from this D40f-G9 without spending money, damaging stock, or using unauthorized exploit paths.
+Goal: characterize stock functionality and evaluate reversible, non-invasive computing options.
 
 ## Track A — Stock SmartCast (read-only, local)
 - Build a PC-side read-only status collector using the already-known deviceinfo/eureka endpoints for the confirmed target only.
@@ -10,8 +10,8 @@ Goal: obtain the most useful, safe functionality from this D40f-G9 without spend
 Acceptance: repeatable local report; no TV writes; no private identifiers in Git.
 
 ## Track B — USB (evidence-only)
-- Record drive make/capacity/filesystem locally only if directly observed by owner; keep private.
-- Exact-model documented behavior: official `.utv` firmware update only (Firmware Information 156).
+- Record drive make/capacity/filesystem locally only if directly observed on the specimen; keep private.
+- Firmware Information 156 documents the official `.utv` update procedure; research ordinary media separately.
 - Do not format, partition, write files, create autorun content, or install firmware.
 - Do not describe physical insertion as mount/boot/execution.
 
@@ -30,3 +30,5 @@ Only after a legitimate, authorized execution path exists and target ABI/kernel/
 
 ## Stop conditions
 Stop if remaining path requires exploit/auth bypass, firmware/bootloader/partition modification, unverified electrical work, hardware purchases, or unsupported custom kernel/driver port.
+
+Use the [test catalog](test-catalog.md) as the canonical coverage register and [methodology](methodology.md) for individual experiments.

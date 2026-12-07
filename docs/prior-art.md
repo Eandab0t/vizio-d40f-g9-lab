@@ -22,17 +22,17 @@ Published 2021. Describes a pre-auth SmartCast vulnerability class and notes `MT
 
 **Relevance:** closest public security-research lead for MT5581-family SmartCast.
 
-**Compatibility:** our target reports `MTK5581` platform strings (not explicitly `MT5581VHBJ` in observed fields) and different firmware line (D40f-G9, SCPL 3.0.9-2450.0001, system 4.600.601.0-8) than CVE-listed examples. **Applicability unverified.** No exploit commands, payloads, or reproduction performed.
+**Compatibility:** the target reports `MTK5581` platform strings (not explicitly `MT5581VHBJ` in observed fields) and different firmware line (D40f-G9, SCPL 3.0.9-2450.0001, system 4.600.601.0-8) than CVE-listed examples. **Applicability unverified.** No exploit commands, payloads, or reproduction performed.
 
 ## CVE-2021-27944 / L9 Group
 
 - MITRE CVE: https://cveawg.mitre.org/api/cve/CVE-2021-27944 (fetched 2026-12-07)
 - L9 advisory: https://www.l9group.com/advisories/vizio-tv-unauthenticated-remote-code-execution/
-- OpenCVE mirror (requested source): https://opencve.alliance.unm.edu/cve/CVE-2021-27944 (not fetched in this session due network fetch failure; MITRE record used)
+- OpenCVE mirror: https://opencve.alliance.unm.edu/cve/CVE-2021-27944 (not retrieved during the baseline review; MITRE record used)
 
 MITRE description names Vizio P65-F1 `6.0.31.4-2` and E50x-E1 `10.0.31.4-2` as affected examples (unauthenticated access to privileged API / file upload -> OS command execution). L9 advisory demonstrates the same SCPL update/install endpoint family on a P65-F1 example.
 
-**Compatibility:** not the D40f-G9 model/firmware. Same service family (SCPL) exists on target; exact applicability remains unverified and no test is authorized.
+**Compatibility:** not the D40f-G9 model/firmware. Same service family (SCPL) exists on target; exact applicability remains unverified and no live security test was performed.
 
 ## Vizio open-source organization
 

@@ -46,3 +46,22 @@ venv/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Research workstation data and archives
+/local-only/
+/notes-private/
+/raw/
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+*.xz
+*.gz
+*.iso
+*.vhd
+*.vhdx
+*.jsonl
+*.sqlite
+*.db
+*.pyo

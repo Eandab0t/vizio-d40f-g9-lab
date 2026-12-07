@@ -14,3 +14,10 @@
 - Inspect `git status` before editing; preserve existing work.
 - Run `python tools/check_docs.py`, `python -m unittest discover -s tests -v`, and `git diff --check`.
 - Report changed files, exact tests/results, evidence, and unresolved uncertainty.
+
+## Research organization
+
+- Use [methodology](docs/methodology.md), [test catalog](docs/test-catalog.md), and [data management](docs/data-management.md).
+- Store personal comments, exact host paths, raw evidence, and agent transcripts only in ignored local storage or outside the working tree.
+- Use neutral public prose, stable experiment IDs, dated evidence, and actual results. Do not turn planned tests into completed tests.
+- Inspect the staged diff for sensitive information; never rely on a heuristic check alone.

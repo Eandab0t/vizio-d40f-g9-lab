@@ -1,6 +1,6 @@
 # Security and responsible research
 
-Scope is the owner's Vizio D40f-G9 / TP.MT5581.PB761 only.
+Scope is the identified Vizio D40f-G9 / TP.MT5581.PB761 only.
 
 Permitted by default:
 - Offline analysis of public documentation and lawfully obtained firmware metadata.
@@ -18,3 +18,5 @@ Not permitted without separate explicit approval and a reviewed plan:
 Never commit serial/MAC/DIID/private IP, pairing PINs/tokens, credentials, keys, proprietary firmware, raw flash dumps, or secret-bearing captures.
 
 Do not claim a vulnerability applies to the D40f-G9 unless exact model/firmware evidence supports that conclusion.
+
+Public records must not include personal comments, operator-specific paths, or unreviewed raw data. Use the [storage and publication policy](docs/data-management.md).

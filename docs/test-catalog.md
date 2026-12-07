@@ -1,0 +1,57 @@
+# Test catalog
+
+This is the single catalog of experiment coverage. Historical observations are linked to the evidence ledger; planned tests are not results. All live tests require safely enclosed hardware, a known single target, an isolated network and existing authorized read-only access. No new scan, pairing, firmware or USB write, exploit, electrical probing or unattended exposed-board operation is included.
+
+## Recorded baseline
+
+| ID | Test | Outcome | Evidence |
+| --- | --- | --- | --- |
+| H-001 | Identify TV model and board marking | OBSERVED | E-001, E-002 |
+| H-002 | Correlate target with power-off/on | PASS | E-004 |
+| H-003 | Boot without connected display and obtain Ethernet | PASS | E-004 |
+| N-001 | Read SmartCast device information | PASS | E-005–E-007 |
+| N-002 | Observe known network service ports | OBSERVED | E-008, E-009 |
+| N-003 | Read Cast/Eureka metadata | PASS | E-007 |
+| F-001 | Match vendor support package to model | OBSERVED | E-012 |
+| F-002 | Inspect package members and container header offline | OBSERVED | E-013 |
+| F-003 | Search public vendor source packages | OBSERVED | E-014 |
+| U-001 | Record physical flash-drive insertion | OBSERVED | E-011 |
+| C-001 | Compare public advisory scope and exact target | INCONCLUSIVE | E-015, E-016 |
+| C-002 | Compare MG186 case study with MG156 | OBSERVED | E-017 |
+
+Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
+
+## Proposed tests — not yet performed
+
+| ID | Mode | Test and acceptance criterion |
+| --- | --- | --- |
+| N-004 | Live read-only | Repeat known deviceinfo GET; record status, response validity and latency |
+| N-005 | Live read-only | Repeat known Eureka GET; record status, response validity and latency |
+| N-006 | Live read-only | Compare identity fields privately; publish only whether they agree |
+| N-007 | Live read-only | Compare firmware/component versions against baseline; record differences without attributing cause |
+| N-008 | Live read-only | Collect 10 spaced samples of known endpoint latency; record median, range and failures |
+| N-009 | Live read-only | Record uptime progression where exposed; do not induce reboots |
+| N-010 | Live read-only | Record stock power/Ethernet state where exposed |
+| N-011 | Offline | Test monitor parsing against sanitized or synthetic response fixtures |
+| N-012 | Offline | Test timeout, malformed JSON, missing fields, redirect rejection and safe failure |
+| N-013 | Offline | Verify monitor never persists unallowlisted response fields |
+| F-004 | Offline | Hash locally retained vendor ZIP; record size and SHA-256 |
+| F-005 | Offline | Compare ZIP member sizes and declared update filename without extraction |
+| F-006 | Offline | Inspect bounded header and calculate sample entropy; distinguish inference from proof |
+| F-007 | Offline | Recheck vendor source index and cite source revision/date |
+| F-008 | Offline | Compare observed component version strings and document hypotheses |
+| U-002 | Offline | Locate exact-model USB media documentation; cite model and limitations |
+| U-003 | Live read-only | Check only already-documented metadata for an explicit USB-state field; if unavailable, record BLOCKED |
+| M-001 | Offline | Review exact-model supported audio/media formats and outputs |
+| M-002 | Blocked | Confirm actual playback/audio only with existing authorized controls and safe audio hardware; no setting changes |
+| C-003 | Offline | Record model/firmware coverage from public advisories without exploit reproduction |
+| C-004 | Offline | Compare documented platform, kernel, ABI and storage differences with related projects |
+| L-001 | Blocked | Measure CPU, RAM, kernel, ABI and filesystem only after a legitimate shell is established |
+| L-002 | Blocked | Verify USB enumeration and writable temporary storage after legitimate access |
+| L-003 | Blocked | Run minimal local service only after legitimate access and compatibility measurement |
+
+Tests marked blocked remain blocked until their stated prerequisites exist. This catalog does not authorize a new live operation or claim that any listed test has run.
+
+## Software regression tests
+
+`python -m unittest discover -s tests -v` exercises documentation checks and the offline firmware-manifest utility using synthetic data. These tests are separate from hardware experiment IDs and run without contacting the TV. Record the actual commit and CI run when reporting their outcome.
