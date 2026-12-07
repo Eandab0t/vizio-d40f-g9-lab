@@ -9,6 +9,8 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTROPY = ROOT / "tools" / "firmware_entropy.py"
+sys.path.insert(0, str(ROOT / "tools"))
+import firmware_entropy as fe  # noqa: E402
 
 
 def build_zip(path: Path, name: str, data: bytes) -> None:
@@ -56,6 +58,26 @@ class FirmwareEntropyTests(unittest.TestCase):
             )
             after = {p.relative_to(td_path) for p in td_path.rglob("*") if p.is_file()}
             self.assertEqual(before, after)
+
+
+    def test_probe_rejects_nonpositive_and_oversized(self):
+        with tempfile.TemporaryDirectory() as td:
+            archive = Path(td) / "pkg.zip"
+            build_zip(archive, "fw.utv", b"x" * 10)
+            for value in (0, -1, fe.MAX_SAMPLE_BYTES + 1):
+                with self.subTest(value=value), self.assertRaises(ValueError):
+                    fe.probe(archive, "fw.utv", value)
+
+    def test_cli_rejects_oversized_sample(self):
+        with tempfile.TemporaryDirectory() as td:
+            archive = Path(td) / "pkg.zip"
+            build_zip(archive, "fw.utv", b"x" * 100)
+            result = subprocess.run(
+                [sys.executable, str(ENTROPY), str(archive), "--member", "fw.utv", "--sample-bytes", str(fe.MAX_SAMPLE_BYTES + 1)],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("sample", result.stderr.lower())
 
 
 if __name__ == "__main__":

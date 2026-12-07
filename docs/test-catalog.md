@@ -38,6 +38,13 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 | C-003 | Offline | Record model/firmware coverage from public advisories without exploit reproduction | OBSERVED (scope-limited) | [offline source review](../experiments/2026-12-07-offline-source-review.md) |
 | C-004 | Offline | Compare documented platform, kernel, ABI and storage differences with related projects | OBSERVED | [offline source review](../experiments/2026-12-07-offline-source-review.md) |
 
+## Independent review (offline, 2026-12-07)
+
+| ID | Mode | Test | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Q-001 | Offline | Independent static review of offline tooling safety bounds and input validation (monitor limits and host validation, entropy sample bound, publication checks) | OBSERVED (4 defects/hardening items fixed on a separate review branch) | [independent tooling review](../experiments/2026-12-07-independent-tooling-review.md) |
+| Q-002 | Offline | Regression tests for the review fixes: runtime response-size cap, dotted-host validation, timeout bounds, entropy sample cap, UTF-8 BOM fixtures, clean CLI rejection | PASS (software simulation) | [independent tooling review](../experiments/2026-12-07-independent-tooling-review.md) |
+
 ## Proposed tests - not yet performed
 
 | ID | Mode | Test and acceptance criterion |

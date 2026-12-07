@@ -21,8 +21,12 @@ from typing import Any
 DEVICEINFO_PATH = "/state/device/deviceinfo"
 EUREKA_PATH = "/setup/eureka_info"
 MAX_BYTES = 256 * 1024
+MIN_BYTES = 1024
+MAX_BYTES_CEILING = 5 * 1024 * 1024
 MAX_SAMPLES = 20
 MAX_INTERVAL_S = 60.0
+MIN_TIMEOUT_S = 0.1
+MAX_TIMEOUT_S = 60.0
 HOST_RE = re.compile(r"^(?:localhost|[A-Za-z0-9](?:[A-Za-z0-9.-]{0,253}[A-Za-z0-9])?|\d{1,3}(?:\.\d{1,3}){3})$")
 
 # Allowlisted public fields (non-identifying technical metadata only).
@@ -54,12 +58,12 @@ def normalize_host(host: str) -> str:
     host = (host or "").strip()
     if not host or not HOST_RE.match(host):
         raise MonitorError("invalid host")
-    if host.count(".") == 3:
-        parts = host.split(".")
-        for p in parts:
-            n = int(p)
-            if n < 0 or n > 255 or str(n) != p:
-                raise MonitorError("invalid host")
+    labels = host.split(".")
+    if len(labels) == 4 and all(label.isdigit() for label in labels):
+        # Only all-numeric four-label names are treated as IPv4; other dotted
+        # names validate as hostnames instead of raising a bare ValueError.
+        if any(int(label) > 255 or str(int(label)) != label for label in labels):
+            raise MonitorError("invalid host")
     return host
 
 
@@ -87,9 +91,21 @@ def _is_http_url(url: str) -> bool:
     return url.startswith("http://") or url.startswith("https://")
 
 
-def fetch_json(url: str, *, timeout: float, insecure_tls: bool = False, max_bytes: int = MAX_BYTES) -> dict[str, Any]:
+def validate_timeout(timeout: float) -> float:
+    if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or not (MIN_TIMEOUT_S <= timeout <= MAX_TIMEOUT_S):
+        raise MonitorError(f"timeout must be {MIN_TIMEOUT_S}..{MAX_TIMEOUT_S} seconds")
+    return float(timeout)
+
+
+def fetch_json(url: str, *, timeout: float, insecure_tls: bool = False, max_bytes: int | None = None) -> dict[str, Any]:
     if not _is_http_url(url):
         raise MonitorError("unsupported URL scheme")
+    timeout = validate_timeout(timeout)
+    if max_bytes is None:
+        # Resolve at call time so a caller/CLI update of MAX_BYTES takes effect.
+        max_bytes = MAX_BYTES
+    if max_bytes < MIN_BYTES or max_bytes > MAX_BYTES_CEILING:
+        raise MonitorError("max_bytes out of range")
     ctx = None
     if url.startswith("https://"):
         ctx = ssl.create_default_context()
@@ -249,6 +265,7 @@ def summarize_samples(samples: list[dict[str, Any]], endpoint: str) -> dict[str,
 
 def fetch_target(host: str, *, timeout: float, insecure_tls: bool = False, baseline: dict[str, Any] | None = None) -> dict[str, Any]:
     host = normalize_host(host)
+    timeout = validate_timeout(timeout)
     report: dict[str, Any] = {"schema": "research.smartcast-monitor/v2", "mode": "live-single", "target": {"host_configured": True}}
     report["deviceinfo"] = _endpoint_result(name="deviceinfo", url=f"https://{host}:7345{DEVICEINFO_PATH}", timeout=timeout, insecure_tls=insecure_tls, picker=pick_deviceinfo, allow=DEVICEINFO_ALLOW)
     report["eureka"] = _endpoint_result(name="eureka", url=f"http://{host}:8008{EUREKA_PATH}", timeout=timeout, insecure_tls=False, picker=pick_eureka, allow=EUREKA_ALLOW)
@@ -266,6 +283,7 @@ def sample_target(host: str, *, count: int, interval_s: float, timeout: float, i
         raise MonitorError(f"sample count must be 1..{MAX_SAMPLES}")
     if interval_s < 0 or interval_s > MAX_INTERVAL_S:
         raise MonitorError(f"interval must be 0..{MAX_INTERVAL_S}")
+    timeout = validate_timeout(timeout)
     samples: list[dict[str, Any]] = []
     for i in range(count):
         sample = fetch_target(host, timeout=timeout, insecure_tls=insecure_tls, baseline=None)
@@ -309,36 +327,43 @@ def main() -> None:
     p.add_argument("--eureka-json", type=Path, help="Offline: parse a saved eureka JSON file.")
     args = p.parse_args()
 
-    if args.max_bytes < 1024 or args.max_bytes > 5 * 1024 * 1024:
+    if args.max_bytes < MIN_BYTES or args.max_bytes > MAX_BYTES_CEILING:
         p.exit(2, "--max-bytes out of range\n")
     MAX_BYTES = args.max_bytes
 
-    baseline = None
-    if args.baseline_json:
-        baseline = json.loads(args.baseline_json.read_text(encoding="utf-8"))
-        if not isinstance(baseline, dict):
-            p.exit(2, "baseline JSON must be an object\n")
+    try:
+        baseline = None
+        if args.baseline_json:
+            baseline = json.loads(args.baseline_json.read_text(encoding="utf-8-sig"))
+            if not isinstance(baseline, dict):
+                p.exit(2, "baseline JSON must be an object\n")
 
-    if args.sample is not None:
-        if not args.host:
-            p.exit(2, "--host is required with --sample\n")
-        print(json.dumps(sample_target(args.host, count=args.sample, interval_s=args.interval, timeout=args.timeout, insecure_tls=args.insecure_tls, baseline=baseline), indent=2, ensure_ascii=True))
-        return
+        if args.sample is not None:
+            if not args.host:
+                p.exit(2, "--host is required with --sample\n")
+            report = sample_target(args.host, count=args.sample, interval_s=args.interval, timeout=args.timeout, insecure_tls=args.insecure_tls, baseline=baseline)
+            print(json.dumps(report, indent=2, ensure_ascii=True))
+            return
 
-    if args.fetch:
-        if not args.host:
-            p.exit(2, "--host is required with --fetch\n")
-        print(json.dumps(fetch_target(args.host, timeout=args.timeout, insecure_tls=args.insecure_tls, baseline=baseline), indent=2, ensure_ascii=True))
-        return
+        if args.fetch:
+            if not args.host:
+                p.exit(2, "--host is required with --fetch\n")
+            report = fetch_target(args.host, timeout=args.timeout, insecure_tls=args.insecure_tls, baseline=baseline)
+            print(json.dumps(report, indent=2, ensure_ascii=True))
+            return
 
-    if args.deviceinfo_json or args.eureka_json:
-        di = json.loads(args.deviceinfo_json.read_text(encoding="utf-8")) if args.deviceinfo_json else None
-        eu = json.loads(args.eureka_json.read_text(encoding="utf-8")) if args.eureka_json else None
-        for name, obj in (("deviceinfo", di), ("eureka", eu)):
-            if obj is not None and not isinstance(obj, dict):
-                p.exit(2, f"{name} JSON must be an object\n")
-        print(json.dumps(build_report(deviceinfo=di, eureka=eu, baseline=baseline), indent=2, ensure_ascii=True))
-        return
+        if args.deviceinfo_json or args.eureka_json:
+            di = json.loads(args.deviceinfo_json.read_text(encoding="utf-8-sig")) if args.deviceinfo_json else None
+            eu = json.loads(args.eureka_json.read_text(encoding="utf-8-sig")) if args.eureka_json else None
+            for name, obj in (("deviceinfo", di), ("eureka", eu)):
+                if obj is not None and not isinstance(obj, dict):
+                    p.exit(2, f"{name} JSON must be an object\n")
+            print(json.dumps(build_report(deviceinfo=di, eureka=eu, baseline=baseline), indent=2, ensure_ascii=True))
+            return
+    except MonitorError as exc:
+        p.exit(2, f"{exc}\n")
+    except json.JSONDecodeError as exc:
+        p.exit(2, f"invalid JSON input: {exc.__class__.__name__}\n")
 
     p.exit(2, "choose --fetch, --sample, or --deviceinfo-json/--eureka-json\n")
 

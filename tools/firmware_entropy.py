@@ -7,6 +7,8 @@ import math
 from pathlib import Path
 from zipfile import ZipFile, BadZipFile
 
+MAX_SAMPLE_BYTES = 64 * 1024 * 1024
+
 
 def sample_entropy(data: bytes) -> float:
     if not data:
@@ -24,6 +26,8 @@ def sample_entropy(data: bytes) -> float:
 
 
 def probe(archive: Path, member_name: str, sample_bytes: int) -> dict:
+    if sample_bytes <= 0 or sample_bytes > MAX_SAMPLE_BYTES:
+        raise ValueError(f"sample_bytes must be 1..{MAX_SAMPLE_BYTES}")
     with ZipFile(archive, "r") as zf:
         info = zf.getinfo(member_name)
         with zf.open(info, "r") as fh:
@@ -50,6 +54,8 @@ def main():
         p.exit(2, "--sample-bytes must be positive\n")
     try:
         print(json.dumps(probe(args.archive, args.member, args.sample_bytes), indent=2, ensure_ascii=True))
+    except ValueError as exc:
+        p.exit(2, "Invalid sample size: " + str(exc) + "\n")
     except (OSError, BadZipFile, KeyError) as exc:
         p.exit(1, "Cannot read member: " + type(exc).__name__ + "\n")
 

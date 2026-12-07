@@ -44,3 +44,9 @@ See the [baseline report](../experiments/2026-12-07-baseline.md) for the consoli
 | E-022 | D40f-G9 manual documents USB media playback (FAT32, music/video/photos, .mp3/.jpg examples) in addition to firmware-update USB flow | Vizio UM D24h-G9/D40f-G9/D50x-G9/V505-G9 (2019), pp. 9, 42-45 | Confirmed (manufacturer documentation) | Not physically verified on specimen; codec/container matrix incomplete |
 | E-023 | D40f-G9 manual documents ports/outputs: 1 USB, 1 Ethernet, 2 HDMI, 1 Component, 1 Composite, 1 RF, audio out HDMI ARC/RCA/Digital Optical; Wireless-N | Vizio UM (pp. 9, 25, 50) | Confirmed (manufacturer documentation) | Not physically verified on specimen |
 | E-024 | SmartCast monitor hardened with bounded/offline-safe controls | `tools/smartcast_monitor.py` + `tests/test_smartcast_monitor.py` (synthetic/local servers) | Confirmed (software simulation) | No live TV test; real device response shapes may vary |
+
+## 2026-12-07 independent tooling review
+
+| ID | Finding | Evidence basis | Confidence | Limitation |
+|---|---|---|---|---|
+| E-025 | Independent review found and fixed five offline-tooling gaps: the monitor's response-size flag was parsed but not applied, dotted hostnames raised an uncaught `ValueError`, the request timeout had no upper bound, the entropy probe's sample size was unbounded, and the offline reader rejected the published BOM-prefixed JSON sample | Static review plus synthetic/loopback regression tests; [independent tooling review](../experiments/2026-12-07-independent-tooling-review.md) | Confirmed (software simulation) | Offline/synthetic only; no TV contact; branch-level change awaiting integration review |

@@ -253,6 +253,22 @@ class MonitorUnitTests(unittest.TestCase):
             self.assertEqual(report["deviceinfo"]["fields"]["MODEL_NAME"], "D40f-G9")
             self.assertEqual(report["deviceinfo"]["status"], "ok")
 
+    def test_offline_cli_accepts_utf8_bom_fixture(self):
+        with tempfile.TemporaryDirectory() as td:
+            di = Path(td) / "di.json"
+            di.write_text(json.dumps(DEVICEINFO_SAMPLE), encoding="utf-8-sig")
+            r = subprocess.run([sys.executable, str(MON), "--deviceinfo-json", str(di)], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(json.loads(r.stdout)["deviceinfo"]["fields"]["MODEL_NAME"], "D40f-G9")
+
+    def test_published_sample_report_is_readable(self):
+        sample = ROOT / "data" / "public" / "smartcast-monitor.sample.json"
+        r = subprocess.run([sys.executable, str(MON), "--deviceinfo-json", str(sample)], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        fields = json.loads(r.stdout)["deviceinfo"]["fields"]
+        self.assertEqual(fields["MODEL_NAME"], "D40f-G9")
+        self.assertIn("SYSTEM_VERSION", fields)
+
     def test_cli_rejects_bad_host(self):
         r = subprocess.run([sys.executable, str(MON), "--fetch", "--host", "http://127.0.0.1"], capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0)
@@ -271,6 +287,41 @@ class MonitorUnitTests(unittest.TestCase):
         self.assertEqual(report["deviceinfo_summary"]["samples"], 2)
         self.assertIn("failure_count", report["deviceinfo_summary"])
         self.assertIn("latency_ms", report["deviceinfo_summary"])
+
+    def test_runtime_max_bytes_is_enforced(self):
+        class H(_Handler):
+            body = b'{"pad": "' + b"a" * 5000 + b'"}'
+        srv = start_server(H)
+        original = sm.MAX_BYTES
+        try:
+            sm.MAX_BYTES = 1024  # simulates --max-bytes 1024
+            with self.assertRaises(sm.MonitorError) as ctx:
+                sm.fetch_json(f"http://127.0.0.1:{srv.server_port}/x", timeout=2)
+            self.assertIn("too large", str(ctx.exception))
+        finally:
+            sm.MAX_BYTES = original
+            srv.shutdown(); srv.server_close()
+
+    def test_dotted_non_ipv4_host_is_validated(self):
+        self.assertEqual(sm.normalize_host("a.b.c.d"), "a.b.c.d")
+        self.assertEqual(sm.normalize_host("1.2.3.a"), "1.2.3.a")
+        for bad in ["1.2.3.256", "01.2.3.4", "1.2.3.a."]:
+            with self.subTest(host=bad), self.assertRaises(sm.MonitorError):
+                sm.normalize_host(bad)
+
+    def test_timeout_bounds(self):
+        for bad in [0, -1, 0.099, sm.MAX_TIMEOUT_S + 1, float("inf"), float("nan")]:
+            with self.subTest(timeout=bad), self.assertRaises(sm.MonitorError):
+                sm.fetch_target("127.0.0.1", timeout=bad)
+        self.assertEqual(sm.validate_timeout(sm.MIN_TIMEOUT_S), sm.MIN_TIMEOUT_S)
+
+    def test_cli_rejects_out_of_range_timeout_and_sample(self):
+        cases = (["--fetch", "--host", "127.0.0.1", "--timeout", "100000"], ["--sample", "999", "--host", "127.0.0.1"])
+        for args in cases:
+            with self.subTest(args=args):
+                r = subprocess.run([sys.executable, str(MON), *args], capture_output=True, text=True)
+                self.assertEqual(r.returncode, 2, r.stderr)
+                self.assertNotIn("Traceback", r.stderr)
 
     def test_fetch_target_rejects_bad_host(self):
         with self.assertRaises(sm.MonitorError):
