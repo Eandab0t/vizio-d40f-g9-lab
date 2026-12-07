@@ -56,7 +56,7 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 | N-008 | Live read-only | Collect 10 spaced samples of known endpoint latency; record median, range and failures |
 | N-009 | Live read-only | Record uptime progression where exposed; do not induce reboots |
 | N-010 | Live read-only | Record stock power/Ethernet state where exposed |
-| U-003 | Live read-only | Check only already-documented metadata for an explicit USB-state field; if unavailable, record BLOCKED |
+| U-003 | Live read-only | Check only already-documented metadata for an explicit USB-state field; if unavailable, record BLOCKED. Prep (offline): no USB/storage field seen in reviewed public SmartCast client source (get-air/vizio, 2026-12-07). |
 | M-002 | Blocked | Confirm actual playback/audio only with existing authorized controls and safe audio hardware; no setting changes |
 | L-001 | Blocked | Measure CPU, RAM, kernel, ABI and filesystem only after a legitimate shell is established |
 | L-002 | Blocked | Verify USB enumeration and writable temporary storage after legitimate access |

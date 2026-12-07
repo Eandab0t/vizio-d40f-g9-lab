@@ -36,3 +36,10 @@ Vizio-Root (MG186/V505-G9, different platform) reports Alpine USB live OS boot a
 ## Limitation
 
 No model-specific documentation found for USB boot into Linux, USB shell/ADB, autorun scripts, or arbitrary executable loading. Without a supported shell/execution mechanism or on-screen confirmation, USB enumeration status cannot be established by zero-cost software-only means from this repo. Record as unknown; do not invent a test.
+
+## Public SmartCast API surface (offline review, U-003 context)
+
+Source reviewed (2026-12-07): get-air/vizio (public SmartCast client library) README and source (`src/Protocol.ts`, `src/Client.ts`, `src/Schemas.ts`, `src/Remote.ts`; commit-reviewed via GitHub raw file fetch, no device contact).
+
+- The library exposes documented control/metadata endpoints (power/input/volume/app/remote/key/text/pairing and related state). No USB, storage, drive, or media-file enumeration field/endpoint was observed in the reviewed source.
+- This is a negative documentation observation only: absence from this client does not prove the firmware exposes no USB-state field. U-003 remains a live read-only test (blocked by safety/identity gate) to check already-documented metadata endpoints on the target for an explicit USB-state field; if unavailable, record BLOCKED/NOT OBSERVED.

@@ -50,3 +50,9 @@ See the [baseline report](../experiments/2026-12-07-baseline.md) for the consoli
 | ID | Finding | Evidence basis | Confidence | Limitation |
 |---|---|---|---|---|
 | E-025 | Independent review found and fixed five offline-tooling gaps: the monitor's response-size flag was parsed but not applied, dotted hostnames raised an uncaught `ValueError`, the request timeout had no upper bound, the entropy probe's sample size was unbounded, and the offline reader rejected the published BOM-prefixed JSON sample | Static review plus synthetic/loopback regression tests; [independent tooling review](../experiments/2026-12-07-independent-tooling-review.md) | Confirmed (software simulation) | Offline/synthetic only; no TV contact; verified and integrated into main (2026-12-07) |
+
+## 2026-12-07 offline USB metadata prep
+
+| ID | Finding | Evidence basis | Confidence | Limitation |
+|---|---|---|---|---|
+| E-025 | Public SmartCast client source reviewed shows no USB/storage/media enumeration field | get-air/vizio source (`Protocol.ts`, `Client.ts`, `Schemas.ts`, `Remote.ts`, fetched 2026-12-07) | Confirmed for reviewed snapshot | Not proof firmware lacks USB-state field; U-003 live read-only check still blocked by safety gate |
