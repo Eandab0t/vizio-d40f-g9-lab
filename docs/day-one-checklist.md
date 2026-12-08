@@ -17,7 +17,7 @@ Test IDs F-020 (once performed). Nothing here has been run, because no execution
 | # | Unknown | The one command or file read | What a useful answer looks like | If it fails |
 |---|---|---|---|---|
 | 1 | Is this the right device, and what identity does the firmware claim? | `cat /proc/device-tree/model; echo; uname -a` | A model string and a kernel release line | No `/proc/device-tree` means an older or non-DT kernel; `uname` alone still answers the kernel question |
-| 2 | Architecture and word size | `uname -m` then `getconf LONG_BIT 2>/dev/null || echo getconf-missing` | `aarch64` + `64`, or `armv7l` + `32` | If `getconf` is absent, `uname -m` is sufficient |
+| 2 | Architecture and word size | `uname -m`, then `getconf LONG_BIT` | `aarch64` + `64`, or `armv7l` + `32` | If `getconf` is absent, `uname -m` is sufficient |
 | 3 | C library and loader | `ldd --version 2>&1; ls -l /lib/ld-* 2>/dev/null` | musl prints `musl libc`, glibc prints `GNU C Library`; the loader path names the ABI (`ld-musl-aarch64.so.1` vs `ld-linux-aarch64.so.1`) | A missing `ldd` on a static-only userspace is a finding, not a problem |
 | 4 | Full kernel identity and build | `cat /proc/version; cat /proc/cmdline` | Compiler and build date; the boot args name the console, root device and any `androidboot`/`mtk` switches | Either file unreadable is unusual and worth recording as such |
 | 5 | CPU model, cores, clocks | `cat /proc/cpuinfo` then `ls /sys/devices/system/cpu/` and `cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq 2>/dev/null` | `CPU implementer`/`CPU part` decode the core; the cpufreq file gives a real clock in kHz | No cpufreq directory means the clock is fixed or managed elsewhere |
