@@ -4,6 +4,8 @@ Prepared 2026-12-08. **Nothing in this file has been sent.** Sending requires th
 
 These drafts ask only for source code, public documentation and non-destructive technical information. They do not request exploit payloads, credentials, DRM keys or proprietary applications.
 
+**Exception, 2026-12-08:** §1c was approved by the owner and is being dispatched from the owner's own account. Its approved text is archived verbatim at [outreach/2026-12-08-tpv-source-request.md](outreach/2026-12-08-tpv-source-request.md) and tracked in the [outreach log](outreach-log.md). That archived text, not the draft below, is what was approved. Everything else in this file remains unsent.
+
 ## 1. Vizio — complete corresponding source request
 
 **Channel:** Vizio support (public support site; phone, chat or text). The in-TV offer is at Extras → About → License List and appears only when the TV is connected to the internet. Vizio support escalates source requests and quotes a processing fee (per the 2025 SFC court exhibit). The same exhibit shows the support flow as actually used: a chat form requiring first/last name, email and "model or serial number", in which the requester wrote "as offered in the Extras → About → Licenses". Expect to be asked for the model number; supply the serial only privately if required.
@@ -55,6 +57,8 @@ These drafts ask only for source code, public documentation and non-destructive 
 **Owner notes:** do not send this as a separate ticket if §1 is already open — append it. Do not accept an offer to "remote in" or to have the set serviced; nothing here needs device access.
 
 ## 1c. TPV / TP Vision — platform identity and source-package question
+
+**Status 2026-12-08: superseded — approved and dispatched.** The approved text differs from this draft (it adds device details, six numbered requests and a no-fee statement) and is archived verbatim at [outreach/2026-12-08-tpv-source-request.md](outreach/2026-12-08-tpv-source-request.md).
 
 **Channel:** `open.source@tpv-tech.com`, the address TP Vision Europe B.V. prints in its Philips TV manuals ("write in English to …"; the offer is valid for three years after purchase). A postal fallback is the Open Source Team via TPV's published contact addresses. This is a new route opened by the `TP.MT5581` board naming, which follows TPV's convention.
 
@@ -182,7 +186,7 @@ These drafts ask only for source code, public documentation and non-destructive 
 
 ## Approval checklist
 
-- [ ] Owner has read the draft and approved the exact recipient and text.
+- [ ] Owner has read the draft and approved the exact recipient and text. (§1c satisfied 2026-12-08; the archived text is the approved version.)
 - [ ] The message is sent from the owner's account, not by the agent.
 - [ ] No serial, MAC, DIID, private IP, address, token or purchase document is included in the repository.
 - [ ] The sent date, recipient and any case number are recorded under `local-only/`.

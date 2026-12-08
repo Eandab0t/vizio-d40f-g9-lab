@@ -14,6 +14,8 @@
 | **MT7601U USB radio (mainline `mt7601u`)** | Linux master `init.c`/`usb.c` and commit `c869f77d`, read 2026-12-08 | Station mode only; firmware `mediatek/mt7601u.bin` v34; AP only via the out-of-tree vendor driver | Applies to the fitted module's silicon; says nothing about MT5581 and nothing about the TV's kernel |
 | **TP.MT5581 board family (`PB756`, D43FX-F4)** | Trade listings, 2026-12-08 | The same board family appears in another Vizio model with a different panel (`PB756` / `60101-03237`) | Family-level only; no document covers `PB761`, and board numbers do not transfer between suffixes |
 | **V400HJ9 panel family (PE1, MD1, D03)** | Innolux PE1 specification v1.0 (2017-11-24); MD1 trade data | 40 inch 1080p, 2-channel LVDS 8-bit 51-pin, 12 V, external WLED without driver | `D03` itself has no located datasheet; family data is inferred for it |
+| **MStar `mboot` / U-Boot 2011.06 tree (25+ platforms)** | `neuschaefer/mstar-mboot` platform documentation, read 2026-12-08 | Public MStar bootloader source with per-platform boot ROM and MIU/DRAM data; platforms are code-named, the storage layer is NAND, and there is no MT5581 directory | **Different generation, no MT5581 support**; naming and architecture reference only, no code or address reuse (E-071) |
+| **MT7601U radio on a generic Linux host** | mainline `mt7601u`, linux-firmware `WHENCE`, read 2026-12-08 | One GPL driver plus one redistributable-but-proprietary blob (`mediatek/mt7601u.bin` v34); no vendor daemon or host calibration file | The only bring-up that needs no MT5581 source - and still not source-only (E-073) |
 
 ## Rules
 

@@ -13,7 +13,7 @@ Status words follow the project scale: Confirmed (observed or measured), Reporte
 | Device inventory note | Local, ignored | Observed version strings, open ports, identity correlation | Nothing; identifiers must stay local |
 | Operator notes | Local, ignored | Scope and safety decisions | Nothing |
 | Repository records | 12 experiment records, evidence E-001–E-046 | All prior observations and negatives | Cross-checks only |
-| Draft source request | Local, ignored; mirrored unsent in [outreach drafts](outreach-drafts.md) | Request text prepared | Owner approval to send |
+| Source request to TPV (§1c) | Approved text archived in [docs/outreach/2026-12-08-tpv-source-request.md](outreach/2026-12-08-tpv-source-request.md) | Approved 2026-12-08; dispatch in progress from the owner's account | A reply, or a reminder after 30 days |
 
 **Absent (the important negative):** there is no firmware dump, no partition image, no boot log, no UART capture, no packet capture, no service-manual scan, no board photograph of this specimen, no service-menu capture, and no saved raw SmartCast response. The only primary technical artifact is the public OTA package. Every board-level fact therefore still depends on disassembly, a shell, or technician documentation.
 
@@ -97,7 +97,7 @@ Re-ranked again after the radio was identified: that question is answered and le
 | 7 | What are the RAM and eMMC parts and capacities? | Blocked, ask ready | Technician service manual or parts list, now drafted as a support question ([outreach drafts](outreach-drafts.md) §1b), or a bare-board photograph | Heatsink covers the parts; disassembly not authorized; no public listing names them (H-012) |
 | 8 | What kernel version, libc and filesystem layout does it run? | Blocked | The directory (#4) names modules; a shell would confirm at runtime | #4 or #5 |
 | 9 | Is CVE-2021-27944 applicable to this firmware? | Blocked | Compare SCPL version and endpoint family against the advisory, without exercising it | No exploit authorization; and it would not be used if applicable |
-| 10 | What does Vizio's corresponding source for MT5581 contain? | Blocked | The prepared CCS/OSS request, or the SFC outcome | Owner approval to send; possible fee; no verdict as of 2026-12-08. Answers Goal A only: the 2025-12-23 order confirms no reinstall obligation (F-019) |
+| 10 | What does Vizio's corresponding source for MT5581 contain? | Blocked | The prepared CCS/OSS request, or the SFC outcome | §1c is dispatching (2026-12-08) but asks TPV; the Vizio §1 request is still unsent and possibly fee-bearing; no verdict as of 2026-12-08. Answers Goal A only: the 2025-12-23 order confirms no reinstall obligation (F-019) |
 
 ## 8. If the archive stays closed
 
@@ -122,3 +122,4 @@ Bluntly: offline work can explain what the television *is* and how its update an
 - **Record-level signal** — closed: all 243 records are catalogued and the ciphertext-block structure is characterised; nothing further is derivable from clear headers alone (F-017/F-018).
 - **Public MT5581 source and mainline support searches** — closed in earlier rounds (E-030, E-028).
 - **Service-menu item documentation** — closed: no item-level source exists in anything reviewed.
+- **Public MStar bootloader support for MT5581** — closed: the public mboot tree covers 25+ older code-named MStar platforms, has no MT5581 directory, and is NAND-era (E-071).

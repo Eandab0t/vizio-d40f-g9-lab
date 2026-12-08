@@ -31,6 +31,10 @@ The owner reports a USB flash drive is physically connected. Enumeration, mount,
 - Manufacturer-documented (Firmware Information 156): USB `.utv` firmware update flow (FAT32, two files, "No Signal" input). Proprietary update container, not app/boot path.
 - No documented USB boot-to-Linux, USB shell/ADB, autorun script, or arbitrary executable loading for this model. Do not write to or format the drive.
 
+## Outreach (owner-approved)
+- **§1c TPV source/identity request: decided.** The owner approved the exact text on 2026-12-08, and dispatch from the owner's own account is in progress. The approved text is archived verbatim at [docs/outreach/2026-12-08-tpv-source-request.md](docs/outreach/2026-12-08-tpv-source-request.md) and its status is tracked in [docs/outreach-log.md](docs/outreach-log.md). A reminder is considered if no reply arrives within 30 days. No reply exists yet and none is characterised.
+- §1/§1b (Vizio) and drafts 2-7 remain unsent. Vizio publishes no OSS/GPL portal; `copyright@vizio.com` is a DMCA copyright-agent address, not a source channel (E-070). Vizio's own filings name TPV among its contract manufacturers, but no public record maps `LINIXTAU` to a build house (E-070).
+
 ## Blockers / unknowns (exact blockers)
 - No supported shell or arbitrary application execution path found on stock firmware (network control APIs only; USB update is signed/encrypted `.utv` only).
 - Exact CPU core/clock, RAM, eMMC capacity, kernel version, userspace ABI/libc, filesystem layout, and USB controller/enumeration details unknown (not exposed by SmartCast APIs; no shell).
@@ -54,6 +58,6 @@ The owner reports a USB flash drive is physically connected. Enumeration, mount,
 3. If safe/isolated/enclosed and identity-verified hardware is available, run only the read-only SmartCast monitor against the known single target (N-004..N-010/U-003) with local-only raw output; no scan/pairing/writes/exploits.
 4. Do not attempt CVE applicability testing without separate explicit written authorization and a scoped non-destructive plan. **Not authorized.**
 5. Keep Linux-agent/USB-boot tracks blocked until a legitimate, authorized execution path and measured ABI/kernel/storage exist.
-6. Owner review/approval of the outreach drafts, then send only from the owner's account; record replies locally.
+6. §1c is decided and dispatching (2026-12-08): watch for a reply and consider a reminder after 30 days. §1/§1b and drafts 2-7 still need owner review, and any message is sent only from the owner's account; replies are recorded locally.
 7. Monitor the SFC v. Vizio verdict and any CCS release (expected three to six months after trial conclusion; nothing published as of 2026-12-08); keep public archive and service-documentation searches open, prioritizing technician-gated schematics over repeated open-web searches.
 8. Resume the archive thread only on a newly published `00199D-0156` modulus: no public source exists (F-016), there is no vendor PC-side updater, and device-side or private-key routes are excluded. The acceptance test and the full resume input are in the [study map](docs/study-map.md).

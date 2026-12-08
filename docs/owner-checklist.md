@@ -60,3 +60,11 @@ the label.
 | Wi-Fi card marking | W7LM1110 (PCB marking W7L) |
 
 The board-revision question narrowed to the version family (LINIXTAU) but is not closed: the exact `6M03...` sticker value is still unread. Every result remains tied to one D40f-G9 of that family. See the label table in [hardware identification](hardware-identification.md).
+
+## Decisions
+
+| Date | Question | Decision | Record |
+| --- | --- | --- | --- |
+| 2026-12-08 | Should the §1c source and platform-identity request to `open.source@tpv-tech.com` be sent? | **Decided: yes.** The owner approved the exact text, and it is being dispatched from the owner's own account. A reminder is considered if no reply arrives within 30 days | [Approved text](outreach/2026-12-08-tpv-source-request.md), [outreach log](outreach-log.md) |
+
+The §1 and §1b requests to Vizio support, and drafts 2-7, remain unsent; their approval state is unchanged.
