@@ -58,6 +58,7 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 | F-016 | Offline | Search legitimate public sources for the `00199D-0156` modulus: full key-set enumeration, key provenance, vendor update tooling | OBSERVED (negative: no public source; keys are device-derived) | [key-material hunt](../experiments/2026-12-08-key-material-hunt.md) |
 | F-017 | Offline | Catalogue every record from clear headers (index, length, image id, offsets) and test what the size classes imply | OBSERVED (243 records, three length classes, one OUI and image id throughout) | [record census and yield](../experiments/2026-12-08-record-census-and-decryption-yield.md) |
 | F-018 | Offline | Compare first/last ciphertext blocks and key-header hashes across records to characterise key reuse | OBSERVED (242 of 243 share the first block; one key, one plaintext prefix) | [record census and yield](../experiments/2026-12-08-record-census-and-decryption-yield.md) |
+| H-011 | Offline | Identify the wireless module and its silicon from public certification filings and manufacturer documentation | OBSERVED (GSD W7LM1110 / MT7601U; 2.4 GHz only; no Bluetooth) | [hardware identification](hardware-identification.md) |
 
 ## Independent review (offline, 2026-12-07)
 
