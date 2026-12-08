@@ -45,4 +45,6 @@ Deleting content in a new commit does not erase earlier public commits, forks or
 
 ## Correspondence and attribution
 
-Do not publish verbatim private correspondence, sender addresses, individual signatures, approval timestamps, personal decisions or AI session transcripts. Publish a neutral dated summary of the technical request and verified outcome. Public organizational contacts and source attributions may remain where relevant. Device-specific serial prefixes remain local; public model/version references from vendor sources may be cited without linking them to a unique specimen identifier.
+Do not publish verbatim private correspondence, sender addresses, individual signatures, approval timestamps, personal decisions or AI session transcripts. Publish a neutral dated summary of the technical request and verified outcome.
+
+When a finding originates in private material, publish only the technical fact and the public source that supports it. Do not reproduce the private document, its identifiers, or the exchange around it, and do not phrase an operator decision as a research instruction. Public organizational contacts and source attributions may remain where relevant. Device-specific serial prefixes remain local; public model/version references from vendor sources may be cited without linking them to a unique specimen identifier.
