@@ -6,5 +6,6 @@ Start with the [test catalog](../docs/test-catalog.md). Use the [experiment temp
 | --- | --- |
 | [2026-12-07 baseline](2026-12-07-baseline.md) | Consolidated historical hardware, network, firmware, USB and prior-art observations |
 | [2026-12-08 source channel and identifier review](2026-12-08-source-channel-and-identifier-review.md) | Vizio CCS channel, public MT5581 source search, MT5581VHBJ grouping, sibling MT5886 comparison, service documentation and diagnostic interfaces |
+| [2026-12-08 docket, OSS drops and silicon identification](2026-12-08-docket-oss-and-silicon-identification.md) | SFC docket status and CCS coverage, Vizio OSS drop history, MT5581 part markings and board revisions, transferable sibling prior art, service-documentation gates |
 
 A planned or blocked test is not a performed experiment. Publish only redacted summaries.

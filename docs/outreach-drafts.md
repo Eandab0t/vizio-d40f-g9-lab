@@ -6,7 +6,7 @@ These drafts ask only for source code, public documentation and non-destructive 
 
 ## 1. Vizio — complete corresponding source request
 
-**Channel:** Vizio support (public support site; phone, chat or text). The in-TV offer is at Extras → About → License List and appears only when the TV is connected to the internet. Vizio support escalates source requests and quotes a processing fee (per the 2025 SFC court exhibit).
+**Channel:** Vizio support (public support site; phone, chat or text). The in-TV offer is at Extras → About → License List and appears only when the TV is connected to the internet. Vizio support escalates source requests and quotes a processing fee (per the 2025 SFC court exhibit). The same exhibit shows the support flow as actually used: a chat form requiring first/last name, email and "model or serial number", in which the requester wrote "as offered in the Extras → About → Licenses". Expect to be asked for the model number; supply the serial only privately if required.
 
 **Subject:** Complete corresponding source request — Vizio D40f-G9 (TP.MT5581.PB761), firmware 4.600.601.0-8
 
@@ -112,6 +112,24 @@ These drafts ask only for source code, public documentation and non-destructive 
 > A sibling Vizio platform (V505-G9 / MT5886 / MG186) has a documented mainline 6.12 bring-up with Mali-450 `lima`, 4× Cortex-A53 and STAR Ethernet. I am researching whether the MT5581-based D40f-G9 could reuse that work.
 >
 > Is there existing interest or documentation in your project for MT5581/Mali-450 TV SoCs, or would this remain a standalone port? I am not requesting a build or support commitment; I am looking for prior art and maintainer contacts.
+>
+> Thank you.
+
+## 7. opensource-vizio organization — MT5581 drop question
+
+**Channel:** GitHub issue on the `opensource-vizio` organization profile repository (public). Justified by the 2026-12-08 review: the org is actively publishing (latest push 2026-12-01) but covers only 5583/5586/5586F/5586L/5691/5693/5695/5695s/NT72690.
+
+**Subject:** Is there an MT5581/MTK5581 source package for 2018–2019 D-series TVs?
+
+**Body:**
+
+> Hello,
+>
+> Thank you for maintaining the GPL/LGPL source drops here. I am researching a Vizio D40f-G9 (mainboard TP.MT5581.PB761, platform `MTK5581-1.3.1127.946.1-b591289-793345a`).
+>
+> The repositories here cover the 5583, 5586, 5586F/L, 5691, 5693, 5695 and NT72690 families. Is there, or was there ever, a published package for the MT5581/MTK5581 family used in the 2018–2019 D-series (D40f-G9 and siblings)? If one exists under a name I have not recognized, a pointer would be enough.
+>
+> I am not asking for anything proprietary or for redistribution of binaries — only whether an applicable source package is published. I have prepared, but not sent, a corresponding-source request to Vizio support.
 >
 > Thank you.
 

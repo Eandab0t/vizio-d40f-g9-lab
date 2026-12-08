@@ -45,6 +45,13 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 | H-005 | Offline | Cross-check alternative platform identifiers and sibling SoCs | OBSERVED / INFERRED | [source channel review](../experiments/2026-12-08-source-channel-and-identifier-review.md) |
 | H-006 | Offline | Search exact-board service manual and schematic | INCONCLUSIVE (not found publicly) | [source channel review](../experiments/2026-12-08-source-channel-and-identifier-review.md) |
 | D-001 | Offline | Document public Vizio service-menu and developer-interface claims | OBSERVED (documented, not tested) | [source channel review](../experiments/2026-12-08-source-channel-and-identifier-review.md) |
+| F-011 | Offline | Re-check SFC v. Vizio status, verdict and any released CCS model list | OBSERVED (no verdict or CCS publication as of 2026-12-08) | [docket and identification review](../experiments/2026-12-08-docket-oss-and-silicon-identification.md) |
+| F-012 | Offline | Check Vizio public source organization for later MT5581 drops | OBSERVED (channel active; no MT5581 drop) | [docket and identification review](../experiments/2026-12-08-docket-oss-and-silicon-identification.md) |
+| H-007 | Offline | Identify silicon part markings and package variants for MT5581 | REPORTED (no datasheet located) | [docket and identification review](../experiments/2026-12-08-docket-oss-and-silicon-identification.md) |
+| H-008 | Offline | Cross-reference board, panel and component part numbers and revision families | OBSERVED (vendor metadata) | [docket and identification review](../experiments/2026-12-08-docket-oss-and-silicon-identification.md) |
+| H-009 | Offline | Review transferable sibling kernel and boot prior art | REPORTED (different SoCs; no port) | [docket and identification review](../experiments/2026-12-08-docket-oss-and-silicon-identification.md) |
+| H-010 | Offline | Search multilingual service documentation and record access gates | INCONCLUSIVE (gated channels recorded) | [docket and identification review](../experiments/2026-12-08-docket-oss-and-silicon-identification.md) |
+| D-002 | Offline | Review non-invasive identification methods; none executed | OBSERVED (reviewed, not executed) | [docket and identification review](../experiments/2026-12-08-docket-oss-and-silicon-identification.md) |
 
 ## Independent review (offline, 2026-12-07)
 
