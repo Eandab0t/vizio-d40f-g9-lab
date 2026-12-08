@@ -78,6 +78,10 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 | N-008 | Live read-only | Collect 10 spaced samples of known endpoint latency; record median, range and failures |
 | N-009 | Live read-only | Record uptime progression where exposed; do not induce reboots |
 | N-010 | Live read-only | Record stock power/Ethernet state where exposed |
+| N-014 | Live read-only, approval required | One metadata `GET` on the documented deviceinfo endpoint; acceptance: status and parsed allowlisted fields recorded, or NOT OBSERVED with the error class. See [sign-off sheet](live-check-signoff.md) |
+| N-015 | Live read-only, approval required | One cast metadata `GET` on the documented Eureka endpoint; acceptance: build/uptime/setup state captured or NOT OBSERVED. See [sign-off sheet](live-check-signoff.md) |
+| N-016 | Live read-only, approval required | One `GET` each to the two already-known open ports 9000 and 8443, root path only; acceptance: protocol identified or NOT OBSERVED. See [sign-off sheet](live-check-signoff.md) |
+| N-017 | Live read-only, approval required | Ten spaced metadata samples, no induced reboot; acceptance: uptime series recorded, partial series reported as n of 10. See [sign-off sheet](live-check-signoff.md) |
 | U-003 | Live read-only | Check only already-documented metadata for an explicit USB-state field; if unavailable, record BLOCKED |
 | M-002 | Blocked | Confirm actual playback/audio only with existing authorized controls and safe audio hardware; no setting changes |
 | L-001 | Blocked | Measure CPU, RAM, kernel, ABI and filesystem only after a legitimate shell is established |
