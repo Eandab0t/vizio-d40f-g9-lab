@@ -92,6 +92,16 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 
 Tests marked blocked remain blocked until their stated prerequisites exist. This catalog does not authorize a new live operation or claim that any listed test has run.
 
+## Preparation artefacts (offline, built ahead of access)
+
+Nothing in this section runs against hardware. Each row exists so that the day access arrives, the work is already specified and reviewable.
+
+| ID | Mode | Artefact | State | Evidence |
+|---|---|---|---|---|
+| P-001 | Offline | Static execution probe: one read-only C source plus multi-target build recipe | WRITTEN, NOT BUILT (no compiler on the workstation) | [probe](../probe/README.md), E-055 |
+| P-002 | Offline | Day-one checklist: ordered read-only commands for every blocked Goal A unknown | WRITTEN, NOT EXECUTED | [day-one checklist](day-one-checklist.md), E-056 |
+| P-003 | Offline | Level 2 baseline: ten testable stock-capability checks with expected responses | WRITTEN, NOT EXECUTED | [Level 2 baseline](level2-baseline.md), E-057 |
+
 ## Software regression tests
 
 `python -m unittest discover -s tests -v` exercises documentation checks and the offline firmware-manifest utility using synthetic data. It also covers the firmware entropy probe and SmartCast monitor parsing/safety behavior (synthetic/offline only). These tests are separate from hardware experiment IDs and run without contacting the TV. Record the actual commit and CI run when reporting their outcome.

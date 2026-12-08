@@ -36,6 +36,8 @@ Baseline firmware: system `4.600.601.0-8`, platform `MTK5581-1.3.1127.946.1-b591
 | Experiments and test coverage | [Test catalog](docs/test-catalog.md) · [Experiment records](experiments/README.md) |
 | Methods, privacy and data management | [Research methodology](docs/methodology.md) · [Storage and publication](docs/data-management.md) |
 | Next work | [Research plan](docs/research-plan.md) |
+| Ready for the day access arrives | [Day-one checklist](docs/day-one-checklist.md) · [Level 2 baseline](docs/level2-baseline.md) · [Execution probe](probe/README.md) |
+| Cycle log | [Progress](PROGRESS.md) |
 | Independent contributions | [Contributing](CONTRIBUTING.md) · [Research boundaries](SECURITY.md) |
 
 ## Reproduce offline checks
