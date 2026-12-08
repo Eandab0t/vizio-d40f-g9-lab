@@ -56,6 +56,8 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 | F-014 | Offline | Test payload recoverability: standard codecs, keystream reuse, block repetition, 4 KiB entropy sweep | OBSERVED (negative: opaque to every test) | [container format and study map](../experiments/2026-12-08-container-format-and-study-map.md) |
 | F-015 | Offline | Test every public UTV RSA modulus against the package key header | BLOCKED (no matching key; needs the `00199D-0156` modulus) | [container format and study map](../experiments/2026-12-08-container-format-and-study-map.md) |
 | F-016 | Offline | Search legitimate public sources for the `00199D-0156` modulus: full key-set enumeration, key provenance, vendor update tooling | OBSERVED (negative: no public source; keys are device-derived) | [key-material hunt](../experiments/2026-12-08-key-material-hunt.md) |
+| F-017 | Offline | Catalogue every record from clear headers (index, length, image id, offsets) and test what the size classes imply | OBSERVED (243 records, three length classes, one OUI and image id throughout) | [record census and yield](../experiments/2026-12-08-record-census-and-decryption-yield.md) |
+| F-018 | Offline | Compare first/last ciphertext blocks and key-header hashes across records to characterise key reuse | OBSERVED (242 of 243 share the first block; one key, one plaintext prefix) | [record census and yield](../experiments/2026-12-08-record-census-and-decryption-yield.md) |
 
 ## Independent review (offline, 2026-12-07)
 

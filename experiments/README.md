@@ -9,5 +9,6 @@ Start with the [test catalog](../docs/test-catalog.md). Use the [experiment temp
 | [2026-12-08 docket, OSS drops and silicon identification](2026-12-08-docket-oss-and-silicon-identification.md) | SFC docket status and CCS coverage, Vizio OSS drop history, MT5581 part markings and board revisions, transferable sibling prior art, service-documentation gates |
 | [2026-12-08 container format and study map](2026-12-08-container-format-and-study-map.md) | MG156 container geometry and format identification, payload-opacity negatives, public key-coverage limit, inventory of material held |
 | [2026-12-08 key-material hunt](2026-12-08-key-material-hunt.md) | Search of legitimate public sources for the `00199D-0156` modulus; key provenance; why no PC-side updater exists |
+| [2026-12-08 record census and decrypt yield](2026-12-08-record-census-and-decryption-yield.md) | All 243 records catalogued, shared-first-block proof and its limits, module granularity, and what one decryption would answer |
 
 A planned or blocked test is not a performed experiment. Publish only redacted summaries.
