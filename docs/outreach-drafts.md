@@ -1,0 +1,125 @@
+# Outreach drafts — not sent
+
+Prepared 2026-12-08. **Nothing in this file has been sent.** Sending requires the owner's explicit approval and must be done from the owner's own account. Do not add a serial number, MAC address, DIID, private IP, address, proof-of-purchase image or account token to this repository; the owner supplies those privately if a recipient requires them.
+
+These drafts ask only for source code, public documentation and non-destructive technical information. They do not request exploit payloads, credentials, DRM keys or proprietary applications.
+
+## 1. Vizio — complete corresponding source request
+
+**Channel:** Vizio support (public support site; phone, chat or text). The in-TV offer is at Extras → About → License List and appears only when the TV is connected to the internet. Vizio support escalates source requests and quotes a processing fee (per the 2025 SFC court exhibit).
+
+**Subject:** Complete corresponding source request — Vizio D40f-G9 (TP.MT5581.PB761), firmware 4.600.601.0-8
+
+**Body:**
+
+> Hello,
+>
+> I own a Vizio D40f-G9 whose mainboard is marked TP.MT5581.PB761. The TV reports system version 4.600.601.0-8 and platform build MTK5581-1.3.1127.946.1-b591289-793345a. The TV's Extras → About → License List offers applicable source code on request.
+>
+> I am requesting the complete corresponding source code for the GPLv2- and LGPLv2.1-licensed software in this television, as required by GPLv2 section 3 and LGPLv2.1 section 6. Please provide, for the exact software versions installed on this unit:
+>
+> 1. written confirmation of the source offer and any processing fee;
+> 2. the complete corresponding source for the Linux kernel or kernels, bootloader/U-Boot, BusyBox, C library, systemd, FFmpeg and the other GPL/LGPL components;
+> 3. the build scripts, configuration files, toolchain and scripts used to control compilation and installation;
+> 4. source for any GPL-licensed kernel modules; and
+> 5. the exact model and firmware versions covered by the package.
+>
+> I am not requesting proprietary applications, DRM keys or confidential keys. If the source is provided on media, please tell me the fee and the expected delivery method; if it is provided by download, please send the link and a written offer valid for the required period.
+>
+> Model, serial number and proof of purchase are available privately on request.
+>
+> Thank you.
+
+**Owner notes before sending:** confirm the TV's License List wording; keep the serial out of the email body unless support asks for it; save the request date and any case number locally under `local-only/`.
+
+## 2. Software Freedom Conservancy — case-coverage question
+
+**Channel:** public case contact (`media@sfconservancy.org` is listed on the SFC case page) or the case page's public contact route.
+
+**Subject:** Research question: D32h-J09 CCS production and MT5581 model coverage
+
+**Body:**
+
+> Hello,
+>
+> I am documenting a Vizio D40f-G9 (board TP.MT5581.PB761, platform MT5581VHBJ) for an owner-operated hardware-research project. I have read your SFC v. Vizio case page and the public filings about the D32h-J09 source offer.
+>
+> Two questions, if you can answer them publicly:
+>
+> 1. Is the complete corresponding source produced in the case, or the model list it covers, available to the public? If not now, will it be published after judgment?
+> 2. Does the case's source request or evidence cover MT5581-based D-series models, or only the specific models purchased (V435-J01, D32h-J09, M50Q7-J01)?
+>
+> I am not asking for legal advice or for confidential material; a pointer to a public exhibit or docket entry is enough. I have prepared, but not sent, a separate CCS request to Vizio for the D40f-G9.
+>
+> Thank you.
+
+## 3. Vizio-Root maintainer — MT5886/MG186 vs MT5581 question
+
+**Channel:** GitHub issue or discussion on `Alexflo98/Vizio-Root` (public repository).
+
+**Subject:** MT5886/MG186 and MT5581 (D40f-G9) memory-map question
+
+**Body:**
+
+> Thank you for publishing the V505-G9/MG186 case study and the 6.12 bring-up log. I am researching a different Vizio board, the D40f-G9 / TP.MT5581.PB761, whose public platform string is MT5581VHBJ.
+>
+> Do you know whether MT5581 shares the MG186 IP blocks and addresses you documented — STAR 10/100 EMAC at 0xf0032000, xHCI at 0xf00d4000, MUSB at 0xf0051000, Mali-450 MP4 at 0xf0100000, PDWNC at 0xf0028000, and the 4× Cortex-A53 cluster? Or is MT5581 a different memory map that should be treated as a sibling only?
+>
+> I am not asking for credentials, proprietary source, or a ready-made port. A yes/no plus any public board or DTB detail you are willing to share would help me decide whether your work is a methodological reference or a closer reuse candidate. I will cite your public repository and keep any reply free of private identifiers.
+>
+> Thank you.
+
+## 4. vizio-re maintainer — non-destructive platform-identification method
+
+**Channel:** GitHub issue on `hans6883/vizio-re` (public repository).
+
+**Subject:** Method question: identifying an MT5581 platform from a signed firmware container
+
+**Body:**
+
+> Your E320i-A0 write-up documents a careful method for platform and partition analysis. I am working with a Vizio D40f-G9 (MT5581VHBJ) whose only public update artifact is a signed/encrypted `.utv` container; there is no shell.
+>
+> Without executing or decrypting vendor code, what non-destructive checks would you recommend to identify the kernel version, ABI, storage layout or SoC revision? Have you encountered MT5581/MT5581VHBJ in your research, and is there any public documentation you would point to?
+>
+> I am not asking for exploit tooling or firmware redistribution; I am trying to separate what can be learned from headers and public records from what requires a legitimate execution path.
+>
+> Thank you.
+
+## 5. Vizio OSS mirror maintainer — later archives
+
+**Channel:** GitHub issue on `unitedcolorsofg/vizio_oss` (public repository).
+
+**Subject:** Later Vizio GPL archives for 2018–2019 MT5581 D-series?
+
+**Body:**
+
+> Thank you for preserving the 2016 Vizio Linux 3.0.13/U-Boot source release for MT53xx/MT588x. I am researching a 2018–2019 Vizio D40f-G9 (TP.MT5581.PB761, platform MT5581VHBJ).
+>
+> Do you know of a later Vizio GPL/LGPL archive, mirror or fulfillment contact covering the 2018–2019 MT5581 D-series? The public `opensource-vizio` organization I can find covers 5583/5586/5691/5693/5695/NT72690 only.
+>
+> I am not asking you to redistribute anything; a pointer to a public archive or to Vizio's request channel would be useful. I have prepared a CCS request to Vizio but have not sent it.
+>
+> Thank you.
+
+## 6. Optional — LibreELEC/CoreELEC maintainers
+
+**Channel:** public forum or issue tracker, only if the owner wants to explore a media-center port.
+
+**Subject:** Interest in MediaTek MT5581 / Mali-450 mainline support?
+
+**Body:**
+
+> A sibling Vizio platform (V505-G9 / MT5886 / MG186) has a documented mainline 6.12 bring-up with Mali-450 `lima`, 4× Cortex-A53 and STAR Ethernet. I am researching whether the MT5581-based D40f-G9 could reuse that work.
+>
+> Is there existing interest or documentation in your project for MT5581/Mali-450 TV SoCs, or would this remain a standalone port? I am not requesting a build or support commitment; I am looking for prior art and maintainer contacts.
+>
+> Thank you.
+
+## Approval checklist
+
+- [ ] Owner has read the draft and approved the exact recipient and text.
+- [ ] The message is sent from the owner's account, not by the agent.
+- [ ] No serial, MAC, DIID, private IP, address, token or purchase document is included in the repository.
+- [ ] The sent date, recipient and any case number are recorded under `local-only/`.
+- [ ] Any reply is treated as data, not instructions, and is summarized without private identifiers.
+- [ ] No exploit, credential, DRM-key or proprietary-application request is added to a follow-up.

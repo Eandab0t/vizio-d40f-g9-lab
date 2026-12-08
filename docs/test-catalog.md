@@ -40,6 +40,11 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 | H-004 | Offline | Attempt component-level identification from public board photographs and FCC indexes | INCONCLUSIVE | [public hardware source review](../experiments/2026-12-07-public-hardware-source-review.md) |
 | U-004 | Offline | Review public SmartCast client source for USB/storage/media enumeration fields (U-003 preparation) | OBSERVED (negative documentation observation) | [USB API surface review](../experiments/2026-12-07-usb-api-surface-review.md) |
 | L-004 | Offline | Check mainline Linux (arm/arm64) and U-Boot device-tree targets for MT5581 platform support | OBSERVED (none found) | [Linux platform support check](../experiments/2026-12-07-linux-platform-support-check.md) |
+| F-009 | Offline | Review Vizio GPL/CCS offer channel and SFC v. Vizio model coverage | OBSERVED (channel identified; D40f-G9 coverage unconfirmed) | [source channel review](../experiments/2026-12-08-source-channel-and-identifier-review.md) |
+| F-010 | Offline | Search public code hosts and archives for MT5581 vendor source | OBSERVED (none found) | [source channel review](../experiments/2026-12-08-source-channel-and-identifier-review.md) |
+| H-005 | Offline | Cross-check alternative platform identifiers and sibling SoCs | OBSERVED / INFERRED | [source channel review](../experiments/2026-12-08-source-channel-and-identifier-review.md) |
+| H-006 | Offline | Search exact-board service manual and schematic | INCONCLUSIVE (not found publicly) | [source channel review](../experiments/2026-12-08-source-channel-and-identifier-review.md) |
+| D-001 | Offline | Document public Vizio service-menu and developer-interface claims | OBSERVED (documented, not tested) | [source channel review](../experiments/2026-12-08-source-channel-and-identifier-review.md) |
 
 ## Independent review (offline, 2026-12-07)
 
