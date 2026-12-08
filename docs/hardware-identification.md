@@ -55,7 +55,7 @@ What this settles:
 - **No Bluetooth radio is documented** for this hardware, so BLE-dependent accessories (for example a BLE voice remote) have no documented radio path on this model. Voice control documented by Vizio runs through the phone application.
 - The FCC grant is for 2412-2462 MHz at 0.2065 W conducted; the module is OEM-install-only and mobile/fixed, which is why the host, not the module, carries the end-product approvals.
 
-Falsifier: the D40f-G9 shipped in many revisions, so a unit could be fitted with a different card. The marking on the card settles it; that is one line of the owner checklist.
+Falsifier: the D40f-G9 shipped in many revisions, so a unit could be fitted with a different card. The marking on the card settles it; that is one line of the [owner checklist](owner-checklist.md).
 
 ## Unknown hardware facts (do not guess)
 

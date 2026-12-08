@@ -25,6 +25,7 @@ Baseline firmware: system `4.600.601.0-8`, platform `MTK5581-1.3.1127.946.1-b591
 | --- | --- |
 | Current findings and blockers | [Status](STATUS.md) |
 | Material held, knowledge triage and next questions | [Study map](docs/study-map.md) |
+| Five label values that unblock the roadmap | [Owner checklist](docs/owner-checklist.md) |
 | Board, SoC and unknown specifications | [Hardware identification](docs/hardware-identification.md) |
 | Firmware provenance and container observations | [Firmware analysis](docs/firmware-analysis.md) |
 | Stock network interfaces | [SmartCast and network](docs/smartcast-network.md) |

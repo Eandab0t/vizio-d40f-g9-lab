@@ -37,6 +37,7 @@ The owner reports a USB flash drive is physically connected. Enumeration, mount,
 - No exact-board service manual or schematic found; only parts listings and a non-authoritative generic instruction sheet. Public service-menu code MENU-1-9-9-9-Return is documented but was not entered; no developer mode/ADB/sideloading is documented.
 - No documented USB boot-to-Linux or USB shell mode for this model.
 - D40f-G9 exact supported codec/container/bitrate matrix not fully published in cited manual pages (examples only: .mp3/.jpg).
+- Board revision still unrecorded: five label and board values would settle it without power or disassembly; see the [owner checklist](docs/owner-checklist.md). Until then every result is tied to one D40f-G9 of unknown revision.
 - Exact board hardware still unmeasured. The SoC is sold publicly as `MT5581VHBJ/B` and related variants, and public board photographs show it under a heatsink, so SoC marking, RAM and eMMC part cannot be confirmed without disassembly (not authorized) or a legitimate shell (none found). The model shipped in several mainboard/panel revisions — at least twelve Vizio part numbers map to TP.MT5581.PB761 — so any result from another unit must record its exact part number.
 
 ## Next priorities
