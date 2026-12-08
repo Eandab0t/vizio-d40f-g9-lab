@@ -3,7 +3,9 @@
 | Field | Value | Confidence |
 |---|---|---|
 | TV | Vizio D40f-G9 | Confirmed (read-only SmartCast deviceinfo) |
-| Mainboard | TP.MT5581.PB761 | Confirmed (board label/photo; public repair metadata matches) |
+| Mainboard | TP.MT5581.PB761 (Innolux marking observed on label; owner-reported photo) | Confirmed (board label/photo; public repair metadata matches) |
+| Mainboard candidate replacement numbers | 6M03A0003E00J, 6M03M0004200R, 6M03C0003K000 | Reported (ShopJimmy D40f-G9 listing reviewed 2026-12-08; not physically verified on specimen) |
+| Panel | Innolux V400HJ9-D03 Rev C1 | Reported (operator-provided physical label observation, 2026-12-08) |
 | SoC family | MediaTek MT5581 / MTK5581P | Confirmed at family/platform level (deviceinfo/platform strings) |
 | Platform build (observed) | `MTK5581-1.3.1127.946.1-b591289-793345a` | Observed after power-cycle confirmation |
 | System version | `4.600.601.0-8` | Observed |
