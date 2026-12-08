@@ -98,7 +98,7 @@ Nothing in this section runs against hardware. Each row exists so that the day a
 
 | ID | Mode | Artefact | State | Evidence |
 |---|---|---|---|---|
-| P-001 | Offline | Static execution probe: one read-only C source plus multi-target build recipe | BUILT (independent build outside this workstation; musl targets static, glibc targets dynamic), NOT RUN ON HARDWARE | [probe](../probe/README.md), E-055, E-058 |
+| P-001 | Offline | Static execution probe: one read-only C source plus multi-target build recipe | BUILT and SERVE-MODE TESTED on x86_64 (musl targets static, 69,736 B and 61,672 B), NOT RUN ON HARDWARE | [probe](../probe/README.md), E-055, E-058, E-060 |
 | P-002 | Offline | Day-one checklist: ordered read-only commands for every blocked Goal A unknown | WRITTEN, NOT EXECUTED | [day-one checklist](day-one-checklist.md), E-056 |
 | P-004 | Offline | Reachability check for the index: no experiment record or evidence entry may be orphaned | IMPLEMENTED (regression test, runs offline) | [catalog coverage test](../tests/test_catalog_coverage.py), E-059 |
 | P-003 | Offline | Level 2 baseline: ten testable stock-capability checks with expected responses | WRITTEN, NOT EXECUTED | [Level 2 baseline](level2-baseline.md), E-057 |

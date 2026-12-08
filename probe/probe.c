@@ -36,6 +36,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/socket.h>
+#include <sys/time.h>
 #include <sys/types.h>
 #include <sys/utsname.h>
 
@@ -184,14 +185,19 @@ static void print_cpu_traits(void)
 static void print_mounts(void)
 {
     FILE *f = fopen("/proc/self/mounts", "r");
-    char dev[256], mnt[256], type[128];
+    char line[512], dev[256], mnt[256], type[128];
     if (f == NULL) {
         printf("mount.error=unavailable\n");
         return;
     }
-    while (fscanf(f, "%255s %255s %127s %*[^\n]\n", dev, mnt, type) == 3) {
-        /* Only the shape of the layout matters here, not the whole table. */
-        printf("mount=%s|%s|%s\n", dev, mnt, type);
+    /* Line at a time: a short or malformed line must not silently truncate the
+     * rest of the table, which a single fscanf loop would do. */
+    while (fgets(line, sizeof line, f) != NULL) {
+        if (sscanf(line, "%255s %255s %127s", dev, mnt, type) == 3) {
+            printf("mount=%s|%s|%s\n", dev, mnt, type);
+        } else {
+            printf("mount.unparsed=1\n");
+        }
     }
     fclose(f);
 }
@@ -309,6 +315,7 @@ static void serve(const char *bind_addr, int port)
         char json[512];
         FILE *f;
         double up = 0.0;
+        int head_len_override = -1;
         long avail = -1;
         int ncpu = (int)sysconf(_SC_NPROCESSORS_ONLN);
 
@@ -317,12 +324,33 @@ static void serve(const char *bind_addr, int port)
                 continue;
             break;
         }
-        n = read(c, req, sizeof req - 1);
+        {
+            /* A single-threaded server must not be held open by a client that
+             * connects and never sends, so read with a bounded deadline and
+             * stop as soon as the request headers are complete. */
+            struct timeval tv;
+            size_t used = 0;
+            tv.tv_sec = 5;
+            tv.tv_usec = 0;
+            (void)setsockopt(c, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
+            for (;;) {
+                ssize_t got;
+                if (used >= sizeof req - 1)
+                    break;
+                got = read(c, req + used, sizeof req - 1 - used);
+                if (got <= 0)
+                    break;
+                used += (size_t)got;
+                req[used] = '\0';
+                if (strstr(req, "\r\n\r\n") != NULL || strstr(req, "\n\n") != NULL)
+                    break;
+            }
+            n = (ssize_t)used;
+        }
         if (n <= 0) {
             close(c);
             continue;
         }
-        req[n] = '\0';
 
         f = fopen("/proc/uptime", "r");
         if (f != NULL) {
@@ -344,20 +372,39 @@ static void serve(const char *bind_addr, int port)
             fclose(f);
         }
 
-        if (strncmp(req, "GET /health", 11) == 0) {
-            status = "200 OK";
-            snprintf(bodybuf, sizeof bodybuf,
-                     "{\"probe\":\"ok\",\"uptime_s\":%.0f,\"cpus\":%d,\"mem_available_kb\":%ld}",
-                     up, ncpu, avail);
-            body = bodybuf;
-        } else if (strncmp(req, "GET / ", 6) == 0 || strncmp(req, "GET /\r", 6) == 0 ||
-                   strncmp(req, "GET /\n", 6) == 0) {
-            status = "200 OK";
-            snprintf(json, sizeof json, "%s", "{\"probe\":\"ok\",\"endpoints\":[\"/health\"]}");
-            body = json;
-        } else {
-            status = "404 Not Found";
-            body = "{\"error\":\"not found\"}";
+        {
+            int is_head = (strncmp(req, "HEAD ", 5) == 0);
+            const char *m = req;
+
+            if (is_head)
+                m = req + 5;
+            else if (strncmp(req, "GET ", 4) == 0)
+                m = req + 4;
+
+            if (strncmp(m, "/health", 7) == 0) {
+                status = "200 OK";
+                /* MemAvailable arrived in Linux 3.14; a 3.x-era vendor kernel
+                 * may not have it, and -1 is not a memory size. */
+                if (avail < 0)
+                    snprintf(bodybuf, sizeof bodybuf,
+                             "{\"probe\":\"ok\",\"uptime_s\":%.0f,\"cpus\":%d,\"mem_available_kb\":null}",
+                             up, ncpu);
+                else
+                    snprintf(bodybuf, sizeof bodybuf,
+                             "{\"probe\":\"ok\",\"uptime_s\":%.0f,\"cpus\":%d,\"mem_available_kb\":%ld}",
+                             up, ncpu, avail);
+                body = is_head ? "" : bodybuf;
+                head_len_override = (int)strlen(bodybuf);
+            } else if (strncmp(m, "/", 1) == 0 && (m[1] == ' ' || m[1] == '\r' || m[1] == '\n' || m[1] == '\0')) {
+                status = "200 OK";
+                snprintf(json, sizeof json, "%s", "{\"probe\":\"ok\",\"endpoints\":[\"/health\"]}");
+                body = is_head ? "" : json;
+                head_len_override = (int)strlen(json);
+            } else {
+                status = "404 Not Found";
+                body = is_head ? "" : "{\"error\":\"not found\"}";
+                head_len_override = (int)strlen("{\"error\":\"not found\"}");
+            }
         }
 
         {
@@ -365,8 +412,8 @@ static void serve(const char *bind_addr, int port)
             char sendbuf[768];
             int len = snprintf(head, sizeof head,
                                "HTTP/1.1 %s\r\nContent-Type: application/json\r\n"
-                               "Content-Length: %zu\r\nConnection: close\r\n\r\n",
-                               status, strlen(body));
+                               "Content-Length: %d\r\nConnection: close\r\n\r\n",
+                               status, head_len_override >= 0 ? head_len_override : (int)strlen(body));
             if (len > 0 && (size_t)len + strlen(body) < sizeof sendbuf) {
                 memcpy(sendbuf, head, (size_t)len);
                 memcpy(sendbuf + len, body, strlen(body));

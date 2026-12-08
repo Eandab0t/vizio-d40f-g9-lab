@@ -12,7 +12,9 @@ set -eu
 
 SRC="probe/probe.c"
 OUT_DIR="probe/out"
-CFLAGS="-O2 -std=c99 -D_POSIX_C_SOURCE=200809L -Wall -Wextra"
+# -s is required: without it the ARM binaries carry debug info and are ~1.2 MB
+# instead of ~70 KB (E-058, E-060).
+CFLAGS="-O2 -s -std=c99 -D_POSIX_C_SOURCE=200809L -Wall -Wextra"
 mkdir -p "$OUT_DIR"
 
 # A binary that names an interpreter cannot run without that libc on the device.

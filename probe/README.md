@@ -2,55 +2,66 @@
 
 A single static binary that answers the Goal A questions the moment any legitimate execution or shell access exists, then proves a listening socket works. It is the day-one instrument; the [day-one checklist](../docs/day-one-checklist.md) is the day-one procedure.
 
-## Status: compiles cleanly, **never run on the device**
+## Status: compiles and serves, **never run on the device**
 
-The research workstation has no C compiler (no `gcc`, `clang` or `zig`; only Python and Git), so the build recorded here was performed **outside this workstation** by an independent build on 2026-12-08 using zig 0.14.1 as `zig cc` (E-058).
+The research workstation has no C compiler, so every build recorded here was performed **outside this workstation** with zig 0.14.1 as `zig cc` (E-058, E-060).
 
 | Artefact | State |
 |---|---|
-| `probe.c` | Compiles warning-free for all four targets under `-Wall -Wextra` with the two fixes from that build applied |
-| `build.sh` | Rewritten after that build to inspect every output and flag any dynamic result; not re-run against a full toolchain here |
-| Binaries in this repository | **None.** Build outputs are ignored, and no binary is committed |
-| Execution on x86_64 | **Observed:** the host build ran and printed every report section (E-058) |
+| `probe.c` | Compiles warning-free for all four targets under `-Wall -Wextra` |
+| `--serve` mode | **Executed** on x86_64: GET/HEAD/POST/404/8 KiB path all behave (E-060) |
+| Reporting mode | **Executed** on x86_64: every section prints |
+| Binaries in this repository | **None.** Build outputs are ignored and never committed |
 | Execution on the D40f-G9 | **Never.** No ARM emulator was available and no such test is authorized |
 
-### The shippable pair, with hashes
+## The shippable pair, with hashes and sizes
 
-Only the musl builds are genuinely static; `zig cc` ignores `-static` for glibc, so the glibc variants link dynamically and would need a loader this television is not known to have. Ship these two, or neither:
+Only the musl builds are genuinely static; `zig cc` ignores `-static` for glibc. Ship these two, or neither:
 
-| Target | Result | SHA-256 |
-|---|---|---|
-| `aarch64-linux-musl` | static, stripped, 64-bit ARM | `4c8be9e9af73c895db02f3c25d685b8733c82fdd6fd5c97c09825fbd9f262d5d` |
-| `arm-linux-musleabihf` | static, stripped, 32-bit ARM EABI5 | `d8147563a66ea43bc57b016f9c7bed4cdba18a9ba4d259a1510f94c92d47ed57` |
+| Target | Result | Size | SHA-256 |
+|---|---|---|---|
+| `aarch64-linux-musl` | static, stripped, 64-bit ARM | 69,736 B | `f1ee6c94c4ed7afb9e495992fa44e3dee224748f37b41535571e7daf9f4243b0` |
+| `arm-linux-musleabihf` | static, stripped, 32-bit ARM EABI5 | 61,672 B | `8952775a38368dda2de7470475435ce29c001977bf49a8a60fdf349db3bfb14d` |
 
-Reproduce with the command that produced them:
+`-s` is required, not cosmetic: without it the same source produces ~1.2 MB binaries carrying debug info. Reproduce the 64-bit one with:
 
 ```sh
-zig cc -target aarch64-linux-musl -static -O2 -std=c99 \
+zig cc -target aarch64-linux-musl -static -O2 -s -std=c99 \
   -D_POSIX_C_SOURCE=200809L -Wall -Wextra -o probe-aarch64-musl probe/probe.c
-strip probe-aarch64-musl
 ```
 
-Two source fixes were required by that build and are now in the tree: `IFF_UP` is hidden by strict POSIX feature macros in glibc (guarded with `#ifndef IFF_UP`), and the header comment `No <linux/*.h>` tripped `-Wcomment`.
+Two source fixes were required by the first build and are in the tree: `IFF_UP` is hidden by strict POSIX feature macros in glibc (guarded with `#ifndef IFF_UP`), and the header comment `No <linux/*.h>` tripped `-Wcomment`.
 
-## What it answers
+## Serve mode
 
-| Goal A unknown | Where the probe answers it |
-|---|---|
-| CPU model, cores, features | `cpu.model_name`, `cpu.implementer`, `cpu.architecture`, `cpu.features`, `probe.ncpu_online`, `probe.ncpu_sysfs` |
-| Word size and ABI actually in use | `probe.pointer_bits`, `probe.built_for`, `probe.compiled_abi` |
-| Kernel and build string | `sys.release`, `sys.version`, `sys.machine` |
-| Device-tree identity | `fdt.model`, `fdt.compatible` |
-| RAM, including what is actually available | `mem.MemTotal`, `mem.MemAvailable`, `mem.SwapTotal` |
-| Storage and filesystem layout | One `mount=` line per mount, pipe-separated as device, mountpoint, fstype |
-| Network interfaces and state | One `iface=` line per address, with name, family, flags, up/down and address (address only with `--addrs`) |
-| Whether a listening socket is permitted | `--serve` returns `{"probe":"ok",...}` on `GET /health` |
+```sh
+./probe --serve 8080                  # GET /health, GET /, HEAD /health
+./probe --serve 8080 --bind 0.0.0.0   # only if the operator wants it reachable
+```
 
-## Why one source can serve either libc
+`GET /health` returns `{"probe":"ok","uptime_s":N,"cpus":N,"mem_available_kb":N}`. `HEAD` returns the same headers with no body and the correct `Content-Length`, because health checkers use it. Anything else, including `POST`, is a 404. Default binding is loopback: a health endpoint that appears on the LAN by accident is an exposure.
 
-The source is C99 with POSIX.1-2008 calls only: no `<linux/*.h>`, no glibc extensions such as `gnu_get_libc_version`, no threads, no `strdup`. Every symbol it uses exists in both musl and glibc, so the same file compiles against either. Whether it *runs* depends on the architecture, which is why `build.sh` produces AArch64 and 32-bit ARM variants separately — an AArch64 binary cannot run on a 32-bit kernel, and that is a fact about the CPU, not about the libc.
+`sh probe/smoke-test.sh [PORT] [BINARY]` re-runs those checks against a local binary and exits non-zero on failure. It is wired into the test suite as `tests/test_probe_smoke.py`, which **skips cleanly** when no binary has been built rather than failing on a host without a compiler.
 
-Static linking is required for the intended use: a static binary needs neither the device's loader nor its libc, so a musl-static build runs on a glibc system and vice versa. That removes the ABI question from the binary entirely and leaves only the architecture question.
+### Known limitation: one slow client delays everyone
+
+The server is single-threaded by design, so a client that connects and sends nothing is released by a 5-second receive deadline (SO_RCVTIMEO) instead of hanging the loop forever — but for those five seconds, every other client waits behind it. That is a property of a single-threaded probe, not a defect to fix with threads: the probe's job is to prove a socket works, not to be a service. A real health endpoint on the device should be a separate, supervised process.
+
+## What is unverified on ARM
+
+Every `/proc` and `/sys` parser in this file has only ever seen x86_64 kernel output. Audited against what a 3.x-era MediaTek vendor kernel is likely to provide:
+
+| Parser | Risk on this platform | Behaviour now |
+|---|---|---|
+| `MemAvailable` from `/proc/meminfo` | Added in Linux **3.14**; a 3.x vendor kernel may not have it | Prints `mem.MemAvailable=(absent)` in the report and `"mem_available_kb":null` in `/health` — never a fake number |
+| `/sys/devices/system/cpu/cpuN` | Present on 3.x, but counts **present** CPUs, not online ones | Printed next to `probe.ncpu_online` from `sysconf`, so a mismatch is visible rather than hidden |
+| `/proc/device-tree/model` | Needs `CONFIG_PROC_DEVICETREE`; not guaranteed on vendor builds | `(unavailable)` when absent |
+| `/sys/firmware/devicetree/base/*` | Newer kernels only | `(unavailable)` when absent |
+| `/proc/cpuinfo` fields | ARMv7 reports `Processor`, aarch64 reports `CPU implementer`; x86 reports `model name` | Each field printed only when the kernel provides it; a missing one prints nothing rather than a guess |
+| `/proc/self/mounts` | Field format is stable, but a malformed line used to end the loop | Now read line by line; an unparsable line prints `mount.unparsed=1` and the table continues |
+| `/proc/uptime`, `/proc/loadavg` | Stable since 2.6 | Unchanged |
+
+What remains genuinely unknown until the binary runs on the device: whether the kernel exposes the device tree at either path, whether `MemAvailable` exists, and whether `cpuinfo` carries implementer and part fields. Those are measurements, not opinions, and the day-one checklist reads the same files directly so the two can be compared.
 
 ## Build
 
@@ -58,34 +69,19 @@ Static linking is required for the intended use: a static binary needs neither t
 sh probe/build.sh
 ```
 
-Targets, in preference order: `aarch64-musl-static`, `aarch64-glibc-static`, `armv7-musl-static`, `armv7-glibc-static`, plus a `zig cc` fallback if zig is installed. The script prints `SKIP` for any target whose compiler is absent, so a host with no toolchain produces a truthful "nothing was built" rather than a silent gap. Toolchain options, all zero-cost, are printed at the end.
-
-Outputs and their provenance records go to `probe/out/`, which is ignored by Git. Binaries and provenance records are never committed; a completed build's provenance block is quoted into the evidence ledger instead.
-
-## Run
-
-```sh
-./probe                 # report to stdout
-./probe --json          # one-line summary
-./probe --serve 8080    # GET /health and GET / on 127.0.0.1:8080
-./probe --serve 8080 --bind 0.0.0.0   # only if the operator explicitly wants it reachable
-```
-
-Default binding is loopback on purpose: a health endpoint that appears on the LAN by accident is an exposure, and this project's rules forbid public exposure of management services.
+Targets: `aarch64` and `armv7` against musl (the shippable pair), then glibc variants, then a `zig cc` route if zig is present. The script inspects every output with `readelf`; anything with an `INTERP` segment is renamed `*.dynamic` and recorded as `static=no`, so the static claim is verified rather than assumed. Outputs and provenance records go to `probe/out/`, which is ignored by Git.
 
 ## Safety properties
 
-- Opens nothing for writing, anywhere. No `open(..., O_WRONLY)`, no `mkstemp`, no log file.
+- Opens nothing for writing, anywhere. No `open(..., O_WRONLY)`, no temporary files, no logs.
 - Reads only `/proc`, `/sys` and the kernel's own interfaces.
 - No `fork`, `exec`, `system`, `popen` or `dlopen`.
-- No `/dev/mem`, no `/dev/mtd`, no block device access, no ioctl beyond `setsockopt` on its own socket.
+- No `/dev/mem`, no `/dev/mtd`, no block devices, no ioctl beyond `setsockopt` on its own socket.
 - No network activity except accepting connections on its own listening socket.
-- Single-threaded, so it cannot mask a resource limit by spawning.
 
 ## Limitations
 
-- Unbuilt and unrun, as above; correctness of the C is asserted by reading, not by a compiler.
-- The JSON mode is a summary only; the text report is canonical.
-- `/proc/device-tree/model` is NUL-terminated on some kernels and not others; the text path prints the first line and may include a stray terminator, which is visible rather than fatal.
-- A 32-bit kernel running a 64-bit-capable SoC would be reported correctly by `armv7` builds and would make the AArch64 builds unusable — this is why both exist.
-- The probe cannot tell you whether the device *permits* execution; it only measures the device once something else has permitted it.
+- Never executed on ARM: behaviour on the device is unknown, and the unverified list above is the honest scope of that.
+- `build.sh` has not been run end to end against a full toolchain by this workstation; its static-detection path is reasoned, not exercised here.
+- The `--json` mode is a summary; the text report is canonical.
+- The probe cannot tell you whether the device *permits* execution; it measures the device once something else has permitted it.
