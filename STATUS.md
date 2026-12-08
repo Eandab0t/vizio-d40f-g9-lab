@@ -36,6 +36,13 @@ A USB flash drive was reported physically connected. Enumeration, mount, media p
 - TPV platform identity and corresponding-source request sent on 2026-12-08; outgoing mail service confirmed dispatch. Response pending. See [request summary](docs/outreach/2026-12-08-tpv-source-request.md) and [correspondence register](docs/outreach-log.md).
 - Other potential contacts remain unsent. Vizio's published DMCA contact is not a source-code request channel (E-070).
 
+## Firmware lineage, boot chain and storage (2026-12-08)
+- The update package's only version marker is its filename: `updatelogic.txt` is 18 bytes and reads exactly `4.600.601.0-10.utv`, and the record header carries OUI `00199D` and image `0x0156` but no semantic version (E-075).
+- Vizio's public articles put different model groups on different builds of the same `4.600.601.x` line (Information 151: `4.600.601.0-8`; Information 152: `4.600.601.0-10`), so the version string identifies neither a model group nor a feature set. No public changelog for MG156 builds was found (E-076).
+- Storage is best supported as **eMMC**: a same-SoC board (`MT5581PDUJ`, Panasonic `TNP4G633`) is documented with a Samsung `KLM4G1FEPD-B031` 4 GB eMMC in BGA-153. That is a different board; this set's device and capacity remain unmeasured (E-077).
+- The MStar `mboot` reference chain (boot ROM -> IPL -> U-Boot -> kernel) is documented only for 2010-2012 platforms, and its headers prohibit reuse; MT5581's own boot chain and secure-boot state remain inferred and unknown (E-078).
+- The radio's vendor firmware blob is binary-only with a no-reverse-engineering clause, so it is neither committed nor disassembled here; a GPLv2 replacement exists but is not hardware-qualified (E-079, E-080).
+
 ## Blockers / unknowns (exact blockers)
 - No supported shell or arbitrary application execution path found on stock firmware (network control APIs only; USB update is signed/encrypted `.utv` only).
 - Exact CPU core/clock, RAM, eMMC capacity, kernel version, userspace ABI/libc, filesystem layout, and USB controller/enumeration details unknown (not exposed by SmartCast APIs; no shell).

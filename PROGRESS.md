@@ -14,3 +14,4 @@ Major research results and software milestones. The [test catalog](docs/test-cat
 | 2026-12-08 | Component and FCC review | Wireless module, public driver constraints, panel-family references and replacement-board candidates recorded (E-061–E-068) |
 | 2026-12-08 | Platform source review | RF-exposure exhibit retrieved, TPV manufacturer relationship documented, older MStar tree ruled out, radio firmware dependency identified (E-069–E-074) |
 | 2026-12-08 | Corresponding-source inquiry | TPV request sent; response pending; see [correspondence register](docs/outreach-log.md) |
+| 2026-12-08 | Firmware lineage and storage review | The `4.600.601.x` line resolves to filenames and support pages, with no public changelog; a same-SoC board is documented with a 4 GB eMMC; the MStar boot chain is separated into documented (older platforms) and inferred (MT5581); radio firmware licensing and the GPL alternative recorded (E-075–E-080) |

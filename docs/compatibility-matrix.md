@@ -16,6 +16,8 @@
 | **V400HJ9 panel family (PE1, MD1, D03)** | Innolux PE1 specification v1.0 (2017-11-24); MD1 trade data | 40 inch 1080p, 2-channel LVDS 8-bit 51-pin, 12 V, external WLED without driver | `D03` itself has no located datasheet; family data is inferred for it |
 | **MStar `mboot` / U-Boot 2011.06 tree (25+ platforms)** | `neuschaefer/mstar-mboot` platform documentation, read 2026-12-08 | Public MStar bootloader source with per-platform boot ROM and MIU/DRAM data; platforms are code-named, the storage layer is NAND, and there is no MT5581 directory | **Different generation, no MT5581 support**; naming and architecture reference only, no code or address reuse (E-071) |
 | **MT7601U radio on a generic Linux host** | mainline `mt7601u`, linux-firmware `WHENCE`, read 2026-12-08 | One GPL driver plus one redistributable-but-proprietary blob (`mediatek/mt7601u.bin` v34); no vendor daemon or host calibration file | The only bring-up that needs no MT5581 source - and still not source-only (E-073) |
+| **MT5581PDUJ / TNP4G633 (Panasonic TX-32FSR500)** | Third-party parts/teardown listing, read 2026-12-08 | Same SoC family on a 2018 board with Samsung 4 GB eMMC (BGA-153) and DDR3 | Corroborates **eMMC** for the generation; says nothing about this board's device or capacity (E-077) |
+| **open-mt7601u-fw (GPLv2 RAM firmware)** | Repository and qualification notes, read 2026-12-08 | GPLv2 firmware for the in-tree `mt7601u` driver, loaded from `/lib/firmware/updates/` | A radio path that needs no vendor blob, but unqualified and never run on this TV (E-080) |
 
 ## Rules
 

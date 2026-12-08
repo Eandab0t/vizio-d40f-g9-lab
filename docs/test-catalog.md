@@ -71,6 +71,10 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 | H-019 | Offline | Test whether Vizio's own filings map the `LINIXTAU` version family to a build house | OBSERVED (TPV named as a contract manufacturer; no per-model or per-version mapping) | [Outreach dispatch and platform sources](../experiments/2026-12-08-outreach-dispatch-and-platform-sources.md); E-070 |
 | H-020 | Offline | Audit public MStar bootloader prior art for MT5581 coverage, and check the storage type expectation | OBSERVED (25+ older code-named platforms, no MT5581, NAND-era; eMMC indicated only by third-party service material) | [Outreach dispatch and platform sources](../experiments/2026-12-08-outreach-dispatch-and-platform-sources.md); E-071, E-072 |
 | F-021 | Offline | Enumerate the radio's non-source host dependencies | OBSERVED (one redistributable firmware blob; no vendor daemon or host calibration file) | [Outreach dispatch and platform sources](../experiments/2026-12-08-outreach-dispatch-and-platform-sources.md); E-073 |
+| F-022 | Offline | Establish the `4.600.601.x` update lineage from package metadata and public support pages | OBSERVED (filename is the only version marker; support pages split model groups across `.0-8` and `.0-10`; no public changelog) | [Firmware lineage, boot chain and storage](../experiments/2026-12-08-firmware-lineage-boot-chain-and-storage.md); E-075, E-076 |
+| F-023 | Offline | Record the firmware blob's redistribution terms and whether a GPL-compatible alternative exists | OBSERVED (binary-only, no reverse engineering; a GPLv2 reimplementation exists but is unqualified) | [Firmware lineage, boot chain and storage](../experiments/2026-12-08-firmware-lineage-boot-chain-and-storage.md); E-079, E-080 |
+| H-021 | Offline | Test whether an MT5581 board is publicly documented with eMMC or NAND | OBSERVED (same-SoC board teardown names a 4 GB Samsung eMMC; this board itself unmeasured) | [Firmware lineage, boot chain and storage](../experiments/2026-12-08-firmware-lineage-boot-chain-and-storage.md); E-077 |
+| H-022 | Offline | Separate documented MStar boot-chain behaviour from inference for MT5581, and check the reference tree's licence | OBSERVED (documented only for 2010-2012 platforms; headers prohibit reuse; MT5581 chain inferred) | [Firmware lineage, boot chain and storage](../experiments/2026-12-08-firmware-lineage-boot-chain-and-storage.md); E-078 |
 
 ## Independent review (offline, 2026-12-07)
 
@@ -133,6 +137,7 @@ Entries that are cited only in the ledger, because the document describing each 
 | Panel | E-065 (family interface and backlight topology; no `D03` datasheet) |
 | Vendor source channel | E-066 (TPV GPL address), E-067 (Canadian filing not located), E-070 (Vizio filings name TPV; no source portal) |
 | SoC and boot prior art | E-071 (public MStar mboot covers older platforms only), E-072 (eMMC indicated by third-party service material) |
+| Firmware lineage, boot and storage | E-075 (the package's only version marker is its filename), E-076 (model groups split across the `4.600.601.x` line), E-077 (same-SoC board names a 4 GB eMMC), E-078 (older-generation boot chain; reference tree licence forbids reuse), E-079 (blob is binary-only and no-RE), E-080 (GPL firmware alternative, unqualified) |
 
 ## Software regression tests
 

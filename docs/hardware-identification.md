@@ -94,6 +94,29 @@ Falsifier: the D40f-G9 shipped in many revisions, so a unit could be fitted with
 
 No `V400HJ9-D03` datasheet was located, so lane order, exact timing and backlight electricals remain inferred from sibling suffixes. The panel is a display endpoint, not a repurposable computer: any future host would need an LVDS transmitter and a backlight driver that this SoC does not expose as a general interface.
 
+## Boot chain, storage, panel limits and radio licensing (2026-12-08)
+
+### Boot chain
+
+- For MStar TV SoCs of the `mboot` generation (roughly 2010-2012), the chain is **boot ROM -> IPL/mboot -> U-Boot -> kernel**, with per-platform boot-ROM tables supplying MIU/DRAM initialisation and the boot device. That is documented for those platforms only (E-078).
+- For MT5581 it is **inferred**, on vendor lineage rather than evidence. The reference tree has no MT55xx platform and its file headers prohibit use or reproduction, so nothing was copied from it.
+- Not established for this board: secure-boot state, partition layout, boot-device order, recovery mode.
+
+### Storage
+
+- **eMMC** is the best-supported reading. A public listing for a same-SoC board (`MT5581PDUJ`, Panasonic `TNP4G633`) names a Samsung `KLM4G1FEPD-B031`, 4 GB, BGA-153 (E-077), and a technician listing advertises an eMMC image for this exact board (E-072).
+- Device and capacity on **this** board remain unmeasured; the heatsink covers them and no public photograph shows the part.
+
+### Panel limits
+
+- The `V400HJ9` family data **constrains** the interface class (51-pin, 2-channel LVDS, 8-bit), the 12 V panel rail, and the fact that the backlight is external with no driver on the panel (E-065).
+- It **does not constrain** timing, LVDS lane order or polarity, backlight current and PWM, power sequencing, or EDID behaviour. `V400HJ9-D03` has no public datasheet; sibling timing must not be presented as `D03` data.
+
+### Radio firmware licensing
+
+- The vendor blob `mediatek/mt7601u.bin` is **binary redistribution only**, with no modification and **no reverse engineering, decompilation or disassembly**, and it is not open source. It is therefore neither committed nor analysed here (E-079).
+- A GPLv2 alternative exists (`matu6968/open-mt7601u-fw`) and loads through `/lib/firmware/updates/` for the in-tree driver, but its own qualification is incomplete and it has never run on this television (E-080).
+
 ## Unknown hardware facts (do not guess)
 
 - CPU model/core count/clock
