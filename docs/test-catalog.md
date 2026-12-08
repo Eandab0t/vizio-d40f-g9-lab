@@ -52,6 +52,9 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 | H-009 | Offline | Review transferable sibling kernel and boot prior art | REPORTED (different SoCs; no port) | [docket and identification review](../experiments/2026-12-08-docket-oss-and-silicon-identification.md) |
 | H-010 | Offline | Search multilingual service documentation and record access gates | INCONCLUSIVE (gated channels recorded) | [docket and identification review](../experiments/2026-12-08-docket-oss-and-silicon-identification.md) |
 | D-002 | Offline | Review non-invasive identification methods; none executed | OBSERVED (reviewed, not executed) | [docket and identification review](../experiments/2026-12-08-docket-oss-and-silicon-identification.md) |
+| F-013 | Offline | Parse the MG156 container as a record chain; verify header schema and that the records cover the file exactly | OBSERVED (243 records, 32-byte headers, chain closes on the file size) | [container format and study map](../experiments/2026-12-08-container-format-and-study-map.md) |
+| F-014 | Offline | Test payload recoverability: standard codecs, keystream reuse, block repetition, 4 KiB entropy sweep | OBSERVED (negative: opaque to every test) | [container format and study map](../experiments/2026-12-08-container-format-and-study-map.md) |
+| F-015 | Offline | Test every public UTV RSA modulus against the package key header | BLOCKED (no matching key; needs the `00199D-0156` modulus) | [container format and study map](../experiments/2026-12-08-container-format-and-study-map.md) |
 
 ## Independent review (offline, 2026-12-07)
 

@@ -20,6 +20,20 @@ During the recorded power-cycle correlation, the SmartCast device disappeared wh
 
 Private identifiers (serial, MAC, DIID, local IP) are intentionally omitted. Keep them only in a gitignored local inventory.
 
+## Inference ladder (2026-12-08)
+
+Reasoning only; nothing in this table is a measurement. Each row names what would falsify it.
+
+| Claim | Status | Basis | Falsifier |
+| --- | --- | --- | --- |
+| MediaTek TV SoC in the MT58xx line | Confirmed | Deviceinfo platform string; part sold as MT5581VHBJ/B | - |
+| MT5581 is a sibling of MT5582/MT5886/MT5891, not the same die | Inferred | Distinct part numbers and distinct platform strings; no die data | A vendor document or die photograph showing renamed silicon |
+| CPU is 64-bit ARM (Cortex-A53 class) | Inferred | MT5890/MT5891 in the Sony-released MT58xx tree are Cortex-A53 and 5581 sits in the same line | A vendor tree or userspace containing only 32-bit (armv7) binaries |
+| A vendor drop would ship Linux 3.10/3.18/4.x with MTK display, eMMC, USB, audio, video-decode and IR drivers plus an out-of-tree Wi-Fi driver | Inferred | Driver naming in MTK mainline and in sibling vendor trees | A drop built on a monolithic vendor driver model, or shipping none of those drivers |
+| The update package is authenticated (signed key header, encrypted payload) | Confirmed for the package | Container structure (E-043) | - |
+| The boot chain enforces those signatures on this board | Unknown | Not observable without a shell or UART | A vendor statement, or a shell showing an unlocked boot state |
+| `ro.board.platform` is `MT5581VHBJ` on this unit | Reported | Third-party write-up covering affected sets | A read on this specimen showing another value |
+
 ## Unknown hardware facts (do not guess)
 
 - CPU model/core count/clock

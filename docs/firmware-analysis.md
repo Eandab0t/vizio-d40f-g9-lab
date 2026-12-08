@@ -23,6 +23,27 @@ Offline inspection (2026-12-07, read-only):
 
 Interpretation: proprietary Vizio/MTK update container; consistent with signed/encrypted packaging. No plaintext kernel, boot image, root filesystem, or userspace extracted. The package is a firmware update, not a Linux installer or application package.
 
+## Update container structure (2026-12-08, offline)
+
+The `.utv` is not a single opaque blob; it is a chain of self-describing records. Fields read directly from the file:
+
+| Field | Offset | Observed |
+| --- | --- | --- |
+| Signature | 0 | `BDC\tCDB\tBDC\tCDB\t` (16 B) |
+| `clear_header_version` | 16 | 1 |
+| `key_header_version` | 17 | 1 |
+| `key_header_type` | 18 | 3 (RSA, alternate) |
+| reserved | 19 | 0 |
+| OUI | 20 | `0x00199D` |
+| image (MG) | 24 | `0x0156`, printed `0156` = MG156 |
+| record length | 28 | LE32, total record size |
+
+- 243 records; the record length is the only field that varies; the chain covers 506,045,600 B with zero remainder.
+- Record payload is always `256 + 16k` bytes: a 256-byte RSA-signed key header followed by AES-128-CBC data (zero IV, no padding). The first record is the component directory; later records are transport units, each with its own clear header and key header. Whether one module spans several records cannot be settled without the directory.
+- Published structure for the same container family gives the remaining identifiers: component directory `BDC\tCOM\tDIR\tSTR\t`, module header `BDC\tMOD\tSIG\tHDR\t`, decryption trailer `CDB\tBDC\tCDB\tBDC\t`.
+- Recovery requires the RSA modulus for model group `00199D-0156`. The public key set covers `00199D-0274` and `00199D-3118` only, and neither recovers this package (F-015).
+- No plaintext kernel, boot image, root filesystem or userspace has been extracted. The package is a signed update archive, not a Linux installer.
+
 ## Decision
 
 - Do not install/flash experimentally (broken panel, unverified recovery, no known path to custom Linux).
