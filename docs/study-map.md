@@ -66,7 +66,7 @@ Every service-menu item remains unverified. Nothing was entered.
 
 The premise that firmware configs could identify radios is closed for as long as the container is unreadable: there is no configuration file to read.
 
-### Resume input for the archive thread
+## 6. Resume input for the archive thread
 
 The thread resumes with exactly one input: a 2048-bit, big-endian RSA modulus `n` for model group `00199D-0156`, such that `pow(first_key_header, 65537, n)` ends with the signature `BDC\tCDB\tBDC\tCDB\t`. The first key header sits at byte 32 of the package.
 
@@ -81,7 +81,7 @@ A candidate from any source is accepted only if it passes that check **and** the
 
 Everything downstream of the key is already written and verified against the format: directory parse, module reassembly, and the yield list in the [census record](../experiments/2026-12-08-record-census-and-decryption-yield.md).
 
-## 6. Ranked questions for the next rounds
+## 7. Ranked questions for the next rounds
 
 Re-ranked after the archive census: open questions now lead, because the archive thread has no legitimate acquisition route for its one missing input. Ordered by value, discounted by whether it can be acted on today.
 
@@ -98,7 +98,7 @@ Re-ranked after the archive census: open questions now lead, because the archive
 | 9 | Is CVE-2021-27944 applicable to this firmware? | Blocked | Compare SCPL version and endpoint family against the advisory, without exercising it | No exploit authorization; and it would not be used if applicable |
 | 10 | What does Vizio's corresponding source for MT5581 contain? | Blocked | The prepared CCS/OSS request, or the SFC outcome | Owner approval to send; possible fee; no verdict as of 2026-12-08 |
 
-## 7. Directions now closed
+## 8. Directions now closed
 
 - **OTA static analysis** — closed to the limit of public key material (F-013/F-014/F-015).
 - **Public UTV key coverage for this model group** — closed (two entries tested, both fail the signature oracle).
