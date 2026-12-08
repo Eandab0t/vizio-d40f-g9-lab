@@ -58,9 +58,9 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 | F-016 | Offline | Search legitimate public sources for the `00199D-0156` modulus: full key-set enumeration, key provenance, vendor update tooling | OBSERVED (negative: no public source; keys are device-derived) | [key-material hunt](../experiments/2026-12-08-key-material-hunt.md) |
 | F-017 | Offline | Catalogue every record from clear headers (index, length, image id, offsets) and test what the size classes imply | OBSERVED (243 records, three length classes, one OUI and image id throughout) | [record census and yield](../experiments/2026-12-08-record-census-and-decryption-yield.md) |
 | F-018 | Offline | Compare first/last ciphertext blocks and key-header hashes across records to characterise key reuse | OBSERVED (242 of 243 share the first block; one key, one plaintext prefix) | [record census and yield](../experiments/2026-12-08-record-census-and-decryption-yield.md) |
-| F-019 | Offline | Establish the legal scope of the corresponding-source obligation after the 2025-12-23 summary adjudication, and tighten the request to it | OBSERVED (source must be obtainable and revisable for other applications; no reinstall obligation) | [legal basis and component documentation](../experiments/2026-12-08-legal-basis-and-component-documentation.md) |
+| F-019 | Offline | Establish the legal scope of the corresponding-source obligation after the 2025-12-23 summary adjudication, and tighten the request to it | OBSERVED (source must be obtainable and revisable for other applications; no reinstall obligation) | [legal basis and component documentation](../experiments/2026-12-08-legal-basis-and-component-documentation.md); E-052, E-053 |
 | H-011 | Offline | Identify the wireless module and its silicon from public certification filings and manufacturer documentation | OBSERVED (GSD W7LM1110 / MT7601U; 2.4 GHz only; no Bluetooth) | [hardware identification](hardware-identification.md) |
-| H-012 | Offline | Try public regulatory and repair channels for component identification: FCC grantee enumeration, parts-vendor and repair photographs | OBSERVED (negative: no host grantee; no listing or photograph names the SoC, RAM or eMMC) | [legal basis and component documentation](../experiments/2026-12-08-legal-basis-and-component-documentation.md) |
+| H-012 | Offline | Try public regulatory and repair channels for component identification: FCC grantee enumeration, parts-vendor and repair photographs | OBSERVED (negative: no host grantee; no listing or photograph names the SoC, RAM or eMMC) | [legal basis and component documentation](../experiments/2026-12-08-legal-basis-and-component-documentation.md); E-054 |
 
 ## Independent review (offline, 2026-12-07)
 
@@ -98,8 +98,9 @@ Nothing in this section runs against hardware. Each row exists so that the day a
 
 | ID | Mode | Artefact | State | Evidence |
 |---|---|---|---|---|
-| P-001 | Offline | Static execution probe: one read-only C source plus multi-target build recipe | WRITTEN, NOT BUILT (no compiler on the workstation) | [probe](../probe/README.md), E-055 |
+| P-001 | Offline | Static execution probe: one read-only C source plus multi-target build recipe | BUILT (independent build outside this workstation; musl targets static, glibc targets dynamic), NOT RUN ON HARDWARE | [probe](../probe/README.md), E-055, E-058 |
 | P-002 | Offline | Day-one checklist: ordered read-only commands for every blocked Goal A unknown | WRITTEN, NOT EXECUTED | [day-one checklist](day-one-checklist.md), E-056 |
+| P-004 | Offline | Reachability check for the index: no experiment record or evidence entry may be orphaned | IMPLEMENTED (regression test, runs offline) | [catalog coverage test](../tests/test_catalog_coverage.py), E-059 |
 | P-003 | Offline | Level 2 baseline: ten testable stock-capability checks with expected responses | WRITTEN, NOT EXECUTED | [Level 2 baseline](level2-baseline.md), E-057 |
 
 ## Software regression tests

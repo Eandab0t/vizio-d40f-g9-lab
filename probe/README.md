@@ -2,18 +2,36 @@
 
 A single static binary that answers the Goal A questions the moment any legitimate execution or shell access exists, then proves a listening socket works. It is the day-one instrument; the [day-one checklist](../docs/day-one-checklist.md) is the day-one procedure.
 
-## Status: source complete, **not built**
+## Status: compiles cleanly, **never run on the device**
 
-No C compiler is installed on the research workstation (no `gcc`, `clang` or `zig`; only Python and Git), so this has never been compiled, let alone run. That is stated here rather than implied by a directory of source files:
+The research workstation has no C compiler (no `gcc`, `clang` or `zig`; only Python and Git), so the build recorded here was performed **outside this workstation** by an independent build on 2026-12-08 using zig 0.14.1 as `zig cc` (E-058).
 
 | Artefact | State |
 |---|---|
-| `probe.c` | Written, reviewed by reading, **never compiled** |
-| `build.sh` | Written, **never executed to completion** (exits with SKIP for every target on this host) |
-| Binaries | **None exist.** Nothing to run on the TV, and nothing would be run anyway |
-| Hardware behaviour | **Unverified.** No claim is made that any of this works on the D40f-G9 |
+| `probe.c` | Compiles warning-free for all four targets under `-Wall -Wextra` with the two fixes from that build applied |
+| `build.sh` | Rewritten after that build to inspect every output and flag any dynamic result; not re-run against a full toolchain here |
+| Binaries in this repository | **None.** Build outputs are ignored, and no binary is committed |
+| Execution on x86_64 | **Observed:** the host build ran and printed every report section (E-058) |
+| Execution on the D40f-G9 | **Never.** No ARM emulator was available and no such test is authorized |
 
-The first cycle with a compiler available must build it, record the provenance block, and — only under a live-test approval — run it.
+### The shippable pair, with hashes
+
+Only the musl builds are genuinely static; `zig cc` ignores `-static` for glibc, so the glibc variants link dynamically and would need a loader this television is not known to have. Ship these two, or neither:
+
+| Target | Result | SHA-256 |
+|---|---|---|
+| `aarch64-linux-musl` | static, stripped, 64-bit ARM | `4c8be9e9af73c895db02f3c25d685b8733c82fdd6fd5c97c09825fbd9f262d5d` |
+| `arm-linux-musleabihf` | static, stripped, 32-bit ARM EABI5 | `d8147563a66ea43bc57b016f9c7bed4cdba18a9ba4d259a1510f94c92d47ed57` |
+
+Reproduce with the command that produced them:
+
+```sh
+zig cc -target aarch64-linux-musl -static -O2 -std=c99 \
+  -D_POSIX_C_SOURCE=200809L -Wall -Wextra -o probe-aarch64-musl probe/probe.c
+strip probe-aarch64-musl
+```
+
+Two source fixes were required by that build and are now in the tree: `IFF_UP` is hidden by strict POSIX feature macros in glibc (guarded with `#ifndef IFF_UP`), and the header comment `No <linux/*.h>` tripped `-Wcomment`.
 
 ## What it answers
 

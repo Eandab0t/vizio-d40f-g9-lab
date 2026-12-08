@@ -8,7 +8,7 @@
  * a file for writing.
  *
  * Deliberate constraints, so that one binary works on either ABI:
- *   - C99, POSIX.1-2008 only. No <linux/*.h>, no glibc extensions, no threads.
+ *   - C99, POSIX.1-2008 only. No linux-specific headers, no glibc extensions, no threads.
  *   - Every libc symbol used is present in both musl and glibc.
  *   - No external dependencies; one translation unit; static link expected.
  *
@@ -38,6 +38,12 @@
 #include <sys/socket.h>
 #include <sys/types.h>
 #include <sys/utsname.h>
+
+/* IFF_UP is hidden by strict POSIX feature macros in glibc; the value is
+ * fixed for every Linux ABI, so define it only when the libc did not. */
+#ifndef IFF_UP
+#define IFF_UP 0x1u
+#endif
 #include <time.h>
 #include <unistd.h>
 
