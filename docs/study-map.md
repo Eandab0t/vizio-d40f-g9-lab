@@ -54,7 +54,19 @@ Status words follow the project scale: Confirmed (observed or measured), Reporte
 
 Every service-menu item remains unverified. Nothing was entered.
 
-## 5. Ranked questions for the next rounds
+## 5. Safe surfaces: what is learnable, and what it costs
+
+| Surface | Learnable now, read-only | Cost to learn more | Gate |
+| --- | --- | --- | --- |
+| Wi-Fi module `W7LM1110` | Part number only. The configuration that would name its driver sits inside the encrypted container, so module identification from firmware configs is **impossible today** | A module/datasheet lookup (free) for the radio chipset; a shell to read the loaded driver | None for the lookup |
+| Bluetooth and voice remote | Not documented for this model in the manual pages reviewed; whether a BLE radio exists at all is Unknown | Remote model documentation and the module datasheet; runtime confirmation needs a shell or a pairing attempt | Pairing is a live action |
+| HDMI / HDCP | Two HDMI inputs documented; no HDCP state is exposed by any read-only interface we hold | Shell access, or vendor kernel/TEE source | No shell |
+| IR and input handling | Remote key injection is a control operation, not a read; no keycode map is public for this model | A paired client session (a write), or a shell | Pairing is a live action |
+| LAN API documented only by accident | The two verified endpoint paths; operation families in client code; ports 9000 and 8443 still unexplained | One read-only GET per already-known port, or the service binary (needs a shell) | Live-contact gate |
+
+The premise that firmware configs could identify radios is closed for as long as the container is unreadable: there is no configuration file to read.
+
+## 6. Ranked questions for the next rounds
 
 Ranked by how much the answer would change what can be done with this board. Cost is the cheapest legitimate route; no item requires touching the TV unless stated.
 
@@ -71,7 +83,7 @@ Ranked by how much the answer would change what can be done with this board. Cos
 | 9 | Is CVE-2021-27944 applicable to this firmware? | Compare SCPL version and endpoint family against the advisory without exercising it | No exploit authorization; and it would not be used if applicable |
 | 10 | What does Vizio's corresponding source for MT5581 contain? | The prepared CCS/OSS request, or the SFC outcome | Owner approval to send; possible processing fee; no verdict as of 2026-12-08 |
 
-## 6. Directions now closed
+## 7. Directions now closed
 
 - **OTA static analysis** — closed to the limit of public key material (F-013/F-014/F-015).
 - **Public UTV key coverage for this model group** — closed (two entries tested, both fail the signature oracle).
