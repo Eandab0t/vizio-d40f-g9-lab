@@ -97,7 +97,7 @@ Re-ranked again after the radio was identified: that question is answered and le
 | 7 | What are the RAM and eMMC parts and capacities? | Blocked | Technician service manual with a BOM, or a bare-board photograph | Heatsink covers the parts; disassembly not authorized |
 | 8 | What kernel version, libc and filesystem layout does it run? | Blocked | The directory (#4) names modules; a shell would confirm at runtime | #4 or #5 |
 | 9 | Is CVE-2021-27944 applicable to this firmware? | Blocked | Compare SCPL version and endpoint family against the advisory, without exercising it | No exploit authorization; and it would not be used if applicable |
-| 10 | What does Vizio's corresponding source for MT5581 contain? | Blocked | The prepared CCS/OSS request, or the SFC outcome | Owner approval to send; possible fee; no verdict as of 2026-12-08 |
+| 10 | What does Vizio's corresponding source for MT5581 contain? | Blocked | The prepared CCS/OSS request, or the SFC outcome | Owner approval to send; possible fee; no verdict as of 2026-12-08. Answers Goal A only: the 2025-12-23 order confirms no reinstall obligation (F-019) |
 
 ## 8. If the archive stays closed
 
@@ -111,7 +111,7 @@ The archive is one lever, not the programme. Without it the following still happ
 | A fully specified, approvable live test plan with acceptance criteria | Any execution, boot or port story, and any thermal or performance work |
 | The CCS request, which is the only legitimate route to the source itself | Driver set as actually built and loaded |
 
-Bluntly: offline work can explain what the television *is* and how its update and network surfaces behave. It cannot produce a specification of the software it runs, and no amount of further static analysis changes that. The three real doors are the model-group modulus, a legitimate shell, or vendor source - in that order of cost.
+Bluntly: offline work can explain what the television *is* and how its update and network surfaces behave. It cannot produce a specification of the software it runs, and no amount of further static analysis changes that. The three real doors are the model-group modulus, a legitimate shell, or vendor source - in that order of cost, and the last of them is the weakest for execution: the 2025-12-23 order holds that GPLv2 grants no right to reinstall modified software, so source buys understanding and a port base, never a way in (F-019).
 
 ## 9. Directions now closed
 

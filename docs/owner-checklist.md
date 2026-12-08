@@ -8,7 +8,7 @@ One page, no tools, no disassembly, no power. Everything here is read off labels
 | --- | --- | --- | --- |
 | Rear label | Model number | `D40F-G9` | Ties the unit to the manual, firmware article and compatibility row |
 | Rear label | **First 10 characters of the serial only** | digits then an 8-letter code, shape `12ABCDEFGH` | The 8-letter code is the **version prefix** that distinguishes board/panel variants; the rest of the serial is unit-unique and is not needed |
-| Rear label | FCC ID, if one is printed | not always present | Opens the FCC filing for the host, and sometimes the panel and module approvals |
+| Rear label | FCC ID, if one is printed | often absent on a TV | A television is a Part 15 unintentional radiator, so it usually carries no FCC ID of its own; when one is printed it is normally the radio module's, which identifies the module rather than the host board (H-012) |
 | Main board, silkscreen | Board number | `TP.MT5581.PB761` | Confirms no substitution; already recorded, worth re-confirming |
 | Main board, sticker | Vizio part number | `6M03M0004V00R` or `6M03A0002W00J` | **The** part-variant key; vendors distinguish 12+ numbers on this board |
 | Panel edge or board sticker | Panel number | `V400HJ9-D03` | Pairs board revision with panel revision |
@@ -20,7 +20,7 @@ One page, no tools, no disassembly, no power. Everything here is read off labels
 - **Serial version prefix** - which revision family this unit belongs to; this is what makes any later measurement comparable to another unit's.
 - **Board sticker part number** - the exact replacement part and the revision family behind it; the single most useful value for cross-unit comparison.
 - **Panel number** - board/panel pairing, and the correct backlight and panel part lookups.
-- **FCC ID** - a filing lookup that can name approvals, antenna configuration and sometimes the panel or module inside the host.
+- **FCC ID** - a filing lookup that names the module and its approvals; it does not usually open up the host board, which is why this line is optional (H-012).
 - **Wi-Fi card marking** - confirms or falsifies the module identification recorded in [hardware identification](hardware-identification.md).
 
 ## What must never be published

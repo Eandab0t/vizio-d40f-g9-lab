@@ -20,15 +20,19 @@ These drafts ask only for source code, public documentation and non-destructive 
 >
 > 1. written confirmation of the source offer and any processing fee;
 > 2. the complete corresponding source for the Linux kernel or kernels, bootloader/U-Boot, BusyBox, C library, systemd, FFmpeg and the other GPL/LGPL components;
-> 3. the build scripts, configuration files, toolchain and scripts used to control compilation and installation;
+> 3. the build scripts, configuration files, toolchain and scripts used to control compilation and installation - which under GPLv2 section 3 includes the kernel configuration used for this build and the device tree sources for this board;
 > 4. source for any GPL-licensed kernel modules; and
-> 5. the exact model and firmware versions covered by the package.
+> 5. the exact model and firmware versions covered by the package, and whether this board (TP.MT5581.PB761) is among them.
+>
+> Because the television's secure-boot keys are not part of corresponding source, I am not asking for them; the source alone is what this request covers.
 >
 > I am not requesting proprietary applications, DRM keys or confidential keys. If the source is provided on media, please tell me the fee and the expected delivery method; if it is provided by download, please send the link and a written offer valid for the required period.
 >
 > Model, serial number and proof of purchase are available privately on request.
 >
 > Thank you.
+
+**Legal scope, checked 2026-12-08 (F-019).** The ask is worded to stay inside what the licences unambiguously require, because on 23 December 2025 the Orange County court granted Vizio summary adjudication that GPLv2 and LGPLv2.1 do **not** oblige a distributor to supply what is needed to reinstall modified software on the device. The obligation it recognised is to provide complete corresponding source that can be obtained and revised for use in other applications. So this request asks for exactly the GPLv2 section 3 definition - all module source, interface definitions, and "the scripts used to control compilation and installation" - and deliberately does **not** ask for signing keys, secure-boot material or installation information. Two consequences: a refusal on reinstallability grounds is not a refusal of this request, and a granted request still will not by itself install anything on the TV.
 
 **Owner notes before sending:** confirm the TV's License List wording; keep the serial out of the email body unless support asks for it; save the request date and any case number locally under `local-only/`.
 
