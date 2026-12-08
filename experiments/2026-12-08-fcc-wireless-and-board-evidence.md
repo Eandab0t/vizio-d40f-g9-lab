@@ -4,7 +4,7 @@ Date: 2026-12-08. Scope: read-only document work. Nothing here was measured on t
 
 ## Why this cycle exists
 
-Owner-read label values arrived (2026-12-08), which made regulatory and parts documentation searchable by exact identifier for the first time: FCC ID `2AC23-W7LM1110`, Canadian certification `12290A-W7LM1110`, Vizio part number `10231000233`, serial prefix `LINIXTAU`, panel `V400HJ9-D03 Rev C1`, wireless part `317GAAWF672TCL`. This record covers the four documents that search produced. Two of them changed a fact the project had recorded wrongly.
+Physical label observations recorded on 2026-12-08 enabled regulatory and parts-documentation searches using the following identifiers: FCC ID `2AC23-W7LM1110`, Canadian certification `12290A-W7LM1110`, Vizio part number `10231000233`, panel `V400HJ9-D03 Rev C1`, wireless part `317GAAWF672TCL`. This record covers the four documents that search produced. Two of them changed a fact the project had recorded wrongly.
 
 ## 1. What the FCC filing actually contains
 
@@ -98,7 +98,7 @@ So all three numbers are genuinely associated with the D40F-G9 line, and the pan
 
 Adjacent numbers that appear in the same trade, useful for falsification later: `6M03A0002W00J` / `6M03M0003J00R` (LINIXTKW), `6M03M0004V00R` / `6M03A0004L00J`, `6M03M0003300R` / `6M03A0002300V`, `6M03C000K000X` (a different suffix), and `TP.MT5581.PB756` for the D43FX-F4. The existence of `PB756` shows the board family spans models; a `PB761` result does not automatically transfer.
 
-**Consequence for the specimen:** the owner's `10231000233` is the Vizio part number on the set, and it does not appear in any public listing found. A unit-specific service record would be the only way to bind it to one of the three candidates. Until then, the specimen is "a `TP.MT5581.PB761` D40f-G9 in the `LINIXTAU` family", and no candidate number should be written as its board number.
+**Consequence for the specimen:** the recorded `10231000233` is the Vizio part number on the set, and it does not appear in any public listing found. A unit-specific service record would be the only way to bind it to one of the three candidates. Until then, the specimen is "a `TP.MT5581.PB761` D40f-G9 with an unverified exact board replacement number", and no candidate number should be written as its board number.
 
 ## 5. Panel and backlight
 

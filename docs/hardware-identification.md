@@ -11,18 +11,18 @@
 | Cast build | `1.50.243780` | Observed |
 | Display | Broken/disconnected | Operator-confirmed |
 | Network | Headless Ethernet boot confirmed | Confirmed |
-| DEBUG connector | Four-position connector marked `DEBUG` on PCB | Visual observation (operator-reported); protocol/pinout/voltage/baud unknown |
-| USB | Flash drive physically connected | Operator-reported; enumeration/mount/boot unverified |
+| DEBUG connector | Four-position connector marked `DEBUG` on PCB | Visual observation (reported); protocol/pinout/voltage/baud unknown |
+| USB | Flash drive physically connected | reported; enumeration/mount/boot unverified |
 
-## Label values (owner-read, 2026-12-08)
+## Physical label observations (2026-12-08)
 
-The owner read these off the physical set and its stickers. They are recorded as label observations, not measurements. The full serial is deliberately absent; only the model-version prefix is kept.
+These are physical label observations, not measurements. Specimen-specific serial values are withheld.
 
 | Field | Value | Confidence |
 | --- | --- | --- |
 | TV | Vizio D40F-G9 | Confirmed (label) |
 | Vizio part number | `10231000233` | Confirmed (label); no public listing match found |
-| Serial prefix | `LINIXTAU` (8-character version prefix only) | Confirmed (label); full serial withheld |
+| Model-version family | Recorded privately | Confirmed (label); serial information withheld |
 | Mainboard | Innolux `TP.MT5581.PB761` | Confirmed (label), consistent with the earlier board photo |
 | Panel | Innolux `V400HJ9-D03` Rev C1 | Confirmed (label) |
 | Wireless module | `W7LM1110`, PCB marking `W7L` | Confirmed (label) |
@@ -79,13 +79,13 @@ What this settles:
 - The RF-exposure evaluation assumes a **3 dBi PIFA and 20 cm separation**, and passes with margin. Those are the module's own assumptions; the antenna fitted and its position in the set are in the unread photographs (E-069).
 - The test report describes the EUT as `DC 5V`, which is the USB bus it was tested on; the host header is `VCC33` (E-062). The two statements describe different points in the chain and do not conflict.
 
-Falsifier: the D40f-G9 shipped in many revisions, so a unit could be fitted with a different card. The marking on the card settles it; that is one line of the [owner checklist](owner-checklist.md).
+Falsifier: the D40f-G9 shipped in many revisions, so a unit could be fitted with a different card. The marking on the card settles it; that is one line of the [identification checklist](owner-checklist.md).
 
 ## Panel (2026-12-08, documented at family level)
 
 | Fact | Value | Source | Confidence |
 | --- | --- | --- | --- |
-| Panel | Innolux `V400HJ9-D03` Rev C1, 40 inch, 1920 × 1080 | Owner-read label; parts listings | Confirmed (label) |
+| Panel | Innolux `V400HJ9-D03` Rev C1, 40 inch, 1920 × 1080 | Physical label; parts listings | Confirmed (label) |
 | Interface | 2-channel LVDS, 8-bit, 51-pin connector | V400HJ9-PE1 product specification v1.0 (2017-11-24); V400HJ9-MD1 trade data | Documented for siblings; **inferred** for `D03` |
 | Panel supply | 12.0 V typical (PE1 pins 48-51 are VCC +12 V) | PE1 specification | Documented for PE1; inferred for `D03` |
 | Backlight | External white-LED strips, no driver on the panel; PE1 is an open cell with no backlight at all | PE1 specification; MD1 trade listing; strip listings | Documented / reported |

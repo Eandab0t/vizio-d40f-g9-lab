@@ -21,3 +21,6 @@
 - Store personal comments, exact host paths, raw evidence, and agent transcripts only in ignored local storage or outside the working tree.
 - Use neutral public prose, stable experiment IDs, dated evidence, and actual results. Do not turn planned tests into completed tests.
 - Inspect the staged diff for sensitive information; never rely on a heuristic check alone.
+
+- Keep operational assignments, approval conversations and private correspondence outside the public tree. Publish technical summaries only. Do not claim delivery or a reply merely because dispatch was confirmed.
+- Preserve existing evidence IDs, source citations and experiment references; do not duplicate trackers or rewrite public history.

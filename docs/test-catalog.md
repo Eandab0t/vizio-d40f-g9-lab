@@ -1,4 +1,4 @@
-﻿# Test catalog
+# Test catalog
 
 This is the single catalog of experiment coverage. Historical observations are linked to the evidence ledger; planned tests are not results. All live tests require safely enclosed hardware, a known single target, an isolated network and existing authorized read-only access. No new scan, pairing, firmware or USB write, exploit, electrical probing or unattended exposed-board operation is included.
 
@@ -113,7 +113,7 @@ Nothing in this section runs against hardware. Each row exists so that the day a
 | P-004 | Offline | Reachability check for the index: no experiment record or evidence entry may be orphaned | IMPLEMENTED (regression test, runs offline) | [catalog coverage test](../tests/test_catalog_coverage.py), E-059 |
 | P-003 | Offline | Level 2 baseline: ten testable stock-capability checks with expected responses | WRITTEN, NOT EXECUTED | [Level 2 baseline](level2-baseline.md), E-057 |
 | P-005 | Offline | Evidence-backed component inventory with per-item source and confidence | WRITTEN (documentation only) | [Component inventory](component-inventory.md), E-064, E-065 |
-| P-006 | Offline | Outreach register: the approved §1c text archived verbatim plus a neutral dated status log | WRITTEN (dispatch in progress; only the owner can confirm sending) | [Outreach log](outreach-log.md), [approved text](outreach/2026-12-08-tpv-source-request.md) |
+| P-006 | Offline | External correspondence register and technical request summary | OBSERVED (dispatch confirmed 2026-12-08; response pending) | [Outreach log](outreach-log.md), [request summary](outreach/2026-12-08-tpv-source-request.md) |
 
 ## Evidence index
 

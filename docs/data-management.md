@@ -42,3 +42,7 @@ Only publish allowlisted technical fields that are necessary for a finding: spec
 - Do not store personal comments in public issues, pull requests, commit messages or CI artifacts.
 
 Deleting content in a new commit does not erase earlier public commits, forks or clones. If a real secret is exposed, treat it as exposed, rotate it where possible and assess coordinated history cleanup separately.
+
+## Correspondence and attribution
+
+Do not publish verbatim private correspondence, sender addresses, individual signatures, approval timestamps, personal decisions or AI session transcripts. Publish a neutral dated summary of the technical request and verified outcome. Public organizational contacts and source attributions may remain where relevant. Device-specific serial prefixes remain local; public model/version references from vendor sources may be cited without linking them to a unique specimen identifier.

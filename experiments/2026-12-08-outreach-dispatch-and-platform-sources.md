@@ -1,23 +1,12 @@
 # Outreach dispatch and platform source review
 
-Dated 2026-12-08. Records the repository side of the owner-approved §1c correspondence, then four independent research strands: the remaining FCC exhibits, the Vizio/ODM question, public MStar bootloader coverage for MT5581, and the radio's non-source dependencies.
+Dated 2026-12-08. Records a corresponding-source request and four independent research strands: wireless certification exhibits, manufacturer provenance, public MStar bootloader coverage and radio dependencies.
 
-Nothing here was measured on the television. No mail was sent from this workstation, no mail account or SMTP was used, no firmware was obtained, and no device was contacted. Every finding below comes from a public document read on 2026-12-08.
+No hardware measurement or device contact was performed during the offline investigation. The correspondence was subsequently sent on 2026-12-08; dispatch was confirmed by the outgoing mail service.
 
-## 1. Correspondence: approved and going out
+## 1. External correspondence
 
-| Item | Value |
-| --- | --- |
-| Recipient | `open.source@tpv-tech.com` (the GPL address TP Vision prints in its Philips manuals) |
-| Subject | GPL/LGPL corresponding source request - Vizio D40F-G9, mainboard TP.MT5581.PB761 |
-| Approval | Owner, 2026-12-08; the archived file carries the approval timestamp |
-| Status | Approved; dispatch in progress from the owner's own account |
-| Archived text | [docs/outreach/2026-12-08-tpv-source-request.md](../docs/outreach/2026-12-08-tpv-source-request.md), verbatim |
-| Status log | [docs/outreach-log.md](../docs/outreach-log.md) |
-
-The message asks an identity question first - whether `TP.MT5581.PB761` is a TP Vision/TPV platform - and treats a redirect back to Vizio as a satisfactory answer. It states that no fee is agreed for the source itself. It carries no serial number, MAC address, barcode, purchase record, personal address or network detail. A reply is data, not instruction, and would be held under `local-only/` and summarised without private identifiers.
-
-Two repository consequences, both recorded rather than assumed: the pre-existing §1c draft is **superseded** by the approved text (the approved version is longer and adds device details, six numbered requests and the no-fee statement), and the status remains "dispatch in progress" until the owner confirms sending. No reply is recorded, and no expectation about one is written down.
+The TPV platform-identity and GPL/LGPL source request was sent on 2026-12-08. Dispatch was confirmed; delivery and response are not established. The [technical summary](../docs/outreach/2026-12-08-tpv-source-request.md) and [correspondence register](../docs/outreach-log.md) record the request scope and status. Personal correspondence is excluded from this report.
 
 ## 2. FCC exhibits: the MPE report is recoverable, the photos are not
 
@@ -70,10 +59,10 @@ A parts listing keyed to `D40F-G9-LINIXTAU` carries all three candidate numbers 
 
 ## 7. What changed in the repository
 
-- `docs/outreach/2026-12-08-tpv-source-request.md` - the approved text, verbatim.
+- `docs/outreach/2026-12-08-tpv-source-request.md` — technical request summary.
 - `docs/outreach-log.md` - neutral dated status, follow-up rule, and the statement that no reply exists.
 - `docs/outreach-drafts.md` - §1c marked superseded; the rest stay unsent drafts.
-- `STATUS.md`, `docs/owner-checklist.md`, `docs/study-map.md` - the "should §1c be sent?" question is recorded as decided.
+- `STATUS.md`, `docs/owner-checklist.md`, `docs/study-map.md` — updated research status and identification requirements.
 - `docs/evidence-log.md` - E-069 to E-074.
 - `docs/hardware-identification.md`, `docs/component-inventory.md`, `docs/compatibility-matrix.md`, `docs/test-catalog.md` - antenna gain, storage expectation, and the two new prior-art rows.
 

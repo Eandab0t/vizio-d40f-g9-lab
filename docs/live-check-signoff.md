@@ -1,8 +1,6 @@
-# Live read-only checks: approval sheet
+# Proposed read-only characterization protocol
 
-**Nothing here has been run. Nothing here runs until the owner approves it in writing.** No TV contact of any kind has occurred in this project since the recorded baseline.
-
-Four checks, one approval sentence. Approve all four, or name the ones you want.
+**Not executed.** All live testing requires explicit authorization, confirmed safe enclosure, electrical safety, network isolation and verified target identity.
 
 ## What is common to all four
 
@@ -21,7 +19,7 @@ Four checks, one approval sentence. Approve all four, or name the ones you want.
 | Cannot | Change any setting, input, power state, app, pairing state or firmware; write anything to the device |
 | Expected failure | TLS handshake error, timeout, `404`, or non-JSON body |
 | Answers | Whether the firmware exposes model or chipset fields beyond those already recorded, in particular a chipset field that corroborates the platform string |
-| Cost of refusal | We lose the cheapest independent confirmation of the platform identifier. Nothing else in the programme is blocked |
+| Limitation if not performed | Platform identification remains uncorroborated |
 
 ## N-015 - Cast metadata read
 
@@ -32,7 +30,7 @@ Four checks, one approval sentence. Approve all four, or name the ones you want.
 | Cannot | Same as above; this endpoint is a status reader |
 | Expected failure | Connection reset, empty body, non-JSON |
 | Answers | Whether the cast stack version and setup state still match the recorded baseline |
-| Cost of refusal | The cast build stays as recorded on 2026-12-07 with no cross-check |
+| Limitation if not performed | The cast build stays as recorded on 2026-12-07 with no cross-check |
 
 ## N-016 - Unexplained ports
 
@@ -43,7 +41,7 @@ Four checks, one approval sentence. Approve all four, or name the ones you want.
 | Cannot | Log in, enumerate content, exploit, pair, or modify anything |
 | Expected failure | Connection accepted but no HTTP response, TLS error, empty response, `404`, or `403` |
 | Answers | What those two ports actually are - HTTP, TLS, or something else - which no record currently explains |
-| Cost of refusal | The two ports stay unexplained until a shell exists, which is a much larger gate |
+| Limitation if not performed | The two ports stay unexplained until a shell exists, which is a much larger gate |
 
 ## N-017 - Uptime series
 
@@ -54,13 +52,11 @@ Four checks, one approval sentence. Approve all four, or name the ones you want.
 | Cannot | Reboot, power off, change input, or hold a connection open |
 | Expected failure | A partial series, a timeout part-way, or an uptime field that is absent |
 | Answers | Whether uptime increases monotonically, and whether the set sleeps or restarts between samples |
-| Cost of refusal | Sleep and reboot behaviour stay indistinguishable, which weakens any later boot-time reasoning |
+| Limitation if not performed | Sleep and reboot behaviour stay indistinguishable, which weakens any later boot-time reasoning |
 
-## The approval sentence
+## Authorization record
 
-> I approve checks N-014, N-015, N-016 and N-017 against the D40f-G9 at its current LAN address, using only the requests listed in `docs/live-check-signoff.md`, with raw output kept in local-only storage.
-
-For a subset, replace the list with the IDs you approve, for example "N-014 and N-015 only".
+Record approved test identifiers, verified target identity and safe operating conditions privately before execution. This public protocol does not grant authorization.
 
 ## If something unexpected happens
 
