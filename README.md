@@ -28,6 +28,7 @@ Baseline firmware: system `4.600.601.0-8`, platform `MTK5581-1.3.1127.946.1-b591
 | Five label values that unblock the roadmap | [Owner checklist](docs/owner-checklist.md) |
 | Four read-only LAN checks awaiting approval | [Live-check sign-off](docs/live-check-signoff.md) |
 | Board, SoC and unknown specifications | [Hardware identification](docs/hardware-identification.md) |
+| Evidence-backed component inventory (sanitized) | [Component inventory](docs/component-inventory.md) |
 | Firmware provenance and container observations | [Firmware analysis](docs/firmware-analysis.md) |
 | Stock network interfaces | [SmartCast and network](docs/smartcast-network.md) |
 | USB and media | [USB research](docs/usb-research.md) |

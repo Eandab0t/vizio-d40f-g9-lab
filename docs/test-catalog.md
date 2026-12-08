@@ -61,6 +61,8 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 | F-019 | Offline | Establish the legal scope of the corresponding-source obligation after the 2025-12-23 summary adjudication, and tighten the request to it | OBSERVED (source must be obtainable and revisable for other applications; no reinstall obligation) | [legal basis and component documentation](../experiments/2026-12-08-legal-basis-and-component-documentation.md); E-052, E-053 |
 | H-011 | Offline | Identify the wireless module and its silicon from public certification filings and manufacturer documentation | OBSERVED (GSD W7LM1110 / MT7601U; 2.4 GHz only; no Bluetooth) | [hardware identification](hardware-identification.md) |
 | H-012 | Offline | Try public regulatory and repair channels for component identification: FCC grantee enumeration, parts-vendor and repair photographs | OBSERVED (negative: no host grantee; no listing or photograph names the SoC, RAM or eMMC) | [legal basis and component documentation](../experiments/2026-12-08-legal-basis-and-component-documentation.md); E-054 |
+| H-013 | Offline | Reconcile operator-provided physical label observations (sanitized) with existing FCC/vendor/component records | OBSERVED (label confirms D40f-G9 / TP.MT5581.PB761 / V400HJ9-D03 Rev C1 / W7LM1110 markings; no serial/MAC/barcode published) | [component inventory](component-inventory.md); E-061, E-063 |
+| H-014 | Offline | Retrieve/analyze FCC 2AC23-W7LM1110 exhibits (internal photos, schematics, component lists) | PARTIAL (main filing metadata accessible; exhibit subpages/PDFs blocked to scripted fetch 403 in this session) | E-062; https://fccid.io/2AC23-W7LM1110 |
 
 ## Independent review (offline, 2026-12-07)
 

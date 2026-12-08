@@ -3,6 +3,8 @@
 | Platform / model | Evidence | Demonstrates | Transferability to D40f-G9 / TP.MT5581.PB761 |
 |---|---|---|---|
 | **D40f-G9 / TP.MT5581.PB761 / MT5581 family (this target)** | Read-only SmartCast deviceinfo/eureka, power-cycle identity confirmation, offline firmware inspection | Exact target boots headlessly; SmartCast/Cast APIs exposed; no SSH/Telnet/ADB; vendor USB update uses a proprietary `.utv` container | **Exact target baseline** |
+
+| **GSD W7LM1110 / MediaTek MT7601U Wi-Fi module (D40f-G9 fitted wireless component)** | FCC ID 2AC23-W7LM1110, manufacturer spec, Linux wireless docs | 2.4 GHz 802.11 b/g/n 1T1R USB Wi-Fi; no Bluetooth documented; upstream Linux `mt7601u` driver exists | **Component-level compatibility only** (USB Wi-Fi peripheral). Does not imply MT5581 platform/boot/kernel compatibility. |
 | **MT5581VHBJ Vizio SmartCast devices** | ViziOwn (2021, exploitee.rs) | Pre-auth SmartCast vuln class reported; author states MT5581VHBJ uses different software stack/payload | Related family lead only; exact firmware applicability **unknown** |
 | **MT5581VHBJ D-series group (D24h-G9/D32f-F1/D32h-F0/D32h-F4/D32h-G9/D40f-G9/D43fx-F4)** | Public Widevine device table (`Cronick/WV-System-ID-Overview`, 2026-12-08) | Groups D40f-G9 with MT5581VHBJ and other 2017–2019 D-series models | Family grouping only; third-party data, not a hardware measurement; exact board still unmeasured |
 | **V505-G9 / MG186 / MT5886** | Vizio-Root public case study (2026) | Author-reported root SSH, warm-handoff Linux, Alpine USB live OS, 4× Cortex-A53, Mali-450 MP4, 1,038 MiB RAM, mainline 6.12, 5 GHz Wi-Fi/Dropbear on one TV | **Sibling SoC, not MT5581**; no binary/kernel/device-tree/driver/address/boot-script compatibility assumed; methodological reuse only |

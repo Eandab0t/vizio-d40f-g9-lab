@@ -1,15 +1,17 @@
 ﻿# Project status
 
-Last reconciled: 2026-12-08 (phase 10 radio identification and owner inputs).
+Last reconciled: 2026-12-08 (phase 11 physical-label confirmation + component inventory; synced with origin/main).
 
 ## Confirmed
-- Target: Vizio D40f-G9, mainboard TP.MT5581.PB761, MediaTek MT5581/MTK5581P family (exact board identity confirmed by owner-observed physical power-off/power-on correlation with the SmartCast device disappearing and returning; same device identity returned with fresh uptime).
+- Target: Vizio D40f-G9, mainboard Innolux TP.MT5581.PB761, MediaTek MT5581/MTK5581P family (exact board identity confirmed by owner-observed physical power-off/power-on correlation with the SmartCast device disappearing and returning; same device identity returned with fresh uptime).
+- Physical label observations (operator-reported, sanitized): panel Innolux V400HJ9-D03 Rev C1; wireless module W7LM1110 (PCB W7L, part marking 317GAAWF672TCL, FCC ID 2AC23-W7LM1110, IC 12290A-W7LM1110). Serial/MAC/barcode/unique part-number identifiers not published.
+- Candidate mainboard replacement numbers (vendor listing, not specimen-verified): 6M03A0003E00J, 6M03M0004200R, 6M03C0003K000.
 - Headless Ethernet operation works without the LCD display connected.
 - Platform build observed (read-only SmartCast deviceinfo): `MTK5581-1.3.1127.946.1-b591289-793345a`.
 - System version: `4.600.601.0-8`.
 - SCPL/API: `3.0.9-2450.0001`.
 - Cast build: `1.50.243780`.
-- Radio: GSD `W7LM1110` module on MediaTek MT7601U, 802.11 b/g/n 1T/1R, 2.4 GHz only, no Bluetooth (manufacturer specification and FCC ID `2AC23-W7LM1110`). AP and monitor mode are host-driver properties and remain unverified.
+- Radio: GSD `W7LM1110` module on MediaTek MT7601U (Hui Zhou Gaoshengda, FCC 2AC23-W7LM1110), 802.11 b/g/n 1T/1R, 2.4 GHz only (2412-2462 MHz), no Bluetooth. Upstream Linux `mt7601u` driver exists; AP/monitor mode on this product remain unverified. FCC exhibit metadata accessible; direct exhibit PDF downloads blocked to scripted fetch this session (E-062).
 - Read-only ports observed open (targeted check): 7345 (SmartCast HTTPS/API), 9000, 8008 (Cast/Eureka), 8443.
 - SSH/Telnet/ADB ports 22/23/5555 were closed during the recorded check.
 - Vizio serial-confirmed support lookup (owner-performed, browser) listed most recent firmware `4.600.601.0-10` for this unit.
