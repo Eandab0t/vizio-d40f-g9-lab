@@ -8,8 +8,8 @@ The research workstation has no C compiler, so every build recorded here was per
 
 | Artefact | State |
 |---|---|
-| `probe.c` | Compiles warning-free as of the recorded build; the two parser fixes added after it are **uncompiled** — this workstation has no compiler |
-| `--serve` mode | **Executed** on x86_64: GET/HEAD/POST/404/8 KiB path all behave (E-060) |
+| `probe.c` | Compiles warning-free from commit `43c5aaf`, which includes both parser fixes (E-060) |
+| `--serve` mode | **Executed** on x86_64: `probe/smoke-test.sh` passes 7 of 7 checks (E-060) |
 | Reporting mode | **Executed** on x86_64: every section prints |
 | Binaries in this repository | **None.** Build outputs are ignored and never committed |
 | Execution on the D40f-G9 | **Never.** No ARM emulator was available and no such test is authorized |
@@ -20,8 +20,10 @@ Only the musl builds are genuinely static; `zig cc` ignores `-static` for glibc.
 
 | Target | Result | Size | SHA-256 |
 |---|---|---|---|
-| `aarch64-linux-musl` | static, stripped, 64-bit ARM | 69,736 B | `f1ee6c94c4ed7afb9e495992fa44e3dee224748f37b41535571e7daf9f4243b0` |
-| `arm-linux-musleabihf` | static, stripped, 32-bit ARM EABI5 | 61,672 B | `8952775a38368dda2de7470475435ce29c001977bf49a8a60fdf349db3bfb14d` |
+| `aarch64-linux-musl` | static, stripped, 64-bit ARM | 69,864 B | `b372e5470a2e9f99147e6b6efd32aa2eaf055e26dd01cbc13927b9711f860d56` |
+| `arm-linux-musleabihf` | static, stripped, 32-bit ARM EABI5 | 61,792 B | `4d9265b3351304858df9d9da5cd91da98a2cf670a55d9ebe81d19aa0a17ecbee` |
+
+Both were built from commit `43c5aaf` with zig 0.14.1, so the artefact and the tree are tied together: that commit is the source these hashes describe. They supersede the earlier 69,736 B / 61,672 B pair, which was built before the parser fixes.
 
 `-s` is required, not cosmetic: without it the same source produces ~1.2 MB binaries carrying debug info. Reproduce the 64-bit one with:
 
@@ -82,6 +84,7 @@ Targets: `aarch64` and `armv7` against musl (the shippable pair), then glibc var
 ## Limitations
 
 - Never executed on ARM: behaviour on the device is unknown, and the unverified list above is the honest scope of that.
+- The absent-`MemAvailable` branch (kernel older than 3.14) is unexercised. Exercise it against a fake `/proc` before trusting it on a 3.x vendor kernel; the code path exists but no test has entered it.
 - `build.sh` has not been run end to end against a full toolchain by this workstation; its static-detection path is reasoned, not exercised here.
 - The `--json` mode is a summary; the text report is canonical.
 - The probe cannot tell you whether the device *permits* execution; it measures the device once something else has permitted it.
