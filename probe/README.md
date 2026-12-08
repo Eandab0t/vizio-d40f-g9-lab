@@ -8,7 +8,7 @@ The research workstation has no C compiler, so every build recorded here was per
 
 | Artefact | State |
 |---|---|
-| `probe.c` | Compiles warning-free for all four targets under `-Wall -Wextra` |
+| `probe.c` | Compiles warning-free as of the recorded build; the two parser fixes added after it are **uncompiled** — this workstation has no compiler |
 | `--serve` mode | **Executed** on x86_64: GET/HEAD/POST/404/8 KiB path all behave (E-060) |
 | Reporting mode | **Executed** on x86_64: every section prints |
 | Binaries in this repository | **None.** Build outputs are ignored and never committed |
