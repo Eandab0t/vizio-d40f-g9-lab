@@ -37,7 +37,7 @@ Status words follow the project scale: Confirmed (observed or measured), Reporte
 
 | Unknown | Answerable from what we hold? | How |
 |---|---|---|
-| Component/module list, names, versions, sizes and offsets in MG156 | Yes, with one missing input | Needs the `00199D-0156` RSA modulus; everything else is implemented and verified |
+| Component/module list, names, versions, sizes and offsets in MG156 | Yes, with one missing input | Needs the `00199D-0156` RSA modulus; everything else is implemented and verified (resume input below) |
 | Partition/boot-chain order | Only via the above | Module offsets would give the update image layout, not the on-disk partition table |
 | CPU architecture, kernel version, libc | No | Requires the payload (above) or a shell |
 | RAM/eMMC part numbers | No | Requires a technician manual or disassembly |
@@ -66,26 +66,43 @@ Every service-menu item remains unverified. Nothing was entered.
 
 The premise that firmware configs could identify radios is closed for as long as the container is unreadable: there is no configuration file to read.
 
+### Resume input for the archive thread
+
+The thread resumes with exactly one input: a 2048-bit, big-endian RSA modulus `n` for model group `00199D-0156`, such that `pow(first_key_header, 65537, n)` ends with the signature `BDC\tCDB\tBDC\tCDB\t`. The first key header sits at byte 32 of the package.
+
+A candidate from any source is accepted only if it passes that check **and** the decoded directory then starts with `BDC\tCOM\tDIR\tSTR\t` and ends with `CDB\tBDC\tCDB\tBDC\t`.
+
+| Route to the modulus | Verdict |
+|---|---|
+| Public key set covering this group | The only legitimate route; none exists as of 2026-12-08 (F-016) |
+| Vendor PC-side updater | Does not exist; Vizio updates on-device from Wi-Fi or a FAT USB drive |
+| Device-side extraction (memory dump) | **Excluded** by the project gates, and it is how the two public keys were obtained |
+| Private keys for the sibling Qterics format | **Not legitimate**: circumvention, not the legitimate key |
+
+Everything downstream of the key is already written and verified against the format: directory parse, module reassembly, and the yield list in the [census record](../experiments/2026-12-08-record-census-and-decryption-yield.md).
+
 ## 6. Ranked questions for the next rounds
 
-Ranked by how much the answer would change what can be done with this board. Cost is the cheapest legitimate route; no item requires touching the TV unless stated.
+Re-ranked after the archive census: open questions now lead, because the archive thread has no legitimate acquisition route for its one missing input. Ordered by value, discounted by whether it can be acted on today.
 
-| # | Question | Cheapest legitimate answer | Blocked today by |
-|---|---|---|---|
-| 1 | What components/modules does MG156 contain, and in what order? | Obtain the `00199D-0156` UTV RSA modulus (offline analysis of a public Vizio PC-side updater, or another package of the same model group) and run the verified parse | No source for that modulus; public key set has only `00199D-0274` and `00199D-3118` |
-| 2 | Is a legitimate execution path available (shell or developer interface)? | Service documentation for a documented diagnostic mode; the `DEBUG` header only with a verified protocol | No documented interface; DEBUG header protocol/pinout unknown and unauthorized |
-| 3 | Does the boot chain enforce signature checks? | Vendor documentation, or a shell/UART observation of boot state | No shell, no UART access, no documentation |
-| 4 | What are the RAM and eMMC parts and capacities? | Technician service manual with a BOM, or a bare-board photograph from a repair source | Heatsink covers the parts; disassembly not authorized |
-| 5 | What kernel version, libc and filesystem layout does it run? | The component directory (#1) names modules; a shell would confirm at runtime | #1 or #2 |
-| 6 | What radio does the `W7LM1110` module use, and does the set have Bluetooth? | Module datasheet lookup and the remote model documentation (free, offline-safe) | Nothing — unstarted, not blocked |
-| 7 | Do ports 9000 and 8443 expose a documented-but-unlisted API? | One read-only GET to each already-known open port on the confirmed target | Live-contact gate: needs explicit authorization |
-| 8 | Which board/panel revision is this specimen? | The parts-sticker part number (no disassembly, no power) | Nothing — not yet recorded |
-| 9 | Is CVE-2021-27944 applicable to this firmware? | Compare SCPL version and endpoint family against the advisory without exercising it | No exploit authorization; and it would not be used if applicable |
-| 10 | What does Vizio's corresponding source for MT5581 contain? | The prepared CCS/OSS request, or the SFC outcome | Owner approval to send; possible processing fee; no verdict as of 2026-12-08 |
+| # | Question | Status | Cheapest legitimate answer | Blocked today by |
+|---|---|---|---|---|
+| 1 | What radio does the `W7LM1110` module use, and does the set have Bluetooth? | **Open** | Module datasheet lookup and the remote model documentation (free) | Nothing — unstarted |
+| 2 | Which board/panel revision is this specimen? | **Open** | The parts-sticker part number (no disassembly, no power) | Nothing — not yet recorded |
+| 3 | What components/modules does MG156 contain, and in what order? | Blocked | The `00199D-0156` modulus, then the written parse | No legitimate source (F-016); the largest single lever, ranked here only because it cannot be acted on |
+| 4 | Is a legitimate execution path available (shell or developer interface)? | Blocked | Service documentation for a diagnostic mode; the `DEBUG` header only with a verified protocol | No documented interface; protocol, pinout and voltage unknown and unauthorized |
+| 5 | Does the boot chain enforce signature checks? | Blocked | Vendor documentation, or a shell/UART observation of boot state | No shell, no UART access, no documentation |
+| 6 | What are the RAM and eMMC parts and capacities? | Blocked | Technician service manual with a BOM, or a bare-board photograph | Heatsink covers the parts; disassembly not authorized |
+| 7 | What kernel version, libc and filesystem layout does it run? | Blocked | The directory (#3) names modules; a shell would confirm at runtime | #3 or #4 |
+| 8 | Do ports 9000 and 8443 expose a documented-but-unlisted API? | Blocked | One read-only GET to each already-known open port on the confirmed target | Live-contact gate |
+| 9 | Is CVE-2021-27944 applicable to this firmware? | Blocked | Compare SCPL version and endpoint family against the advisory, without exercising it | No exploit authorization; and it would not be used if applicable |
+| 10 | What does Vizio's corresponding source for MT5581 contain? | Blocked | The prepared CCS/OSS request, or the SFC outcome | Owner approval to send; possible fee; no verdict as of 2026-12-08 |
 
 ## 7. Directions now closed
 
 - **OTA static analysis** — closed to the limit of public key material (F-013/F-014/F-015).
 - **Public UTV key coverage for this model group** — closed (two entries tested, both fail the signature oracle).
+- **Key-material hunt** — closed: the public set was enumerated in full, its provenance is device-memory extraction, no vendor PC-side updater exists, and private keys were declined (F-016).
+- **Record-level signal** — closed: all 243 records are catalogued and the ciphertext-block structure is characterised; nothing further is derivable from clear headers alone (F-017/F-018).
 - **Public MT5581 source and mainline support searches** — closed in earlier rounds (E-030, E-028).
 - **Service-menu item documentation** — closed: no item-level source exists in anything reviewed.

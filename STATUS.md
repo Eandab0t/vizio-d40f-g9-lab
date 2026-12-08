@@ -1,6 +1,6 @@
 ﻿# Project status
 
-Last reconciled: 2026-12-08 (phase 8 update-container forensics and study map).
+Last reconciled: 2026-12-08 (phase 9 key-material hunt and record census).
 
 ## Confirmed
 - Target: Vizio D40f-G9, mainboard TP.MT5581.PB761, MediaTek MT5581/MTK5581P family (exact board identity confirmed by owner-observed physical power-off/power-on correlation with the SmartCast device disappearing and returning; same device identity returned with fresh uptime).
@@ -47,4 +47,4 @@ The owner reports a USB flash drive is physically connected. Enumeration, mount,
 5. Keep Linux-agent/USB-boot tracks blocked until a legitimate, authorized execution path and measured ABI/kernel/storage exist.
 6. Owner review/approval of the outreach drafts, then send only from the owner's account; record replies locally.
 7. Monitor the SFC v. Vizio verdict and any CCS release (expected three to six months after trial conclusion; nothing published as of 2026-12-08); keep public archive and service-documentation searches open, prioritizing technician-gated schematics over repeated open-web searches.
-8. If a public Vizio PC-side updater or another `00199D-0156` package becomes available, recover that model group's RSA modulus offline and decode the component directory (F-015); this is the cheapest route to the module/partition map and is ranked first in the study map.
+8. Resume the archive thread only on a newly published `00199D-0156` modulus: no public source exists (F-016), there is no vendor PC-side updater, and device-side or private-key routes are excluded. The acceptance test and the full resume input are in the [study map](docs/study-map.md).
