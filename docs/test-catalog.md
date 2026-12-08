@@ -103,6 +103,20 @@ Nothing in this section runs against hardware. Each row exists so that the day a
 | P-004 | Offline | Reachability check for the index: no experiment record or evidence entry may be orphaned | IMPLEMENTED (regression test, runs offline) | [catalog coverage test](../tests/test_catalog_coverage.py), E-059 |
 | P-003 | Offline | Level 2 baseline: ten testable stock-capability checks with expected responses | WRITTEN, NOT EXECUTED | [Level 2 baseline](level2-baseline.md), E-057 |
 
+## Evidence index
+
+Entries that are cited only in the ledger, because the document describing each one restates the finding without the id. Listed here so the index alone is enough to find them; the topic groups match the ledger's own subject matter.
+
+| Topic | Entries |
+|---|---|
+| Board and platform identity | E-003 (SoC family from platform strings), E-010 (marked `DEBUG` connector), E-031 (public Widevine table groups the model with MT5581VHBJ), E-037 (SoC sold in several named variants), E-038 (twelve part numbers map to one board), E-040 (`ro.board.platform` corroboration), E-042 (which identification signals survive without a shell) |
+| Service documentation | E-033, E-041 (no exact-board manual or schematic located; access is gated) |
+| Vendor source channels | E-020, E-036 (opensource-vizio index rechecked, no MT5581 drop), E-029 (the in-TV CCS offer and support route), E-035 (case status as of 2026-12-08) |
+| Update container and tooling | E-018 (ZIP manifest), E-019 (bounded header and entropy probe), E-044 (payload opaque to every tested codec), E-045 and E-047 (recovery blocked on the `00199D-0156` modulus), E-048 (record census), E-049 (shared first cipher block across 242 records) |
+| Published interfaces and manuals | E-022 (USB media playback), E-023 (port inventory), E-027 (no USB or storage enumeration in the public client), E-021 and E-024 (monitor and its hardening), E-025 (independent tooling review) |
+| Sibling prior art | E-032 (MG186 is MT5886, not MT5581), E-039 (transferable trees that still do not cover MT5581) |
+| Radio parts | E-051 (vendor cross-reference for the fitted module) |
+
 ## Software regression tests
 
 `python -m unittest discover -s tests -v` exercises documentation checks and the offline firmware-manifest utility using synthetic data. It also covers the firmware entropy probe and SmartCast monitor parsing/safety behavior (synthetic/offline only). These tests are separate from hardware experiment IDs and run without contacting the TV. Record the actual commit and CI run when reporting their outcome.
