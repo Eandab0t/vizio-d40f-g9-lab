@@ -28,7 +28,7 @@ Test IDs F-020 (once performed). Nothing here has been run, because no execution
 | 10 | Kernel modules: built-in versus loaded | `sed -n '1,40p' /lib/modules/$(uname -r)/modules.builtin 2>/dev/null; sed -n '1,40p' /proc/modules 2>/dev/null` | A built-in list and a loaded list | Missing module tree means everything needed is built in, which is common on TV firmware |
 | 11 | Kernel configuration, if it was shipped | `zcat /proc/config.gz 2>/dev/null` | `CONFIG_` lines, especially `CONFIG_ARM64`, `CONFIG_PREEMPT`, `CONFIG_MODULES` | Most vendor kernels do not ship it; absence is expected, not a defeat |
 | 12 | Boot chain as the kernel saw it | `dmesg` (only if `dmesg` is permitted; read the first screenful) | Early lines naming the bootloader, memory layout and SoC revision | `dmesg: not permitted` is a finding about hardening, worth recording verbatim |
-| 13 | Where the code is actually running from | `grep -E ' / |/system|/vendor' /proc/self/mountinfo` | The root filesystem's backing device and whether it is read-only | — |
+| 13 | Where the code is actually running from | `sed -n '/ \/ /p;/\/system/p;/\/vendor/p' /proc/self/mountinfo` | The root filesystem's backing device and whether it is read-only | — |
 | 14 | Interrupts and timers, for later performance work | `sed -n '1,20p' /proc/interrupts; sed -n '1,5p' /proc/timer_list 2>/dev/null` | Peripheral names matching the drivers actually present | `timer_list` needs privileges on many kernels; skip it |
 | 15 | Only now: the probe | Run `probe` (see [probe](../probe/README.md)) and compare its output with steps 1–14 | Agreement between the two, or a specific disagreement | If the probe cannot run, the architecture guess in step 2 was wrong; that is the answer |
 
