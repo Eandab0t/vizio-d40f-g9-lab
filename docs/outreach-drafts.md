@@ -36,6 +36,24 @@ These drafts ask only for source code, public documentation and non-destructive 
 
 **Owner notes before sending:** confirm the TV's License List wording; keep the serial out of the email body unless support asks for it; save the request date and any case number locally under `local-only/`.
 
+## 1b. Vizio support — technical questions to send with the source request
+
+**Channel:** the same support thread as §1, so it costs no extra contact. These ask for documentation and part identity only; none requires the TV to be opened, powered differently or connected to anything new.
+
+**Body (append to the §1 message, or send once support opens a case):**
+
+> Three technical questions about the same board, in case they can be answered without an escalation:
+>
+> 1. Is a service manual or board-level parts list available for TP.MT5581.PB761 — in particular the memory and storage devices fitted? I am not asking for schematics that are restricted; a parts list or the service-manual order reference is enough.
+> 2. Does this model have a documented diagnostic interface for authorized service (a serial console or a documented recovery mode)? If it exists, where is its connection point and what protocol does it use? I am not asking anyone to describe how to bypass anything; I want to know whether a documented interface exists at all.
+> 3. Which Linux kernel version and which C library does system version 4.600.601.0-8 ship? This should follow from the source request above, but a direct answer would settle it sooner.
+>
+> If any of these must go to a different team, a pointer to the right channel is enough.
+
+**Why each is worth asking:** (1) is the only remaining route to the RAM and eMMC parts short of opening the set, which is not authorized (H-012); (2) would convert the unverified `DEBUG` header from a guess into a documented interface, or close it; (3) is a five-second answer for whoever holds the build records and would settle the kernel and ABI questions that Goal A currently cannot answer.
+
+**Owner notes:** do not send this as a separate ticket if §1 is already open — append it. Do not accept an offer to "remote in" or to have the set serviced; nothing here needs device access.
+
 ## 2. Software Freedom Conservancy — case-coverage question
 
 **Channel:** public case contact (`media@sfconservancy.org` is listed on the SFC case page) or the case page's public contact route.
