@@ -1,6 +1,6 @@
 ﻿# Project status
 
-Last reconciled: 2026-12-08 (phase 9 key-material hunt and record census).
+Last reconciled: 2026-12-08 (phase 10 radio identification and owner inputs).
 
 ## Confirmed
 - Target: Vizio D40f-G9, mainboard TP.MT5581.PB761, MediaTek MT5581/MTK5581P family (exact board identity confirmed by owner-observed physical power-off/power-on correlation with the SmartCast device disappearing and returning; same device identity returned with fresh uptime).
@@ -9,6 +9,7 @@ Last reconciled: 2026-12-08 (phase 9 key-material hunt and record census).
 - System version: `4.600.601.0-8`.
 - SCPL/API: `3.0.9-2450.0001`.
 - Cast build: `1.50.243780`.
+- Radio: GSD `W7LM1110` module on MediaTek MT7601U, 802.11 b/g/n 1T/1R, 2.4 GHz only, no Bluetooth (manufacturer specification and FCC ID `2AC23-W7LM1110`). AP and monitor mode are host-driver properties and remain unverified.
 - Read-only ports observed open (targeted check): 7345 (SmartCast HTTPS/API), 9000, 8008 (Cast/Eureka), 8443.
 - SSH/Telnet/ADB ports 22/23/5555 were closed during the recorded check.
 - Vizio serial-confirmed support lookup (owner-performed, browser) listed most recent firmware `4.600.601.0-10` for this unit.

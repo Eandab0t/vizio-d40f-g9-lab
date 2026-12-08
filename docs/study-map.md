@@ -28,8 +28,9 @@ Status words follow the project scale: Confirmed (observed or measured), Reporte
 | Payload is not recoverable from the package alone | Confirmed (negative) | Codec, keystream, block and entropy tests; key-coverage test |
 | Physical chip marking `MT5581VHBJ/B`, variants `ZUBJ/OSEJ/SSEJ/PUIJ` | Reported | Marketplace listings |
 | `ro.board.platform` = `MT5581VHBJ` on affected sets | Reported | Third-party write-up |
+| The radio is a GSD `W7LM1110` module on MediaTek MT7601U: 802.11 b/g/n 1T/1R, 2.4 GHz only, no Bluetooth | Confirmed | Manufacturer specification and FCC filing `2AC23-W7LM1110` (E-050) |
 | CPU is 64-bit ARM | Inferred | MT58xx line contains Cortex-A53 parts (MT5890/MT5891) in a released vendor tree; no 5581 datasheet |
-| A vendor drop would ship MTK display, eMMC, USB, audio, video-decode and IR drivers, and an out-of-tree Wi-Fi driver | Inferred | Naming conventions of MTK mainline and sibling vendor trees; falsifier in [hardware identification](hardware-identification.md) |
+| A vendor drop would ship MTK display, eMMC, USB, audio, video-decode and IR drivers, plus the in-tree `mt7601u` USB Wi-Fi driver for the fitted module | Inferred | Naming conventions of MTK mainline and sibling vendor trees; module silicon confirmed as MT7601U (E-050) |
 | Secure-boot state of this board | Unknown | No shell, no UART, no vendor documentation |
 | CPU cores/clock, RAM size, eMMC capacity and layout, kernel version, libc/ABI | Unknown | Not exposed by any read-only API; heatsink covers the parts |
 
@@ -58,13 +59,13 @@ Every service-menu item remains unverified. Nothing was entered.
 
 | Surface | Learnable now, read-only | Cost to learn more | Gate |
 | --- | --- | --- | --- |
-| Wi-Fi module `W7LM1110` | Part number only. The configuration that would name its driver sits inside the encrypted container, so module identification from firmware configs is **impossible today** | A module/datasheet lookup (free) for the radio chipset; a shell to read the loaded driver | None for the lookup |
+| Wi-Fi module `W7LM1110` | Fully identified without the firmware: GSD module on MediaTek MT7601U, 802.11 b/g/n 1T/1R, 2.4 GHz only, no Bluetooth (H-011). AP and monitor mode remain unverified | A shell to read the loaded driver and its interface modes; nothing else is needed | No shell |
 | Bluetooth and voice remote | Not documented for this model in the manual pages reviewed; whether a BLE radio exists at all is Unknown | Remote model documentation and the module datasheet; runtime confirmation needs a shell or a pairing attempt | Pairing is a live action |
 | HDMI / HDCP | Two HDMI inputs documented; no HDCP state is exposed by any read-only interface we hold | Shell access, or vendor kernel/TEE source | No shell |
 | IR and input handling | Remote key injection is a control operation, not a read; no keycode map is public for this model | A paired client session (a write), or a shell | Pairing is a live action |
 | LAN API documented only by accident | The two verified endpoint paths; operation families in client code; ports 9000 and 8443 still unexplained | One read-only GET per already-known port, or the service binary (needs a shell) | Live-contact gate |
 
-The premise that firmware configs could identify radios is closed for as long as the container is unreadable: there is no configuration file to read.
+The premise that firmware configs were needed to identify radios proved wrong: the radio was identified from a public manufacturer specification and an FCC filing, with no firmware access at all.
 
 ## 6. Resume input for the archive thread
 
@@ -83,23 +84,38 @@ Everything downstream of the key is already written and verified against the for
 
 ## 7. Ranked questions for the next rounds
 
-Re-ranked after the archive census: open questions now lead, because the archive thread has no legitimate acquisition route for its one missing input. Ordered by value, discounted by whether it can be acted on today.
+Re-ranked again after the radio was identified: that question is answered and leaves the list. What remains is ordered by value, discounted by whether it can be acted on today, and every open item now has its input written down.
 
 | # | Question | Status | Cheapest legitimate answer | Blocked today by |
 |---|---|---|---|---|
-| 1 | What radio does the `W7LM1110` module use, and does the set have Bluetooth? | **Open** | Module datasheet lookup and the remote model documentation (free) | Nothing — unstarted |
-| 2 | Which board/panel revision is this specimen? | **Open** | The parts-sticker part number (no disassembly, no power) | Nothing — not yet recorded |
-| 3 | What components/modules does MG156 contain, and in what order? | Blocked | The `00199D-0156` modulus, then the written parse | No legitimate source (F-016); the largest single lever, ranked here only because it cannot be acted on |
-| 4 | Is a legitimate execution path available (shell or developer interface)? | Blocked | Service documentation for a diagnostic mode; the `DEBUG` header only with a verified protocol | No documented interface; protocol, pinout and voltage unknown and unauthorized |
-| 5 | Does the boot chain enforce signature checks? | Blocked | Vendor documentation, or a shell/UART observation of boot state | No shell, no UART access, no documentation |
-| 6 | What are the RAM and eMMC parts and capacities? | Blocked | Technician service manual with a BOM, or a bare-board photograph | Heatsink covers the parts; disassembly not authorized |
-| 7 | What kernel version, libc and filesystem layout does it run? | Blocked | The directory (#3) names modules; a shell would confirm at runtime | #3 or #4 |
-| 8 | Do ports 9000 and 8443 expose a documented-but-unlisted API? | Blocked | One read-only GET to each already-known open port on the confirmed target | Live-contact gate |
+| 1 | Which board/panel revision is this specimen? | **Open, input ready** | Five label and board values, no power or disassembly ([owner checklist](owner-checklist.md)) | Nothing — awaiting the owner's values |
+| 2 | Do ports 9000 and 8443 expose a documented-but-unlisted API? | **Open, approval ready** | One read-only `GET` per port under the [sign-off sheet](live-check-signoff.md) | Owner's one-sentence approval |
+| 3 | Does the USB port enumerate the attached drive, as seen by metadata? | **Open, approval ready** | One allowed metadata read (U-003) under the same approval | Owner's approval |
+| 4 | What components/modules does MG156 contain, and in what order? | Blocked | The `00199D-0156` modulus, then the written parse | No legitimate source (F-016); the largest single lever, ranked here only because it cannot be acted on |
+| 5 | Is a legitimate execution path available (shell or developer interface)? | Blocked | Service documentation for a diagnostic mode; the `DEBUG` header only with a verified protocol | No documented interface; protocol, pinout and voltage unknown and unauthorized |
+| 6 | Does the boot chain enforce signature checks? | Blocked | Vendor documentation, or a shell/UART observation of boot state | No shell, no UART access, no documentation |
+| 7 | What are the RAM and eMMC parts and capacities? | Blocked | Technician service manual with a BOM, or a bare-board photograph | Heatsink covers the parts; disassembly not authorized |
+| 8 | What kernel version, libc and filesystem layout does it run? | Blocked | The directory (#4) names modules; a shell would confirm at runtime | #4 or #5 |
 | 9 | Is CVE-2021-27944 applicable to this firmware? | Blocked | Compare SCPL version and endpoint family against the advisory, without exercising it | No exploit authorization; and it would not be used if applicable |
 | 10 | What does Vizio's corresponding source for MT5581 contain? | Blocked | The prepared CCS/OSS request, or the SFC outcome | Owner approval to send; possible fee; no verdict as of 2026-12-08 |
 
-## 8. Directions now closed
+## 8. If the archive stays closed
 
+The archive is one lever, not the programme. Without it the following still happens, and only the last group is genuinely lost.
+
+| Still achievable offline or with owner approval | Needs the archive, a shell or vendor source |
+|---|---|
+| Every non-compute subsystem identified and documented: radio (done), board and panel revisions, ports and network surface, update mechanics | Kernel version, ABI and libc |
+| Model and firmware history, and a compatibility matrix across the revision families | RAM size and type, eMMC part and capacity |
+| The update container documented as a design, without its payload | Secure-boot and fuse state |
+| A fully specified, approvable live test plan with acceptance criteria | Any execution, boot or port story, and any thermal or performance work |
+| The CCS request, which is the only legitimate route to the source itself | Driver set as actually built and loaded |
+
+Bluntly: offline work can explain what the television *is* and how its update and network surfaces behave. It cannot produce a specification of the software it runs, and no amount of further static analysis changes that. The three real doors are the model-group modulus, a legitimate shell, or vendor source - in that order of cost.
+
+## 9. Directions now closed
+
+- **Wireless identification** — closed: module and silicon established from a manufacturer specification and an FCC filing, with 2.4 GHz-only and no-Bluetooth settled (H-011/E-050).
 - **OTA static analysis** — closed to the limit of public key material (F-013/F-014/F-015).
 - **Public UTV key coverage for this model group** — closed (two entries tested, both fail the signature oracle).
 - **Key-material hunt** — closed: the public set was enumerated in full, its provenance is device-memory extraction, no vendor PC-side updater exists, and private keys were declined (F-016).
