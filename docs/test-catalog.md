@@ -61,6 +61,12 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 | F-019 | Offline | Establish the legal scope of the corresponding-source obligation after the 2025-12-23 summary adjudication, and tighten the request to it | OBSERVED (source must be obtainable and revisable for other applications; no reinstall obligation) | [legal basis and component documentation](../experiments/2026-12-08-legal-basis-and-component-documentation.md); E-052, E-053 |
 | H-011 | Offline | Identify the wireless module and its silicon from public certification filings and manufacturer documentation | OBSERVED (GSD W7LM1110 / MT7601U; 2.4 GHz only; no Bluetooth) | [hardware identification](hardware-identification.md) |
 | H-012 | Offline | Try public regulatory and repair channels for component identification: FCC grantee enumeration, parts-vendor and repair photographs | OBSERVED (negative: no host grantee; no listing or photograph names the SoC, RAM or eMMC) | [legal basis and component documentation](../experiments/2026-12-08-legal-basis-and-component-documentation.md); E-054 |
+| H-013 | Offline | Read the FCC exhibits for `2AC23-W7LM1110` and separate module facts from host facts | OBSERVED (module-only filing; 3.3 V 12-pin interface; no mainboard or panel data) | [FCC, wireless and board evidence](../experiments/2026-12-08-fcc-wireless-and-board-evidence.md); E-061, E-062, E-068 |
+| H-014 | Offline | Test the three candidate board numbers against the D40f-G9 `LINIXTAU` family | OBSERVED (all three appear in trade listings; only one on a board-sticker line; one in Vizio's official parts channel) | [FCC, wireless and board evidence](../experiments/2026-12-08-fcc-wireless-and-board-evidence.md); E-064 |
+| H-015 | Offline | Establish panel family interface and backlight topology for `V400HJ9-D03` | PARTIAL (family documented; no `D03` datasheet) | [FCC, wireless and board evidence](../experiments/2026-12-08-fcc-wireless-and-board-evidence.md); E-065 |
+| H-016 | Offline | Audit mainline `mt7601u` interface modes, firmware and config requirements | OBSERVED (station only; firmware `mediatek/mt7601u.bin` v34) | [FCC, wireless and board evidence](../experiments/2026-12-08-fcc-wireless-and-board-evidence.md); E-063 |
+| H-017 | Offline | Check the Canadian certification number against a public regulator record | INCONCLUSIVE (no REL record located) | E-067 |
+| F-020 | Offline | Identify a vendor source channel unlocked by the `TP.MT5581` board naming | OBSERVED (`open.source@tpv-tech.com` documented; coverage unknown) | [FCC, wireless and board evidence](../experiments/2026-12-08-fcc-wireless-and-board-evidence.md); E-066 |
 
 ## Independent review (offline, 2026-12-07)
 
@@ -102,6 +108,7 @@ Nothing in this section runs against hardware. Each row exists so that the day a
 | P-002 | Offline | Day-one checklist: ordered read-only commands for every blocked Goal A unknown | WRITTEN, NOT EXECUTED | [day-one checklist](day-one-checklist.md), E-056 |
 | P-004 | Offline | Reachability check for the index: no experiment record or evidence entry may be orphaned | IMPLEMENTED (regression test, runs offline) | [catalog coverage test](../tests/test_catalog_coverage.py), E-059 |
 | P-003 | Offline | Level 2 baseline: ten testable stock-capability checks with expected responses | WRITTEN, NOT EXECUTED | [Level 2 baseline](level2-baseline.md), E-057 |
+| P-005 | Offline | Evidence-backed component inventory with per-item source and confidence | WRITTEN (documentation only) | [Component inventory](component-inventory.md), E-064, E-065 |
 
 ## Evidence index
 
@@ -116,6 +123,10 @@ Entries that are cited only in the ledger, because the document describing each 
 | Published interfaces and manuals | E-022 (USB media playback), E-023 (port inventory), E-027 (no USB or storage enumeration in the public client), E-021 and E-024 (monitor and its hardening), E-025 (independent tooling review) |
 | Sibling prior art | E-032 (MG186 is MT5886, not MT5581), E-039 (transferable trees that still do not cover MT5581) |
 | Radio parts | E-051 (vendor cross-reference for the fitted module) |
+| Radio exhibits and driver | E-061 (the filing is module-only), E-062 (3.3 V 12-pin interface), E-063 (mainline station-only support), E-068 (which exhibits could not be retrieved) |
+| Board numbers | E-064 (three candidates against the `LINIXTAU` family) |
+| Panel | E-065 (family interface and backlight topology; no `D03` datasheet) |
+| Vendor source channel | E-066 (TPV GPL address), E-067 (Canadian filing not located) |
 
 ## Software regression tests
 

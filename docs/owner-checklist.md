@@ -49,4 +49,14 @@ the label.
 
 ## Status
 
-None of these values has been recorded for the specimen yet, so the board-revision question stays open and every result stays tied to "one D40f-G9 of unknown revision". Reading them costs nothing and requires no power, no network and no disassembly.
+**Received 2026-12-08.** The owner read the values off the set and its stickers:
+
+| Value | Result |
+| --- | --- |
+| Model | D40F-G9 |
+| Serial prefix (8 characters only) | LINIXTAU |
+| Board sticker part number | Not read; the set label gives Vizio part `10231000233`, which matches no public listing |
+| Panel | V400HJ9-D03 Rev C1 |
+| Wi-Fi card marking | W7LM1110 (PCB marking W7L) |
+
+The board-revision question narrowed to the version family (LINIXTAU) but is not closed: the exact `6M03...` sticker value is still unread. Every result remains tied to one D40f-G9 of that family. See the label table in [hardware identification](hardware-identification.md).

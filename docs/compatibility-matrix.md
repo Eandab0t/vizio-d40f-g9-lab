@@ -11,9 +11,15 @@
 | **Vizio OSS 5583/5586/5691/5693/5695/NT72690** | opensource-vizio GitHub API enumeration (2026-12-07) | Public source package structure for other chipsets | **No MT5581 package found**; nearest-family reference only |
 | **Linux mainline / U-Boot** | Linux master `13781efe819f`, U-Boot master `ece349ade297` DTS Makefiles (2026-12-07) | No MT5581/MTK5581 DTB target; the SoC is not mainlined | **No mainline base**; exact-platform Linux requires a port with DTS, drivers and boot chain |
 
+| **MT7601U USB radio (mainline `mt7601u`)** | Linux master `init.c`/`usb.c` and commit `c869f77d`, read 2026-12-08 | Station mode only; firmware `mediatek/mt7601u.bin` v34; AP only via the out-of-tree vendor driver | Applies to the fitted module's silicon; says nothing about MT5581 and nothing about the TV's kernel |
+| **TP.MT5581 board family (`PB756`, D43FX-F4)** | Trade listings, 2026-12-08 | The same board family appears in another Vizio model with a different panel (`PB756` / `60101-03237`) | Family-level only; no document covers `PB761`, and board numbers do not transfer between suffixes |
+| **V400HJ9 panel family (PE1, MD1, D03)** | Innolux PE1 specification v1.0 (2017-11-24); MD1 trade data | 40 inch 1080p, 2-channel LVDS 8-bit 51-pin, 12 V, external WLED without driver | `D03` itself has no located datasheet; family data is inferred for it |
+
 ## Rules
 
 - `MT5581`, `MT5581VHBJ`, `MT5583`, `MT5586`, `MT5886` are not interchangeable.
+- `MT7601U` (the Wi-Fi chip) and `MT5581` (the TV SoC) are different dies on different buses; a fact about one is never a fact about the other.
+- `6M03...` numbers are replacement cross-references until a document or a board sticker binds one to the specimen.
 - Shared SCPL service family does not establish identical security behavior.
 - MG186 is an engineering precedent, not an installer for this board.
 - Do not record CPU/RAM/eMMC/kernel/ABI/USB specs for D40f-G9 until measured on this exact board.

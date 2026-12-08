@@ -54,6 +54,31 @@ These drafts ask only for source code, public documentation and non-destructive 
 
 **Owner notes:** do not send this as a separate ticket if §1 is already open — append it. Do not accept an offer to "remote in" or to have the set serviced; nothing here needs device access.
 
+## 1c. TPV / TP Vision — platform identity and source-package question
+
+**Channel:** `open.source@tpv-tech.com`, the address TP Vision Europe B.V. prints in its Philips TV manuals ("write in English to …"; the offer is valid for three years after purchase). A postal fallback is the Open Source Team via TPV's published contact addresses. This is a new route opened by the `TP.MT5581` board naming, which follows TPV's convention.
+
+**Subject:** Question about the TP.MT5581 TV platform and corresponding source
+
+**Body:**
+
+> Hello,
+>
+> I am documenting a Vizio D40F-G9 television whose mainboard is marked TP.MT5581.PB761. The board naming appears to follow TPV's `TP.MTxxxx` convention, and TPV is an ODM that designs and manufactures televisions for other brands. I am trying to establish whether this platform is one of yours before deciding which party to ask for source.
+>
+> Two questions:
+>
+> 1. Is `TP.MT5581.PB761` (or the `TP.MT5581` family) a TPV/TP Vision platform, and if so, is a corresponding-source package held for the Linux kernel, bootloader and device tree used on it?
+> 2. If it is not a TPV platform, can you point me to the design house or ODM whose board naming this is?
+>
+> I am not asking for signing keys, secure-boot material, proprietary applications, DRM keys or any confidential information. I have a separate source request open with Vizio, the brand owner of this set, and understand that the licence obligation for a Vizio-branded product runs to Vizio; a redirect back to them is a satisfactory answer to this message.
+>
+> Thank you.
+
+**Why this is worth sending:** it is the only new compliance channel the board identifiers unlocked, and it costs one email. It is deliberately framed as an identity question first, because nothing yet establishes that TPV made this board; asserting that would be unsupported.
+
+**Owner notes:** send from the owner's account after §1, or instead of it if Vizio does not respond; keep any reply and case number locally under `local-only/`; do not attach the serial.
+
 ## 2. Software Freedom Conservancy — case-coverage question
 
 **Channel:** public case contact (`media@sfconservancy.org` is listed on the SFC case page) or the case page's public contact route.

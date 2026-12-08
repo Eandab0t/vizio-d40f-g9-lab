@@ -1,6 +1,6 @@
 ﻿# Project status
 
-Last reconciled: 2026-12-08 (phase 10 radio identification and owner inputs).
+Last reconciled: 2026-12-08 (phase 11 FCC exhibits, panel and board evidence).
 
 ## Confirmed
 - Target: Vizio D40f-G9, mainboard TP.MT5581.PB761, MediaTek MT5581/MTK5581P family (exact board identity confirmed by owner-observed physical power-off/power-on correlation with the SmartCast device disappearing and returning; same device identity returned with fresh uptime).
@@ -9,7 +9,11 @@ Last reconciled: 2026-12-08 (phase 10 radio identification and owner inputs).
 - System version: `4.600.601.0-8`.
 - SCPL/API: `3.0.9-2450.0001`.
 - Cast build: `1.50.243780`.
-- Radio: GSD `W7LM1110` module on MediaTek MT7601U, 802.11 b/g/n 1T/1R, 2.4 GHz only, no Bluetooth (manufacturer specification and FCC ID `2AC23-W7LM1110`). AP and monitor mode are host-driver properties and remain unverified.
+- Label values read by the owner 2026-12-08: Vizio part `10231000233`, serial prefix `LINIXTAU` (full serial withheld), panel `V400HJ9-D03` Rev C1, wireless part `317GAAWF672TCL`, FCC `2AC23-W7LM1110`, Canadian certification `12290A-W7LM1110`.
+- Candidate board numbers `6M03A0003E00J`, `6M03M0004200R` and `6M03C0003K000` are replacement cross-references, not verified specimen values: all three appear in trade listings for this serial family, only `6M03M0004200R` on a printed board-sticker line, and `6M03C0003K000` also in Vizio's official parts channel (E-064).
+- Radio: GSD `W7LM1110` module on MediaTek MT7601U, 802.11 b/g/n 1T/1R, 2.4 GHz only, no Bluetooth. The module is a **3.3 V, 12-pin** device (pins 1-2 `VCC33`, 3-4 USB D±, 5 GND, 6 RESET, 7 WoWLAN, 8-12 GND), with an on-board 3.3-to-1.2 V regulator and an IPEX antenna connector; the earlier 5 V / 8-pin record was the USB bus description and is corrected in E-062. It is soldered/wired down, not a removable USB dongle.
+- Mainline `mt7601u` (Linux 4.2+, firmware `mediatek/mt7601u.bin`) is **station-mode only**; AP mode needs MediaTek's out-of-tree vendor driver, and monitor mode is contradicted by the source although third-party tables claim it (E-063).
+- Panel: 40-inch Innolux `V400HJ9-D03` Rev C1, documented at family level as 1920x1080, 2-channel LVDS 8-bit with a 51-pin connector, 12 V typical, external LED backlight with no panel-side driver; backlight strips are a set of three with the `3X7_3030C` marking (E-065).
 - Read-only ports observed open (targeted check): 7345 (SmartCast HTTPS/API), 9000, 8008 (Cast/Eureka), 8443.
 - SSH/Telnet/ADB ports 22/23/5555 were closed during the recorded check.
 - Vizio serial-confirmed support lookup (owner-performed, browser) listed most recent firmware `4.600.601.0-10` for this unit.
@@ -35,7 +39,10 @@ The owner reports a USB flash drive is physically connected. Enumeration, mount,
 - No exact-board Linux port/device tree: no MT5581/MTK5581 DTB target in Linux mainline (arm/arm64) or U-Boot at the recorded revisions (L-004), and no Vizio public MT5581 OSS source package found. A new port with device tree, drivers and boot chain would be required. A sibling MT5886/MG186 mainline 6.12 bring-up exists on V505-G9, and a Sony-released MT53xx/MT58xx Linux 3.10 tree covers Cortex-A53 parts (MT5890/MT5891); both are methodological references, not binary/address-compatible ports.
 - No public MT5581/MTK5581 vendor source archive found (GitHub repo/code search, archive.org, Wayback CDX; 2026-12-08). The one Vizio Services manifest repository found is a six-file, unlicensed build manifest with no MT5581 content. Not proof that a private archive does not exist.
 - Vizio CCS channel identified: in-TV Extras → About → License List offer (internet-connected only) plus a support-mediated request by phone/chat/text with a processing fee. Draft requests prepared in [outreach drafts](docs/outreach-drafts.md), including a three-question technical set for the same support thread (service manual or parts list, any documented diagnostic interface, kernel and libc version); not sent. SFC v. Vizio concerns D32h-J09, not D40f-G9; the jury trial opened 2026-08-10 and, as of 2026-12-08, no verdict, judgment, settlement or published CCS model list was identified (SFC case page still stamped 2026-02-27; secondary reporting expects a verdict three to six months after conclusion). The pleaded model list remains V435-J01/D32h-J09/M50Q7-J01. On 2025-12-23 the court granted Vizio summary adjudication that GPLv2/LGPLv2.1 do not require supplying what is needed to reinstall modified software on the device; the recognised obligation is source that can be obtained and revised for use in other applications. Vendor source would therefore settle the kernel, ABI and driver questions but would not create an execution path (F-019/E-052).
-- No exact-board service manual or schematic found; only parts listings and a non-authoritative generic instruction sheet. Public service-menu code MENU-1-9-9-9-Return is documented but was not entered; no developer mode/ADB/sideloading is documented.
+- No exact-board service manual or schematic found; only parts listings, the radio module's FCC exhibits and a non-authoritative generic instruction sheet. The FCC exhibits are module-only by design: no mainboard, SoC or panel data exists there (E-061).
+- FCC product specification, MPE report and internal photos return HTTP 403 from this workstation; only the 2018 circuit diagram is readable, so shield can, antenna gain and module mounting remain unread (E-068).
+- No public `V400HJ9-D03` datasheet; panel timing, lane order and backlight electricals are inferred from the PE1/MD1 siblings (E-065).
+- No ISED Radio Equipment List record was found for `12290A-W7LM1110`; the number is accepted from the label only (E-067). Public service-menu code MENU-1-9-9-9-Return is documented but was not entered; no developer mode/ADB/sideloading is documented.
 - No documented USB boot-to-Linux or USB shell mode for this model.
 - D40f-G9 exact supported codec/container/bitrate matrix not fully published in cited manual pages (examples only: .mp3/.jpg).
 - Board revision still unrecorded: five label and board values would settle it without power or disassembly; see the [owner checklist](docs/owner-checklist.md). Until then every result is tied to one D40f-G9 of unknown revision.

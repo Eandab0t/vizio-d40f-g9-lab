@@ -14,6 +14,24 @@
 | DEBUG connector | Four-position connector marked `DEBUG` on PCB | Visual observation (operator-reported); protocol/pinout/voltage/baud unknown |
 | USB | Flash drive physically connected | Operator-reported; enumeration/mount/boot unverified |
 
+## Label values (owner-read, 2026-12-08)
+
+The owner read these off the physical set and its stickers. They are recorded as label observations, not measurements. The full serial is deliberately absent; only the model-version prefix is kept.
+
+| Field | Value | Confidence |
+| --- | --- | --- |
+| TV | Vizio D40F-G9 | Confirmed (label) |
+| Vizio part number | `10231000233` | Confirmed (label); no public listing match found |
+| Serial prefix | `LINIXTAU` (8-character version prefix only) | Confirmed (label); full serial withheld |
+| Mainboard | Innolux `TP.MT5581.PB761` | Confirmed (label), consistent with the earlier board photo |
+| Panel | Innolux `V400HJ9-D03` Rev C1 | Confirmed (label) |
+| Wireless module | `W7LM1110`, PCB marking `W7L` | Confirmed (label) |
+| Wireless part marking | `317GAAWF672TCL` | Confirmed (label); matches the vendor cross-reference in E-051 |
+| FCC ID | `2AC23-W7LM1110` | Confirmed (label); filing read, E-061 |
+| Canadian certification | `12290A-W7LM1110` | Confirmed (label); no REL record located, E-067 |
+
+Candidate replacement board numbers `6M03A0003E00J`, `6M03M0004200R` and `6M03C0003K000` are **replacement-compatibility references, not this specimen's verified part number**; see E-064 and the [component inventory](component-inventory.md).
+
 ## Identity correlation (confirmed)
 
 During the recorded power-cycle correlation, the SmartCast device disappeared when power was removed and returned with the same identity and fresh uptime after power restoration. This established target identity without relying on private identifiers in this repo.
@@ -44,18 +62,34 @@ Reasoning only; nothing in this table is a measurement. Each row names what woul
 | Capability | 802.11 b/g/n, 20 and 40 MHz, up to 150 Mbps | Same document; FCC grant lists 20/40 MHz modes | Documented |
 | Bluetooth | **None.** No Bluetooth in the block diagram, frequency tables or filing; FCC equipment class is DTS, not DSS | Specification + FCC ID `2AC23-W7LM1110` | Documented (absence) |
 | Regulatory | 2412-2462 MHz, 0.2065 W conducted, single modular approval, OEM installation only | FCC filing, grant dated 2016-12-27 with a 2018 class II change | Documented |
-| Electrical | 5 V, 1 A supply recommended; 8-pin 1.25 mm connector carrying USB D+/D-, WoWLAN wake and reset | Specification, section 5 and pin list | Documented |
+| Electrical | **3.3 V** on pins 1-2 of a **12-pin** header; pins 3-4 are USB D-/D+, 5 GND, 6 RESET, 7 WoWLAN, 8-12 GND; an on-module regulator makes the 1.2 V core rail. No VBUS pin | 2018 circuit diagram, document 3851915, text read 2026-12-08 (E-062) | Documented (regulator exhibit) | The earlier "5 V, 1 A, 8-pin" wording was the chipset's USB-bus description, not this board's input; the product-specification PDF returned 403 and could not be checked for another variant |
 | Fitted part | Vizio `317GAAWF672TCL` (`W7LM1110`) is listed for D40F-G9 versions `LINIXTAU`/`LINIXTAV`; the `A` variant (`317GAAWF654TCL`) is listed for D40f-E1/D43f-E1/D50f-E1 | Parts-vendor listings | Reported |
-| AP and monitor mode | Not documented by the module specification. The mainline `mt7601u` driver imposes no interface-type restriction and implements other-BSS/promiscuous receive filtering, but userspace monitor support depends on hardware flags that were not reviewed | Linux `drivers/net/wireless/mediatek/mt7601u/main.c` (master, read 2026-12-08) | Inferred / unverified |
+| Mainline driver | `mt7601u`, mac80211-based, module name `mt7601u`, merged in Linux 4.2 (commit `c869f77d`, 2015-05-26); Kconfig depends on `MAC80211` and `USB` | Linux master `Kconfig`, `usb.c`, commit message, read 2026-12-08 (E-063) | Documented (source) | The TV's own kernel version is still unknown |
+| Firmware | `mediatek/mt7601u.bin`, linux-firmware version 34, redistributable under the Ralink/MediaTek licence | linux-firmware `WHENCE`; `MODULE_FIRMWARE` in `usb.c` | Documented | Required before the radio can be brought up on any host |
+| AP mode | **Not supported by the mainline driver.** `interface_modes` is `BIT(NL80211_IFTYPE_STATION)` only, and the 2015 merge commit says "supports only station mode"; OpenWrt closed its AP bug as "upstream does not support AP mode at all". AP exists only in MediaTek's out-of-tree vendor driver | `init.c` line 610 and commit `c869f77d`; OpenWrt issue 8106; MediaTek product page (vendor AP driver) | Documented (source) | Third-party wiki tables listing AP/monitor/injection conflict with the source; the source is stronger evidence |
 
 What this settles:
 
 - The television's radio is **2.4 GHz 802.11n only**, matching the manual's "Wireless-N" for D40f-G9 against "Wireless-AC" for D50x/V-series. A 5 GHz or 11ac expectation for this model is wrong.
-- The radio is a **USB device on an in-tree driver**, so any future host-OS work needs `mt7601u`, not a vendor Wi-Fi blob. This replaces the earlier guess about an out-of-tree Wi-Fi driver.
+- The radio is a **USB interface on an in-tree driver**, soldered to the main board through a 12-pin header rather than being a removable dongle. Any future host-OS work needs `mt7601u` plus `mediatek/mt7601u.bin`, not a vendor Wi-Fi blob.
+- On a mainline kernel the radio is **client-only**: station mode is the only advertised interface type. Hosting an access point would need the vendor driver or a patch.
 - **No Bluetooth radio is documented** for this hardware, so BLE-dependent accessories (for example a BLE voice remote) have no documented radio path on this model. Voice control documented by Vizio runs through the phone application.
 - The FCC grant is for 2412-2462 MHz at 0.2065 W conducted; the module is OEM-install-only and mobile/fixed, which is why the host, not the module, carries the end-product approvals.
 
 Falsifier: the D40f-G9 shipped in many revisions, so a unit could be fitted with a different card. The marking on the card settles it; that is one line of the [owner checklist](owner-checklist.md).
+
+## Panel (2026-12-08, documented at family level)
+
+| Fact | Value | Source | Confidence |
+| --- | --- | --- | --- |
+| Panel | Innolux `V400HJ9-D03` Rev C1, 40 inch, 1920 × 1080 | Owner-read label; parts listings | Confirmed (label) |
+| Interface | 2-channel LVDS, 8-bit, 51-pin connector | V400HJ9-PE1 product specification v1.0 (2017-11-24); V400HJ9-MD1 trade data | Documented for siblings; **inferred** for `D03` |
+| Panel supply | 12.0 V typical (PE1 pins 48-51 are VCC +12 V) | PE1 specification | Documented for PE1; inferred for `D03` |
+| Backlight | External white-LED strips, no driver on the panel; PE1 is an open cell with no backlight at all | PE1 specification; MD1 trade listing; strip listings | Documented / reported |
+| Backlight parts | 3 strips, `JL.D40071330-202CS-M` or `PC65276C`; marking `INNOLUX_40_D03_3X7_3030C_D6T-2D1_7S1P` | ShopJimmy bundle listing | Reported (marking decode) |
+| Timing | 60 Hz | MD1 trade data | Inferred for `D03` |
+
+No `V400HJ9-D03` datasheet was located, so lane order, exact timing and backlight electricals remain inferred from sibling suffixes. The panel is a display endpoint, not a repurposable computer: any future host would need an LVDS transmitter and a backlight driver that this SoC does not expose as a general interface.
 
 ## Unknown hardware facts (do not guess)
 
