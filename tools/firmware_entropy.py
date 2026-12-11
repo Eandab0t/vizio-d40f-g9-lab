@@ -56,7 +56,7 @@ def main():
         print(json.dumps(probe(args.archive, args.member, args.sample_bytes), indent=2, ensure_ascii=True))
     except ValueError as exc:
         p.exit(2, "Invalid sample size: " + str(exc) + "\n")
-    except (OSError, BadZipFile, KeyError) as exc:
+    except (OSError, BadZipFile, KeyError, RuntimeError) as exc:
         p.exit(1, "Cannot read member: " + type(exc).__name__ + "\n")
 
 
