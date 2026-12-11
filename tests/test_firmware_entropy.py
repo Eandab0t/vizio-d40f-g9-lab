@@ -79,6 +79,11 @@ class FirmwareEntropyTests(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
             self.assertIn("sample", result.stderr.lower())
 
+    def test_sample_entropy_exact_values(self):
+        self.assertEqual(0.0, fe.sample_entropy(b""))
+        self.assertEqual(0.0, fe.sample_entropy(b"AAAA"))
+        self.assertAlmostEqual(8.0, fe.sample_entropy(bytes(range(256))), places=9)
+        self.assertAlmostEqual(1.0, fe.sample_entropy(b"AB" * 8), places=9)
 
 if __name__ == "__main__":
     unittest.main()

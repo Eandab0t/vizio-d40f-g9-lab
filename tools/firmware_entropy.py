@@ -1,5 +1,7 @@
 ﻿#!/usr/bin/env python3
 """Bounded header/entropy probe for a ZIP member. No extraction to disk, no network."""
+from collections import Counter
+
 import argparse
 import hashlib
 import json
@@ -11,14 +13,13 @@ MAX_SAMPLE_BYTES = 64 * 1024 * 1024
 
 
 def sample_entropy(data: bytes) -> float:
-    if not data:
-        return 0.0
-    counts = [0] * 256
-    for b in data:
-        counts[b] += 1
     total = len(data)
+    if not total:
+        return 0.0
+    counts = Counter(data)
     ent = 0.0
-    for c in counts:
+    for b in range(256):
+        c = counts.get(b, 0)
         if c:
             p = c / total
             ent -= p * math.log2(p)
