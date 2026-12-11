@@ -1,11 +1,14 @@
 import hashlib
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 from zipfile import ZipFile, BadZipFile
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+ROOT = Path(__file__).resolve().parents[1]
+TOOL = ROOT / "tools" / "firmware_manifest.py"
+sys.path.insert(0, str(ROOT / "tools"))
 from firmware_manifest import manifest
 
 
@@ -44,6 +47,27 @@ class FirmwareManifestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(FileNotFoundError):
                 manifest(Path(directory) / "missing.zip")
+
+    def test_damaged_version_field_exits_cleanly(self):
+        # One damaged byte in the central-directory "version needed to extract"
+        # field makes zipfile raise NotImplementedError. The CLI must report it
+        # like any other unreadable archive, not print a traceback.
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "damaged.zip"
+            with ZipFile(path, "w") as archive:
+                archive.writestr("sample.txt", "test")
+            data = bytearray(path.read_bytes())
+            offset = data.find(b"PK\x01\x02")
+            self.assertGreaterEqual(offset, 0)
+            data[offset + 6:offset + 8] = (84).to_bytes(2, "little")
+            path.write_bytes(bytes(data))
+            result = subprocess.run(
+                [sys.executable, str(TOOL), str(path)],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(1, result.returncode, result.stderr)
+            self.assertNotIn("Traceback", result.stderr)
+            self.assertIn("Cannot read archive: NotImplementedError", result.stderr)
 
     def test_no_absolute_input_path_in_manifest(self):
         with tempfile.TemporaryDirectory() as directory:

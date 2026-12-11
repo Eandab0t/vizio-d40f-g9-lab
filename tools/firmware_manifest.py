@@ -29,7 +29,9 @@ def main():
     args = parser.parse_args()
     try:
         print(json.dumps(manifest(args.archive), indent=2, ensure_ascii=True))
-    except (OSError, BadZipFile) as exc:
+    # NotImplementedError covers a damaged or unsupported "version needed to
+    # extract" field, which zipfile raises instead of BadZipFile.
+    except (OSError, BadZipFile, NotImplementedError) as exc:
         parser.exit(1, "Cannot read archive: " + type(exc).__name__ + "\n")
 
 
