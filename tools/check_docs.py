@@ -55,10 +55,22 @@ def markdown_files():
     return [p for p in tracked_files() if p.suffix.lower() == ".md" and p.is_file()]
 
 
+def read_text(path: Path) -> str | None:
+    """Decode a tracked file; return None when it is not valid UTF-8."""
+    try:
+        return path.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        return None
+
+
 def link_errors():
     errors = []
     for md in markdown_files():
-        for raw in LINK_RE.findall(md.read_text(encoding="utf-8")):
+        text = read_text(md)
+        if text is None:
+            errors.append(f"{md.relative_to(ROOT)}: not valid UTF-8; links not checked")
+            continue
+        for raw in LINK_RE.findall(text):
             target = raw.strip().split("#", 1)[0].strip("<>")
             if not target or target.startswith(("http://", "https://", "mailto:", "data:")):
                 continue
@@ -100,7 +112,11 @@ def privacy_errors():
         if PRIVATE_DIRS.intersection(rel.parts[:-1]) or path.suffix.lower() in FORBIDDEN_SUFFIXES or path.name == ".env" or path.name.startswith(".env."):
             errors.append(f"{rel}: forbidden tracked path")
         if path.is_file() and (path.suffix.lower() in TEXT_SCAN_SUFFIXES):
-            for label in privacy_findings(path.read_text(encoding="utf-8"), path=path):
+            text = read_text(path)
+            if text is None:
+                errors.append(f"{rel}: not valid UTF-8; identifiers not scanned")
+                continue
+            for label in privacy_findings(text, path=path):
                 errors.append(f"{rel}: possible {label}")
     return errors
 
