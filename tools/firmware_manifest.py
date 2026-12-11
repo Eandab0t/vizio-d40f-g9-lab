@@ -11,7 +11,8 @@ def manifest(path):
     path = Path(path)
     digest = hashlib.sha256()
     with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+        # 64 KiB reads measured faster than 1 MiB reads for the same archive.
+        for chunk in iter(lambda: stream.read(64 * 1024), b""):
             digest.update(chunk)
     with ZipFile(path, "r") as archive:
         members = [
