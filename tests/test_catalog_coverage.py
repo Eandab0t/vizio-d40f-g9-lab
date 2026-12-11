@@ -20,8 +20,10 @@ DOCS = ROOT / "docs"
 EVIDENCE_ROW = re.compile(r"^\|\s*(E-\d{3})\s*\|", re.MULTILINE)
 EVIDENCE_ID = re.compile(r"\bE-\d{3}\b")
 
-# Ids produced by the preparation cycles; these must be findable from the index.
-RECENT = ("E-052", "E-053", "E-054", "E-055", "E-056", "E-057", "E-058")
+# Every id at or above this number must be findable from the index itself, so a
+# new evidence row cannot be added without updating the catalog. The floor is
+# derived from the log, not a frozen list, so the rule keeps covering new ids.
+CATALOG_FLOOR = 51
 
 
 def experiment_records():
@@ -32,6 +34,11 @@ def experiment_records():
 
 def catalog_text():
     return CATALOG.read_text(encoding="utf-8")
+
+
+def recent_ids(ids):
+    """Evidence ids that the catalog itself has to carry."""
+    return [i for i in ids if int(i[2:]) >= CATALOG_FLOOR]
 
 
 def reachable_corpus():
@@ -60,9 +67,16 @@ class CatalogCoverageTests(unittest.TestCase):
         self.assertEqual([], missing, "evidence entries cited nowhere public")
 
     def test_recent_evidence_appears_in_the_catalog(self):
+        ids = EVIDENCE_ROW.findall(EVIDENCE.read_text(encoding="utf-8"))
+        self.assertTrue(recent_ids(ids), "no evidence ids above the catalog floor")
         catalog = catalog_text()
-        missing = [i for i in RECENT if i not in catalog]
+        missing = [i for i in recent_ids(ids) if i not in catalog]
         self.assertEqual([], missing, "recent evidence ids missing from docs/test-catalog.md")
+
+    def test_the_floor_rule_reports_an_uncatalogued_id(self):
+        # The rule must bite: an id above the floor that the catalog does not
+        # carry is reported, and an older id outside the index is not.
+        self.assertEqual(["E-999"], [i for i in recent_ids(["E-050", "E-999"]) if i not in catalog_text()])
 
 
 if __name__ == "__main__":
