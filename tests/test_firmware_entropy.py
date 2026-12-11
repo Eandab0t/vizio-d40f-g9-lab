@@ -68,6 +68,24 @@ class FirmwareEntropyTests(unittest.TestCase):
                 with self.subTest(value=value), self.assertRaises(ValueError):
                     fe.probe(archive, "fw.utv", value)
 
+    def test_encrypted_member_reports_cleanly(self):
+        with tempfile.TemporaryDirectory() as td:
+            archive = Path(td) / "enc.zip"
+            build_zip(archive, "fw.utv", b"BDC" * 100)
+            raw = bytearray(archive.read_bytes())
+            local, central = raw.find(b"PK\x03\x04"), raw.find(b"PK\x01\x02")
+            flag = int.from_bytes(raw[local + 6:local + 8], "little") | 1
+            raw[local + 6:local + 8] = flag.to_bytes(2, "little")
+            raw[central + 8:central + 10] = flag.to_bytes(2, "little")
+            archive.write_bytes(raw)
+            result = subprocess.run(
+                [sys.executable, str(ENTROPY), str(archive), "--member", "fw.utv"],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(1, result.returncode, result.stderr)
+            self.assertIn("Cannot read member", result.stderr)
+            self.assertNotIn("Traceback", result.stderr)
+
     def test_cli_rejects_oversized_sample(self):
         with tempfile.TemporaryDirectory() as td:
             archive = Path(td) / "pkg.zip"
