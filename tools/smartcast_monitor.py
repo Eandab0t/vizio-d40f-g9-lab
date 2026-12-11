@@ -393,6 +393,10 @@ def main() -> None:
         p.exit(2, f"{exc}\n")
     except json.JSONDecodeError as exc:
         p.exit(2, f"invalid JSON input: {exc.__class__.__name__}\n")
+    except UnicodeDecodeError:
+        p.exit(2, "input file is not valid UTF-8\n")
+    except OSError as exc:
+        p.exit(2, f"cannot read input file: {exc.__class__.__name__}\n")
 
     p.exit(2, "choose --fetch, --sample, or --deviceinfo-json/--eureka-json\n")
 

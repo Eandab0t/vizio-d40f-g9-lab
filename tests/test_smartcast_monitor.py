@@ -283,6 +283,20 @@ class MonitorUnitTests(unittest.TestCase):
         self.assertEqual(fields["MODEL_NAME"], "D40f-G9")
         self.assertIn("SYSTEM_VERSION", fields)
 
+    def test_cli_rejects_unreadable_input_file(self):
+        # A missing or non-UTF-8 input file must exit 2, not raise (#5).
+        with tempfile.TemporaryDirectory() as td:
+            missing = str(Path(td) / "missing.json")
+            bad = Path(td) / "bad.json"
+            bad.write_bytes(b'{"a":"\xff"}')
+            cases = (["--deviceinfo-json", missing], ["--deviceinfo-json", str(bad)],
+                     ["--fetch", "--host", "127.0.0.1", "--baseline-json", missing])
+            for args in cases:
+                with self.subTest(args=args):
+                    r = subprocess.run([sys.executable, str(MON), *args], capture_output=True, text=True)
+                    self.assertEqual(r.returncode, 2, r.stderr)
+                    self.assertNotIn("Traceback", r.stderr)
+
     def test_cli_rejects_bad_host(self):
         r = subprocess.run([sys.executable, str(MON), "--fetch", "--host", "http://127.0.0.1"], capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0)
