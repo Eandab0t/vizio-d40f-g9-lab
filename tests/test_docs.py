@@ -38,6 +38,22 @@ class DocumentationTests(unittest.TestCase):
     def test_public_version_and_example(self):
         self.assertEqual([], check_docs.privacy_findings("Version 4.600.601.0-8; host 203.0.113.4"))
 
+    def test_undecodable_file_is_reported_not_fatal(self):
+        # One non-UTF-8 byte must be a finding, not an exception (#4).
+        bad = ROOT / "docs" / "synthetic-undecodable.md"
+        bad.write_bytes(b"# note\n\nMAC 02:00:00:00:00:01 \xff\n")
+        tracked, markdown = check_docs.tracked_files, check_docs.markdown_files
+        check_docs.tracked_files = lambda: [bad]
+        check_docs.markdown_files = lambda: [bad]
+        try:
+            privacy = check_docs.privacy_errors()
+            links = check_docs.link_errors()
+        finally:
+            check_docs.tracked_files, check_docs.markdown_files = tracked, markdown
+            bad.unlink()
+        self.assertTrue(any("synthetic-undecodable.md" in e and "not valid UTF-8" in e for e in privacy), privacy)
+        self.assertTrue(any("synthetic-undecodable.md" in e and "not valid UTF-8" in e for e in links), links)
+
     def test_source_files_are_scanned_and_synthetic_fixtures_scoped(self):
         # R-7: .py is scanned
         self.assertIn(".py", check_docs.TEXT_SCAN_SUFFIXES)
