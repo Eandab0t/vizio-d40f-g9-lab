@@ -188,7 +188,7 @@ def pick_eureka(data: dict[str, Any]) -> dict[str, Any]:
     out: dict[str, Any] = {}
 
     def take(src: dict[str, Any]) -> None:
-        for k in EUREKA_ALLOW:
+        for k in sorted(EUREKA_ALLOW):
             if k in out or k not in src:
                 continue
             sv = sanitize_value(src[k])
