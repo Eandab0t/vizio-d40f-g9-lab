@@ -283,6 +283,19 @@ class MonitorUnitTests(unittest.TestCase):
         self.assertEqual(fields["MODEL_NAME"], "D40f-G9")
         self.assertIn("SYSTEM_VERSION", fields)
 
+    def test_eureka_field_order_is_deterministic(self):
+        with tempfile.TemporaryDirectory() as td:
+            eu = Path(td) / "eu.json"
+            eu.write_text(json.dumps(EUREKA_SAMPLE), encoding="utf-8")
+            outputs = []
+            for seed in ("1", "2"):
+                env = dict(os.environ, PYTHONHASHSEED=seed)
+                r = subprocess.run([sys.executable, str(MON), "--eureka-json", str(eu)],
+                                   capture_output=True, text=True, check=True, env=env)
+                outputs.append(r.stdout)
+            self.assertEqual(outputs[0], outputs[1])
+            self.assertEqual(["build_version", "cast_build_revision", "uptime"], list(json.loads(outputs[0])["eureka"]["fields"]))
+
     def test_cli_rejects_bad_host(self):
         r = subprocess.run([sys.executable, str(MON), "--fetch", "--host", "http://127.0.0.1"], capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0)
