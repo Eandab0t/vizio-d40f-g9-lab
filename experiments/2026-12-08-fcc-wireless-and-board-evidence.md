@@ -85,7 +85,7 @@ Goal mapping: for Goal B (headless appliance), this radio is a **client uplink o
 
 ## 4. The three candidate mainboard numbers
 
-These are replacement-compatibility references supplied by the owner. None is a physically verified specimen part number, and no document here shows a board carrying one of them. What the listings support:
+These are replacement-compatibility references recorded from the labels. None is a physically verified specimen part number, and no document here shows a board carrying one of them. What the listings support:
 
 | Number | Where it appears | What the listing states | Strength |
 | --- | --- | --- | --- |
@@ -102,7 +102,7 @@ Adjacent numbers that appear in the same trade, useful for falsification later: 
 
 ## 5. Panel and backlight
 
-`V400HJ9-D03 Rev C1` is the panel the owner read. No datasheet for the `D03` suffix was located. What the family documents establish, from Innolux specifications that are public:
+`V400HJ9-D03 Rev C1` is the panel label value. No datasheet for the `D03` suffix was located. What the family documents establish, from Innolux specifications that are public:
 
 | Property | Value | Source and transferability |
 | --- | --- | --- |
@@ -125,14 +125,14 @@ The Vizio channel is unchanged (no MT5581 drop; `E-036`). New ground opened by `
 
 > "TP Vision Europe B.V. hereby offers to deliver, upon request, a copy of the complete corresponding source code … please write in English to **open.source@tpv-tech.com**" — Philips TV user manual, legal information section
 
-That is a real, documented compliance address, and TPV is the ODM whose naming convention the board follows. It is **not** established that TPV made this Vizio board, and the GPL obligation for a Vizio-branded set runs to Vizio, not to a contract manufacturer. The draft in [outreach drafts](../docs/outreach-drafts.md) §1c therefore asks an identity question first (is `TP.MT5581` a TPV platform, and is a source package held for it) and only then the source request, with an explicit note that a redirect to Vizio is a satisfactory answer.
+That is a real, documented compliance address, and TPV is the ODM whose naming convention the board follows. It is **not** established that TPV made this Vizio board, and the GPL obligation for a Vizio-branded set runs to Vizio, not to a contract manufacturer. TPV's published channel and Vizio's filings make TPV a candidate supplier, but they do not establish that TPV made this board or that a source package exists.
 
 No public MStar/MediaTek BSP tree with MT5581 and a matching panel init was found. `linux-chenxing` covers older MStar set-top/camera SoCs; OpenIPC lists three MStar chips with no build for any of them; the public Sony MT53xx/MT58xx tree remains the nearest transferable artefact and still does not name MT5581 (`E-039`).
 
 ## 7. What this cycle did not establish
 
 - The module's internal construction, shield can and antenna gain: internal photos and product specification are behind a 403.
-- The Canadian filing's contents: no ISED REL record for `12290A-W7LM1110` was found by public search; the number is accepted from the owner's label and remains unconfirmed against a regulator record.
+- The Canadian filing's contents: no ISED REL record for `12290A-W7LM1110` was found by public search; the number is accepted from the label and remains unconfirmed against a regulator record.
 - Which of the three candidate numbers, if any, is on this specimen.
 - `V400HJ9-D03` timing, lane order and backlight electricals.
 - Anything about MT5581's CPU, RAM, storage, kernel or boot chain. The radio documents say nothing about the SoC, and the board documents say nothing about either.

@@ -49,7 +49,7 @@ Steps 1–5 were performed before the published structure was consulted; step 6 
 
 ## Outcome
 
-OBSERVED for F-013 and F-014; BLOCKED for F-015. No live test, no message and no decryption with unavailable keys.
+OBSERVED for F-013 and F-014; BLOCKED for F-015. No live test and no decryption with unavailable keys.
 
 ## Limitations
 

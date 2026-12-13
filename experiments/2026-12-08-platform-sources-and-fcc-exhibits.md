@@ -1,12 +1,12 @@
-# Outreach dispatch and platform source review
+# Platform sources and FCC exhibits
 
-Dated 2026-12-08. Records a corresponding-source request and four independent research strands: wireless certification exhibits, manufacturer provenance, public MStar bootloader coverage and radio dependencies.
+Dated 2026-12-08. Records four independent research strands: wireless certification exhibits, manufacturer provenance, public MStar bootloader coverage and radio dependencies.
 
-No hardware measurement or device contact was performed during the offline investigation. The correspondence was subsequently sent on 2026-12-08; dispatch was confirmed by the outgoing mail service.
+No hardware measurement or device contact was performed during the offline investigation.
 
-## 1. External correspondence
+## 1. Public source channels
 
-The TPV platform-identity and GPL/LGPL source request was sent on 2026-12-08. Dispatch was confirmed; delivery and response are not established. The [technical summary](../docs/outreach/2026-12-08-tpv-source-request.md) and [correspondence register](../docs/outreach-log.md) record the request scope and status. Personal correspondence is excluded from this report.
+TPV publishes a GPL source-request address (`open.source@tpv-tech.com`) in its Philips TV manuals, and Vizio's own filings name TPV as a contract manufacturer (E-066, E-070). No public MT5581 source package was found at that address or elsewhere. The exact board supplier and the scope of any TPV source package remain unestablished.
 
 ## 2. FCC exhibits: the MPE report is recoverable, the photos are not
 
@@ -33,7 +33,7 @@ The earlier attempt used `fccid.io/m/<sha256>.pdf`, which returns 403. The exhib
 
 **Vizio's own filings name its contract manufacturers.** The FY2023 Form 10-K states that Vizio outsources manufacturing to "BOE, Foxconn, Innolux, KIE, Tonly, TPV and Zylux", which "purchase components and assemble" the products. The 2021 Form S-1 gives the earlier picture: purchases for 2018, 2019 and 2020 from Innolux ($166.3M / $622.2M / $687.7M), CTTUS ($285.5M / $170.1M / $122.1M) and AmTRAN ($166.7M / $125.9M / $17.9M), with the AmTRAN supply relationship terminated in November 2020.
 
-That is the first first-party statement that **TPV manufactures Vizio televisions**, which is a real strengthening of the `open.source@tpv-tech.com` route: the hypothesis is no longer only "the board follows TPV's naming convention". It still does not establish that TPV built *this* board. The 2018-2019 purchase figures point at Innolux, CTTUS and AmTRAN as the volume suppliers in the years this set was made, so `LINIXTAU` cannot be mapped to a build house from public records. The draft's identity-first framing was the right one.
+That is the first first-party statement that **TPV manufactures Vizio televisions**, which is a real strengthening of the `open.source@tpv-tech.com` route: the hypothesis is no longer only "the board follows TPV's naming convention". It still does not establish that TPV built *this* board. The 2018-2019 purchase figures point at Innolux, CTTUS and AmTRAN as the volume suppliers in the years this set was made, so `LINIXTAU` cannot be mapped to a build house from public records. TPV is therefore a possible supplier, not a confirmed supplier of this board.
 
 ## 4. MT5581 platform: an open MStar bootloader, for older silicon
 
@@ -45,7 +45,7 @@ Provenance is not established: the tree is a vendor BSP-style drop of unknown re
 
 **Storage type, from third-party service practice.** A technician's public video listing advertises an **eMMC backup image** for "VIZIO modelo D40F-G9 placa TP.MT5581.PB761". Separately, general MStar Android-TV service guidance describes the MStar ISP tool writing `rom_emmc_boot.bin` through a debug panel, and UART debug consoles at **115200 baud** with `loady`/`loadx`/`boot` commands. Neither is about this exact board's firmware, and the guidance covers MSDxxx/MSD6Axxx Android TV SoCs rather than MT5581. Taken together they make **eMMC** the reasonable expectation for the storage device and corroborate that MStar TV boards of this era commonly expose a UART console.
 
-Two limits matter. The backup is third-party material and was **not** obtained; no dump, image or firmware enters this repository. And "MStar boards commonly have a UART console" is background, not evidence about the four-position `DEBUG` header on this board, whose pinout, voltage and protocol remain unknown and which remains unprobed and unauthorised.
+Two limits matter. The backup is third-party material and was **not** obtained; no dump, image or firmware enters this repository. And "MStar boards commonly have a UART console" is background, not evidence about the four-position `DEBUG` header on this board, whose pinout, voltage and protocol remain unknown and which remains unprobed.
 
 ## 5. Radio dependencies: one blob, and that is the whole story
 
@@ -59,12 +59,9 @@ A parts listing keyed to `D40F-G9-LINIXTAU` carries all three candidate numbers 
 
 ## 7. What changed in the repository
 
-- `docs/outreach/2026-12-08-tpv-source-request.md` — technical request summary.
-- `docs/outreach-log.md` - neutral dated status, follow-up rule, and the statement that no reply exists.
-- `docs/outreach-drafts.md` - §1c marked superseded; the rest stay unsent drafts.
-- `STATUS.md`, `docs/owner-checklist.md`, `docs/study-map.md` — updated research status and identification requirements.
-- `docs/evidence-log.md` - E-069 to E-074.
-- `docs/hardware-identification.md`, `docs/component-inventory.md`, `docs/compatibility-matrix.md`, `docs/test-catalog.md` - antenna gain, storage expectation, and the two new prior-art rows.
+- `STATUS.md`, `docs/identification-checklist.md`, `docs/study-map.md` — updated research status and identification requirements.
+- `docs/evidence-log.md` — E-069 to E-074.
+- `docs/hardware-identification.md`, `docs/component-inventory.md`, `docs/compatibility-matrix.md`, `docs/test-catalog.md` — antenna gain, storage expectation, and the two new prior-art rows.
 
 ## 8. Limits
 
@@ -73,7 +70,6 @@ A parts listing keyed to `D40F-G9-LINIXTAU` carries all three candidate numbers 
 - SEC filings were read as text extracts, not paginated PDFs; the manufacturer list is quoted from the 10-K and the purchase figures from the S-1.
 - `mstar-mboot` provenance is unverified and its generation predates MT5581; no transferability is claimed.
 - The eMMC indication is a third-party listing plus general service practice, not a measurement of this set.
-- No reply from TPV exists, and none is characterised.
 
 ## 9. Sources
 

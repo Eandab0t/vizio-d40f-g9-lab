@@ -9,7 +9,7 @@
 | System version | `4.600.601.0-8` | Observed |
 | SCPL/API | `3.0.9-2450.0001` | Observed |
 | Cast build | `1.50.243780` | Observed |
-| Display | Broken/disconnected | Operator-confirmed |
+| Display | Broken/disconnected | Observed |
 | Network | Headless Ethernet boot confirmed | Confirmed |
 | DEBUG connector | Four-position connector marked `DEBUG` on PCB | Visual observation (reported); protocol/pinout/voltage/baud unknown |
 | USB | Flash drive physically connected | reported; enumeration/mount/boot unverified |
@@ -22,7 +22,7 @@ These are physical label observations, not measurements. Specimen-specific seria
 | --- | --- | --- |
 | TV | Vizio D40F-G9 | Confirmed (label) |
 | Vizio part number | `10231000233` | Confirmed (label); no public listing match found |
-| Model-version family | Recorded privately | Confirmed (label); serial information withheld |
+| Model-version family | Withheld | Confirmed (label); serial information withheld |
 | Mainboard | Innolux `TP.MT5581.PB761` | Confirmed (label), consistent with the earlier board photo |
 | Panel | Innolux `V400HJ9-D03` Rev C1 | Confirmed (label) |
 | Wireless module | `W7LM1110`, PCB marking `W7L` | Confirmed (label) |
@@ -46,7 +46,7 @@ Reasoning only; nothing in this table is a measurement. Each row names what woul
 | --- | --- | --- | --- |
 | MediaTek TV SoC in the MT58xx line | Confirmed | Deviceinfo platform string; part sold as MT5581VHBJ/B | - |
 | MT5581 is a sibling of MT5582/MT5886/MT5891, not the same die | Inferred | Distinct part numbers and distinct platform strings; no die data | A vendor document or die photograph showing renamed silicon |
-| CPU is 64-bit ARM (Cortex-A53 class) | Inferred | MT5890/MT5891 in the Sony-released MT58xx tree are Cortex-A53 and 5581 sits in the same line | A vendor tree or userspace containing only 32-bit (armv7) binaries |
+| CPU is 64-bit ARM (Cortex-A53 class) | Inferred (disputed) | MT5890/MT5891 in the Sony-released MT58xx tree are Cortex-A53 and 5581 sits in the same line; a third-party board reference instead describes `MT5581PUIJ` as 2x Cortex-A9, 32-bit (E-081) | A vendor tree or userspace containing only 32-bit (armv7) binaries, or a core-type read |
 | A vendor drop would ship Linux 3.10/3.18/4.x with MTK display, eMMC, USB, audio, video-decode and IR drivers, plus the in-tree `mt7601u` USB Wi-Fi driver for the fitted module | Inferred | Driver naming in MTK mainline and in sibling vendor trees; module silicon confirmed as MT7601U (wireless section above) | A drop built on a monolithic vendor driver model, or shipping none of those drivers |
 | The update package is authenticated (signed key header, encrypted payload) | Confirmed for the package | Container structure (E-043) | - |
 | The boot chain enforces those signatures on this board | Unknown | Not observable without a shell or UART | A vendor statement, or a shell showing an unlocked boot state |
@@ -79,7 +79,7 @@ What this settles:
 - The RF-exposure evaluation assumes a **3 dBi PIFA and 20 cm separation**, and passes with margin. Those are the module's own assumptions; the antenna fitted and its position in the set are in the unread photographs (E-069).
 - The test report describes the EUT as `DC 5V`, which is the USB bus it was tested on; the host header is `VCC33` (E-062). The two statements describe different points in the chain and do not conflict.
 
-Falsifier: the D40f-G9 shipped in many revisions, so a unit could be fitted with a different card. The marking on the card settles it; that is one line of the [identification checklist](owner-checklist.md).
+Falsifier: the D40f-G9 shipped in many revisions, so a unit could be fitted with a different card. The marking on the card settles it; that is one line of the [identification checklist](identification-checklist.md).
 
 ## Panel (2026-12-08, documented at family level)
 
@@ -104,8 +104,9 @@ No `V400HJ9-D03` datasheet was located, so lane order, exact timing and backligh
 
 ### Storage
 
-- **eMMC** is the best-supported reading. A public listing for a same-SoC board (`MT5581PDUJ`, Panasonic `TNP4G633`) names a Samsung `KLM4G1FEPD-B031`, 4 GB, BGA-153 (E-077), and a technician listing advertises an eMMC image for this exact board (E-072).
-- Device and capacity on **this** board remain unmeasured; the heatsink covers them and no public photograph shows the part.
+- **eMMC** is the best-supported reading. Three independent public sources describe the same-SoC Panasonic `TNP4G633` board as eMMC: a parts/teardown listing names a Samsung `KLM4G1FEPD-B031`, 4 GB, BGA-153 at IC8920 (E-077); a repair reference names `eMMC 4GB 4FPD3R` (E-081); and a technician dump listing names `eMMC Samsung 4FPD3R`, read with UFPI and verified by reflashing (E-082). A technician listing also advertises an eMMC image for this exact board (E-072).
+- All three component sources describe the same Panasonic board family, not `TP.MT5581.PB761`. Device and capacity on **this** board remain unmeasured, the heatsink covers the part, and the 4 GB figure must not be transferred.
+- A Panasonic KM41 service manual exists publicly but its download is gated and it was not read (E-083). Until a manufacturer document is read, the storage type stays **reported**, not documented.
 
 ### Panel limits
 

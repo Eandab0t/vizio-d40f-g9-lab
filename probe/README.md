@@ -12,7 +12,7 @@ The research workstation has no C compiler, so every build recorded here was per
 | `--serve` mode | **Executed** on x86_64: `probe/smoke-test.sh` passes 7 of 7 checks (E-060) |
 | Reporting mode | **Executed** on x86_64: every section prints |
 | Binaries in this repository | **None.** Build outputs are ignored and never committed |
-| Execution on the D40f-G9 | **Never.** No ARM emulator was available and no such test is authorized |
+| Execution on the D40f-G9 | **Never.** No ARM emulator was available and no such test was performed |
 
 ## The shippable pair, with hashes and sizes
 
@@ -38,7 +38,7 @@ Two source fixes were required by the first build and are in the tree: `IFF_UP` 
 
 ```sh
 ./probe --serve 8080                  # GET /health, GET /, HEAD /health
-./probe --serve 8080 --bind 0.0.0.0   # only if the operator wants it reachable
+./probe --serve 8080 --bind 0.0.0.0   # only if the host should be reachable
 ```
 
 `GET /health` returns `{"probe":"ok","uptime_s":N,"cpus":N,"mem_available_kb":N}`. `HEAD` returns the same headers with no body and the correct `Content-Length`, because health checkers use it. Anything else, including `POST`, is a 404. Default binding is loopback: a health endpoint that appears on the LAN by accident is an exposure.

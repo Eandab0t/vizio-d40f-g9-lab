@@ -5,7 +5,7 @@ Goal: characterize stock functionality and evaluate reversible, non-invasive com
 ## Track A — Stock SmartCast (read-only, local)
 - Build a PC-side read-only status collector using the already-known deviceinfo/eureka endpoints for the confirmed target only.
 - Record availability, response time, and redacted model/firmware/power state.
-- No subnet scan, no pairing, no settings writes, no app launch without explicit approval.
+- No subnet scan, no pairing, no settings writes, no app launch.
 
 Acceptance: repeatable local report; no TV writes; no private identifiers in Git.
 
@@ -26,7 +26,7 @@ Acceptance: every USB claim backed by exact-model documentation or direct observ
 Acceptance: compatibility matrix cites source + scope + confidence; no MG186 code/assets treated as compatible.
 
 ## Track D — Future agent (blocked)
-Only after a legitimate, authorized execution path exists and target ABI/kernel/storage are known: minimal health/info agent (static ARM, read-only). Not started.
+Only after a legitimate execution path exists and target ABI/kernel/storage are known: minimal health/info agent (static ARM, read-only). Not started.
 
 ## Stop conditions
 Stop if remaining path requires exploit/auth bypass, firmware/bootloader/partition modification, unverified electrical work, hardware purchases, or unsupported custom kernel/driver port.

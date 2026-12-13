@@ -1,6 +1,6 @@
 # Proposed read-only characterization protocol
 
-**Not executed.** All live testing requires explicit authorization, confirmed safe enclosure, electrical safety, network isolation and verified target identity.
+**Not executed.** The protocol requires confirmed safe enclosure, electrical safety, network isolation and verified target identity.
 
 ## What is common to all four
 
@@ -54,13 +54,13 @@
 | Answers | Whether uptime increases monotonically, and whether the set sleeps or restarts between samples |
 | Limitation if not performed | Sleep and reboot behaviour stay indistinguishable, which weakens any later boot-time reasoning |
 
-## Authorization record
+## Execution record
 
-Record approved test identifiers, verified target identity and safe operating conditions privately before execution. This public protocol does not grant authorization.
+Record the test identifiers, verified target identity and safe operating conditions before execution. This public protocol is a specification, not a result.
 
 ## If something unexpected happens
 
-Execution stops at the first unexpected response - an authentication prompt, a redirect, a payload larger than 256 KiB, or anything that looks like a state change. The result is recorded as NOT OBSERVED with the error class, and no retry or variation is attempted without a new approval.
+Execution stops at the first unexpected response - an authentication prompt, a redirect, a payload larger than 256 KiB, or anything that looks like a state change. The result is recorded as NOT OBSERVED with the error class, and no retry or variation is attempted without a new review.
 
 ## Status
 

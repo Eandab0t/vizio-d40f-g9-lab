@@ -55,7 +55,18 @@ This is the first public source that names an eMMC part on an **MT5581** board, 
 
 Three weaker corroborations point the same way: general MStar Android-TV service guidance that programs `rom_emmc_boot.bin` and talks to eMMC through the MStar ISP tool; a public GPL kernel drop from another MStar TV that includes an `eMMCDrv` host driver; and a repair listing advertising an eMMC image for this exact board. The older `mboot` tree's NAND layer is evidence for the *earlier* generation, not against eMMC here.
 
-**Confidence: reported, with same-SoC corroboration.** The exact device and capacity on TP.MT5581.PB761 remain unknown. Anything finer - boot partitions, RPMB, wear state - is unmeasured and stays out of the docs.
+**2026-12-09 corroboration.** Two more independent public sources name eMMC on an MT5581 board, both for the same Panasonic `TNP4G633` family as E-077:
+
+| Source | What it states | Method and confidence |
+| --- | --- | --- |
+| tel-spb.ru board reference (E-081) | `MT5581PUIJ`, external DDR3 `H5TQ4G63EFR-RDC`, firmware memory `eMMC 4GB 4FPD3R`; three Panasonic models on the board | Third-party repair reference; no method stated |
+| remont-aud.net dump listing (E-082) | `MT5581PUIJ`, archive chip list `eMMC Samsung 4FPD3R`, UFPI read, "verified personally by reflashing" | Third-party technician; method stated |
+
+This removes the single-listing dependency: three independent sites now name eMMC on an MT5581 board, and two of them name the same `4FPD3R` device family. It does **not** identify this board's storage. All three component sources describe `TNP4G633`, a different Panasonic board, and none measures `TP.MT5581.PB761`. The exact device and capacity on this set remain unknown, and the 4 GB figure must not be transferred.
+
+A document-grade source remains unread: Elektrotanya lists a 74-page Panasonic TX-32FSR500 KM41 service manual, but its download is gated by a Turnstile challenge (E-083). Until that or another manufacturer document is read, confidence stays **reported**, not documented.
+
+**Confidence: reported, with three independent public sources at MT5581-board level.** The exact device and capacity on TP.MT5581.PB761 remain unknown. Anything finer - boot partitions, RPMB, wear state - is unmeasured and stays out of the docs.
 
 ## 4. Panel: what the family data constrains, and where it stops
 
@@ -93,18 +104,20 @@ The consequence for Goal B is precise: a radio bring-up **can** be done without 
 
 ## 6. What changed in the repository
 
-- `docs/evidence-log.md` - E-075 to E-080.
+- `docs/evidence-log.md` - E-075 to E-083.
 - `docs/test-catalog.md` - F-022, F-023, H-021, H-022 and the evidence index groups.
-- `docs/hardware-identification.md` - boot chain, storage and panel-limits section; firmware-licence row.
-- `docs/component-inventory.md` - storage row now carries the same-SoC eMMC evidence.
+- `docs/hardware-identification.md` - boot chain, storage and panel-limits section; firmware-licence row; CPU inference noted as disputed.
+- `docs/component-inventory.md` - storage row now carries three independent same-SoC eMMC sources.
 - `docs/compatibility-matrix.md` - same-SoC board row and open-firmware row.
 - `STATUS.md` - firmware lineage, boot chain and storage summary.
+- `PROGRESS.md` - 2026-12-09 storage-corroboration milestone.
 
 ## 7. Limits
 
 - The firmware-lineage conclusion rests on two support articles whose text was visible; the MG156 article itself is client-rendered and its version line could not be read, so the set's current published version is taken from the recorded firmware search, not from that page.
 - No changelog exists publicly; "no public source states what changed" is a negative search result, not proof that no internal release note exists.
-- The eMMC evidence is a different board with the same SoC family; it does not measure this board.
+- The eMMC evidence is three public sources for the same different board family (`TNP4G633`); none measures this board. The KM41 service manual exists but is gated (E-083).
+- The repair reference also describes the SoC as 2x Cortex-A9, 32-bit (E-081), which conflicts with the repository's Cortex-A53 inference. That claim was not investigated here, so the core class is recorded as disputed.
 - The boot-chain section describes an older generation from a tree whose licence forbids reuse; no MT5581 detail is claimed.
 - Panel timing, lane order and backlight electricals remain unverified for `D03`.
 - The open firmware is third-party, new, and self-reported; it has never run on this hardware.
@@ -117,6 +130,9 @@ The consequence for Goal B is precise: a radio bring-up **can** be done without 
 | Vizio support articles 151, 152 and 156 | Version line across model groups; absence of change notes |
 | Public user report of a D24h-G9 update | Build progression `4.500.11.1-9` → `4.600.601.0-8`, batched rollout |
 | Panasonic TX-32FSR500 parts/teardown listing (KenotronTV) | `MT5581PDUJ`, Samsung `KLM4G1FEPD-B031` eMMC |
+| tel-spb.ru TNP4G633 board reference | `MT5581PUIJ`, DDR3, `eMMC 4GB 4FPD3R`, models on the board |
+| remont-aud.net TX-32FSR500 dump listing | `MT5581PUIJ`, `eMMC Samsung 4FPD3R`, UFPI read, verified by reflash |
+| Elektrotanya / electronica-pt KM41 manual listings | Existence and metadata of a 74-page service manual; download gated, not read |
 | `neuschaefer/mstar-mboot` headers and platform documentation | Boot ROM/IPL/U-Boot chain; platform list; proprietary licence notice |
 | linux-firmware `LICENCE.ralink_a_mediatek_company_firmware` | Binary-only redistribution, no-RE clause, patent grant |
 | `matu6968/open-mt7601u-fw` README and `QUALIFICATION.md` | GPL firmware, load path, qualification state |

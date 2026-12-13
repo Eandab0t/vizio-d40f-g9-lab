@@ -2,7 +2,7 @@
 
 ## Current state (this specimen)
 
-Owner reports a USB flash drive is physically connected to the motherboard. Physical insertion does not prove enumeration, mounting, media playback, boot, script execution, or application execution.
+Reported: a USB flash drive is physically connected to the motherboard. Physical insertion does not prove enumeration, mounting, media playback, boot, script execution, or application execution.
 
 No USB enumeration, mount, media playback, boot, script execution, or custom application execution has been verified on this D40f-G9.
 

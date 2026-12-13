@@ -14,4 +14,4 @@
 - Evidence reference (redacted): `tools/smartcast_monitor.py`, `tests/test_smartcast_monitor.py`, local test run output (this session).
 - Confidence: Confirmed for the synthetic/offline cases covered by tests. Not a hardware test.
 - Limitations: Real SmartCast responses may vary by firmware/field shape; TLS cert behavior on-device not exercised; latency sampling (N-008) and live read-only endpoint checks (N-004..N-010) not performed. The tool's allowlist reduces leakage risk but does not replace human review of outputs.
-- Follow-up or stop reason: Live read-only use requires safely enclosed/isolated/identity-verified hardware and explicit operator instruction; keep bounded to known endpoints only.
+- Follow-up or stop reason: Live read-only use requires safely enclosed/isolated/identity-verified hardware and a reviewed read-only plan; keep bounded to known endpoints only.

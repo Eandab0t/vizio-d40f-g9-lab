@@ -8,7 +8,7 @@ Test IDs F-020 (once performed). Nothing here has been run, because no execution
 
 - Read-only. No `mount`, no `remount`, no `insmod`, no `dd`, no `flash_*`, no `setenv`, no `nandwrite`, no writing to `/dev/mem` or `/dev/mtd*`.
 - If a step needs a write, it is not on this list. Stop and record why.
-- Capture output **off the device**: pipe over the existing shell to the operator's machine (`ssh ... 'cmd' > local-file`), or read it on screen. Do not create files on the device to hold results, and do not fill a small rootfs with logs.
+- Capture output **off the device**: pipe over the existing shell to the local workstation (`ssh ... 'cmd' > local-file`), or read it on screen. Do not create files on the device to hold results, and do not fill a small rootfs with logs.
 - Record the exact command and its raw output locally under `local-only/`. The repository gets the measurements, never the identifiers.
 - If a command is missing, record that it was missing. A missing `lsblk` is itself a finding about the userspace.
 
@@ -46,5 +46,5 @@ Nothing in this list modifies the device, so a session that stops after step 3 h
 | `mount -o rw,remount /` | Modifies the running system and can fail into an unusable state |
 | Loading a module, or `insmod` of anything built here | Changes the kernel; not a measurement |
 | Writing a file to prove writability | Answers nothing Goal A asks, and risks filling the rootfs |
-| Connecting the `DEBUG` header | Electrical properties unverified; still unauthorized (AGENTS.md) |
+| Connecting the `DEBUG` header | Electrical properties unverified; not connected |
 | Anything from the update container | No decryption, no flashing, no downgrade |

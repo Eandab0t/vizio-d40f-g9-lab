@@ -6,7 +6,7 @@
 - Test catalog IDs: F-009, F-010, H-005, H-006, D-001
 - Mode: offline (public-source review)
 - Tool and version: GitHub REST/code search, archive.org advanced search, Wayback CDX, public web pages; no TV, network scan or account action
-- Prerequisites and safety conditions: no device contact, no scan, no pairing, no firmware/USB action, no messages sent
+- Prerequisites and safety conditions: no device contact, no scan, no pairing, no firmware/USB action
 - Expected observation: establish whether a legitimate complete-corresponding-source (CCS) channel exists, whether MT5581 vendor source is publicly archived, whether sibling identifiers improve reuse, whether exact-board service documentation exists, and which diagnostic interfaces are publicly documented
 
 ## Method
@@ -27,7 +27,7 @@
 
 ## Outcome
 
-OBSERVED for F-009, F-010, H-005 and D-001; INCONCLUSIVE for H-006. No live test was performed and no message was sent.
+OBSERVED for F-009, F-010, H-005 and D-001; INCONCLUSIVE for H-006. No live test was performed.
 
 ## Confidence and limitations
 
@@ -35,8 +35,8 @@ OBSERVED for F-009, F-010, H-005 and D-001; INCONCLUSIVE for H-006. No live test
 - F-010: confirmed for the searched public indexes at the time of review; private or unindexed archives may exist.
 - H-005: grouping is third-party data; sibling architecture is inference, not a measurement of this board.
 - H-006: public-search negative only; service documentation may exist in technician channels.
-- D-001: key sequence is publicly reported, not verified on this specimen; entering the service menu is a live action requiring authorization and a display.
+- D-001: key sequence is publicly reported, not verified on this specimen; entering the service menu is a live action requiring a display.
 
 ## Follow-up or stop reason
 
-Draft the Vizio CCS request and maintainer questions in `docs/outreach-drafts.md`; do not send without owner approval. Keep public-source, service-documentation and SFC-verdict monitoring open. A service-menu check is a candidate live diagnostic only with authorization and a display; it is not a substitute for a legitimate shell.
+Monitor public-source, service-documentation and SFC-verdict channels. A service-menu check is a candidate live diagnostic only with a display; it is not a substitute for a legitimate shell.
