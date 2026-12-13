@@ -68,6 +68,15 @@ class FirmwareEntropyTests(unittest.TestCase):
                 with self.subTest(value=value), self.assertRaises(ValueError):
                     fe.probe(archive, "fw.utv", value)
 
+    def test_sample_entropy_exact_values(self):
+        # Grounds the reported figure against hand-checkable inputs: empty and
+        # single-symbol samples are 0.0, all 256 byte values once is 8.0, and an
+        # equal two-symbol split is 1.0.
+        self.assertEqual(0.0, fe.sample_entropy(b""))
+        self.assertEqual(0.0, fe.sample_entropy(b"AAAA"))
+        self.assertAlmostEqual(8.0, fe.sample_entropy(bytes(range(256))), places=9)
+        self.assertAlmostEqual(1.0, fe.sample_entropy(b"AB" * 8), places=9)
+
     def test_cli_rejects_oversized_sample(self):
         with tempfile.TemporaryDirectory() as td:
             archive = Path(td) / "pkg.zip"
