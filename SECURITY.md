@@ -8,7 +8,7 @@ Permitted by default:
 - Read-only review of previously collected SmartCast information.
 - Read-only use of documented features, subject to existing pairing requirements.
 
-Not permitted without separate explicit approval and a reviewed plan:
+Outside the scope of this repository unless a separate reviewed plan exists:
 - Exploit execution or authentication bypass.
 - Command injection, arbitrary code execution, or payload upload.
 - Persistence, firmware/bootloader modification, or partition writes.
@@ -19,4 +19,4 @@ Never commit serial/MAC/DIID/private IP, pairing PINs/tokens, credentials, keys,
 
 Do not claim a vulnerability applies to the D40f-G9 unless exact model/firmware evidence supports that conclusion.
 
-Public records must not include personal comments, operator-specific paths, or unreviewed raw data. Use the [storage and publication policy](docs/data-management.md).
+Public records must not include personal comments, workstation-specific paths, or unreviewed raw data. Use the [storage and publication policy](docs/data-management.md).

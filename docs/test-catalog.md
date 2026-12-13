@@ -1,6 +1,6 @@
 # Test catalog
 
-This is the single catalog of experiment coverage. Historical observations are linked to the evidence ledger; planned tests are not results. All live tests require safely enclosed hardware, a known single target, an isolated network and existing authorized read-only access. No new scan, pairing, firmware or USB write, exploit, electrical probing or unattended exposed-board operation is included.
+This is the single catalog of experiment coverage. Historical observations are linked to the evidence ledger; planned tests are not results. All live tests require safely enclosed hardware, a known single target, an isolated network and a reviewed read-only protocol. No new scan, pairing, firmware or USB write, exploit, electrical probing or unattended exposed-board operation is included.
 
 ## Recorded baseline
 
@@ -58,7 +58,7 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 | F-016 | Offline | Search legitimate public sources for the `00199D-0156` modulus: full key-set enumeration, key provenance, vendor update tooling | OBSERVED (negative: no public source; keys are device-derived) | [key-material hunt](../experiments/2026-12-08-key-material-hunt.md) |
 | F-017 | Offline | Catalogue every record from clear headers (index, length, image id, offsets) and test what the size classes imply | OBSERVED (243 records, three length classes, one OUI and image id throughout) | [record census and yield](../experiments/2026-12-08-record-census-and-decryption-yield.md) |
 | F-018 | Offline | Compare first/last ciphertext blocks and key-header hashes across records to characterise key reuse | OBSERVED (242 of 243 share the first block; one key, one plaintext prefix) | [record census and yield](../experiments/2026-12-08-record-census-and-decryption-yield.md) |
-| F-019 | Offline | Establish the legal scope of the corresponding-source obligation after the 2025-12-23 summary adjudication, and tighten the request to it | OBSERVED (source must be obtainable and revisable for other applications; no reinstall obligation) | [legal basis and component documentation](../experiments/2026-12-08-legal-basis-and-component-documentation.md); E-052, E-053 |
+| F-019 | Offline | Establish the legal scope of the corresponding-source obligation after the 2025-12-23 summary adjudication | OBSERVED (source must be obtainable and revisable for other applications; no reinstall obligation) | [legal basis and component documentation](../experiments/2026-12-08-legal-basis-and-component-documentation.md); E-052, E-053 |
 | H-011 | Offline | Identify the wireless module and its silicon from public certification filings and manufacturer documentation | OBSERVED (GSD W7LM1110 / MT7601U; 2.4 GHz only; no Bluetooth) | [hardware identification](hardware-identification.md) |
 | H-012 | Offline | Try public regulatory and repair channels for component identification: FCC grantee enumeration, parts-vendor and repair photographs | OBSERVED (negative: no host grantee; no listing or photograph names the SoC, RAM or eMMC) | [legal basis and component documentation](../experiments/2026-12-08-legal-basis-and-component-documentation.md); E-054 |
 | H-013 | Offline | Read the FCC exhibits for `2AC23-W7LM1110` and separate module facts from host facts | OBSERVED (module-only filing; 3.3 V 12-pin interface; no mainboard or panel data) | [FCC, wireless and board evidence](../experiments/2026-12-08-fcc-wireless-and-board-evidence.md); E-061, E-062, E-068 |
@@ -67,13 +67,13 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 | H-016 | Offline | Audit mainline `mt7601u` interface modes, firmware and config requirements | OBSERVED (station only; firmware `mediatek/mt7601u.bin` v34) | [FCC, wireless and board evidence](../experiments/2026-12-08-fcc-wireless-and-board-evidence.md); E-063 |
 | H-017 | Offline | Check the Canadian certification number against a public regulator record | INCONCLUSIVE (no REL record located) | E-067 |
 | F-020 | Offline | Identify a vendor source channel unlocked by the `TP.MT5581` board naming | OBSERVED (`open.source@tpv-tech.com` documented; coverage unknown) | [FCC, wireless and board evidence](../experiments/2026-12-08-fcc-wireless-and-board-evidence.md); E-066 |
-| H-018 | Offline | Retry the FCC exhibits through the per-document path scheme and record what is readable | PARTIAL (RF-exposure report read; user manual and both internal-photo PDFs still 403) | [Outreach dispatch and platform sources](../experiments/2026-12-08-outreach-dispatch-and-platform-sources.md); E-069 |
-| H-019 | Offline | Test whether Vizio's own filings map the `LINIXTAU` version family to a build house | OBSERVED (TPV named as a contract manufacturer; no per-model or per-version mapping) | [Outreach dispatch and platform sources](../experiments/2026-12-08-outreach-dispatch-and-platform-sources.md); E-070 |
-| H-020 | Offline | Audit public MStar bootloader prior art for MT5581 coverage, and check the storage type expectation | OBSERVED (25+ older code-named platforms, no MT5581, NAND-era; eMMC indicated only by third-party service material) | [Outreach dispatch and platform sources](../experiments/2026-12-08-outreach-dispatch-and-platform-sources.md); E-071, E-072 |
-| F-021 | Offline | Enumerate the radio's non-source host dependencies | OBSERVED (one redistributable firmware blob; no vendor daemon or host calibration file) | [Outreach dispatch and platform sources](../experiments/2026-12-08-outreach-dispatch-and-platform-sources.md); E-073 |
+| H-018 | Offline | Retry the FCC exhibits through the per-document path scheme and record what is readable | PARTIAL (RF-exposure report read; user manual and both internal-photo PDFs still 403) | [Platform sources and FCC exhibits](../experiments/2026-12-08-platform-sources-and-fcc-exhibits.md); E-069 |
+| H-019 | Offline | Test whether Vizio's own filings map the `LINIXTAU` version family to a build house | OBSERVED (TPV named as a contract manufacturer; no per-model or per-version mapping) | [Platform sources and FCC exhibits](../experiments/2026-12-08-platform-sources-and-fcc-exhibits.md); E-070 |
+| H-020 | Offline | Audit public MStar bootloader prior art for MT5581 coverage, and check the storage type expectation | OBSERVED (25+ older code-named platforms, no MT5581, NAND-era; eMMC indicated only by third-party service material) | [Platform sources and FCC exhibits](../experiments/2026-12-08-platform-sources-and-fcc-exhibits.md); E-071, E-072 |
+| F-021 | Offline | Enumerate the radio's non-source host dependencies | OBSERVED (one redistributable firmware blob; no vendor daemon or host calibration file) | [Platform sources and FCC exhibits](../experiments/2026-12-08-platform-sources-and-fcc-exhibits.md); E-073 |
 | F-022 | Offline | Establish the `4.600.601.x` update lineage from package metadata and public support pages | OBSERVED (filename is the only version marker; support pages split model groups across `.0-8` and `.0-10`; no public changelog) | [Firmware lineage, boot chain and storage](../experiments/2026-12-08-firmware-lineage-boot-chain-and-storage.md); E-075, E-076 |
 | F-023 | Offline | Record the firmware blob's redistribution terms and whether a GPL-compatible alternative exists | OBSERVED (binary-only, no reverse engineering; a GPLv2 reimplementation exists but is unqualified) | [Firmware lineage, boot chain and storage](../experiments/2026-12-08-firmware-lineage-boot-chain-and-storage.md); E-079, E-080 |
-| H-021 | Offline | Test whether an MT5581 board is publicly documented with eMMC or NAND | OBSERVED (same-SoC board teardown names a 4 GB Samsung eMMC; this board itself unmeasured) | [Firmware lineage, boot chain and storage](../experiments/2026-12-08-firmware-lineage-boot-chain-and-storage.md); E-077 |
+| H-021 | Offline | Test whether an MT5581 board is publicly documented with eMMC or NAND | OBSERVED (three independent public sources name eMMC on the same Panasonic `TNP4G633` board; this board itself unmeasured; the KM41 service manual is gated) | [Firmware lineage, boot chain and storage](../experiments/2026-12-08-firmware-lineage-boot-chain-and-storage.md); E-077, E-081, E-082, E-083 |
 | H-022 | Offline | Separate documented MStar boot-chain behaviour from inference for MT5581, and check the reference tree's licence | OBSERVED (documented only for 2010-2012 platforms; headers prohibit reuse; MT5581 chain inferred) | [Firmware lineage, boot chain and storage](../experiments/2026-12-08-firmware-lineage-boot-chain-and-storage.md); E-078 |
 
 ## Independent review (offline, 2026-12-07)
@@ -94,17 +94,17 @@ Historical detail: [baseline report](../experiments/2026-12-07-baseline.md).
 | N-008 | Live read-only | Collect 10 spaced samples of known endpoint latency; record median, range and failures |
 | N-009 | Live read-only | Record uptime progression where exposed; do not induce reboots |
 | N-010 | Live read-only | Record stock power/Ethernet state where exposed |
-| N-014 | Live read-only, approval required | One metadata `GET` on the documented deviceinfo endpoint; acceptance: status and parsed allowlisted fields recorded, or NOT OBSERVED with the error class. See [sign-off sheet](live-check-signoff.md) |
-| N-015 | Live read-only, approval required | One cast metadata `GET` on the documented Eureka endpoint; acceptance: build/uptime/setup state captured or NOT OBSERVED. See [sign-off sheet](live-check-signoff.md) |
-| N-016 | Live read-only, approval required | One `GET` each to the two already-known open ports 9000 and 8443, root path only; acceptance: protocol identified or NOT OBSERVED. See [sign-off sheet](live-check-signoff.md) |
-| N-017 | Live read-only, approval required | Ten spaced metadata samples, no induced reboot; acceptance: uptime series recorded, partial series reported as n of 10. See [sign-off sheet](live-check-signoff.md) |
+| N-014 | Live read-only, proposed | One metadata `GET` on the documented deviceinfo endpoint; acceptance: status and parsed allowlisted fields recorded, or NOT OBSERVED with the error class. See [read-only protocol](live-check-protocol.md) |
+| N-015 | Live read-only, proposed | One cast metadata `GET` on the documented Eureka endpoint; acceptance: build/uptime/setup state captured or NOT OBSERVED. See [read-only protocol](live-check-protocol.md) |
+| N-016 | Live read-only, proposed | One `GET` each to the two already-known open ports 9000 and 8443, root path only; acceptance: protocol identified or NOT OBSERVED. See [read-only protocol](live-check-protocol.md) |
+| N-017 | Live read-only, proposed | Ten spaced metadata samples, no induced reboot; acceptance: uptime series recorded, partial series reported as n of 10. See [read-only protocol](live-check-protocol.md) |
 | U-003 | Live read-only | Check only already-documented metadata for an explicit USB-state field; if unavailable, record BLOCKED |
-| M-002 | Blocked | Confirm actual playback/audio only with existing authorized controls and safe audio hardware; no setting changes |
+| M-002 | Blocked | Confirm actual playback/audio only with existing documented controls and safe audio hardware; no setting changes |
 | L-001 | Blocked | Measure CPU, RAM, kernel, ABI and filesystem only after a legitimate shell is established |
 | L-002 | Blocked | Verify USB enumeration and writable temporary storage after legitimate access |
 | L-003 | Blocked | Run minimal local service only after legitimate access and compatibility measurement |
 
-Tests marked blocked remain blocked until their stated prerequisites exist. This catalog does not authorize a new live operation or claim that any listed test has run.
+Tests marked blocked remain blocked until their stated prerequisites exist. This catalog does not claim that any listed live test has run.
 
 ## Preparation artefacts (offline, built ahead of access)
 
@@ -117,7 +117,7 @@ Nothing in this section runs against hardware. Each row exists so that the day a
 | P-004 | Offline | Reachability check for the index: no experiment record or evidence entry may be orphaned | IMPLEMENTED (regression test, runs offline) | [catalog coverage test](../tests/test_catalog_coverage.py), E-059 |
 | P-003 | Offline | Level 2 baseline: ten testable stock-capability checks with expected responses | WRITTEN, NOT EXECUTED | [Level 2 baseline](level2-baseline.md), E-057 |
 | P-005 | Offline | Evidence-backed component inventory with per-item source and confidence | WRITTEN (documentation only) | [Component inventory](component-inventory.md), E-064, E-065 |
-| P-006 | Offline | External correspondence register and technical request summary | OBSERVED (dispatch confirmed 2026-12-08; response pending) | [Outreach log](outreach-log.md), [request summary](outreach/2026-12-08-tpv-source-request.md) |
+| P-006 | Offline | Public source-channel review | OBSERVED (TPV GPL address documented; no MT5581 source package found) | E-066, E-070 |
 
 ## Evidence index
 
@@ -137,7 +137,7 @@ Entries that are cited only in the ledger, because the document describing each 
 | Panel | E-065 (family interface and backlight topology; no `D03` datasheet) |
 | Vendor source channel | E-066 (TPV GPL address), E-067 (Canadian filing not located), E-070 (Vizio filings name TPV; no source portal) |
 | SoC and boot prior art | E-071 (public MStar mboot covers older platforms only), E-072 (eMMC indicated by third-party service material) |
-| Firmware lineage, boot and storage | E-075 (the package's only version marker is its filename), E-076 (model groups split across the `4.600.601.x` line), E-077 (same-SoC board names a 4 GB eMMC), E-078 (older-generation boot chain; reference tree licence forbids reuse), E-079 (blob is binary-only and no-RE), E-080 (GPL firmware alternative, unqualified) |
+| Firmware lineage, boot and storage | E-075 (the package's only version marker is its filename), E-076 (model groups split across the `4.600.601.x` line), E-077 (same-SoC board names a 4 GB eMMC), E-078 (older-generation boot chain; reference tree licence forbids reuse), E-079 (blob is binary-only and no-RE), E-080 (GPL firmware alternative, unqualified), E-081 (repair reference names eMMC 4GB 4FPD3R), E-082 (technician dump names eMMC Samsung 4FPD3R, verified by reflash), E-083 (KM41 service manual exists but is gated) |
 
 ## Software regression tests
 

@@ -9,7 +9,7 @@ Record the TV model, board revision, observed firmware/component versions and te
 | Classification | Meaning |
 | --- | --- |
 | Confirmed | Direct target observation or exact-model primary documentation, with scope stated |
-| Reported | Result supplied by a third party or operator; raw evidence may be unavailable |
+| Reported | Result supplied by a third party; raw evidence may be unavailable |
 | Inferred | Interpretation based on observations or platform similarity |
 | Unknown | Not measured or insufficient evidence |
 | Not documented | No supported method found in the reviewed sources; not proof of impossibility |
@@ -20,7 +20,7 @@ A test outcome is separate from confidence: **PASS**, **FAIL**, **OBSERVED**, **
 
 1. Choose a test ID from the [catalog](test-catalog.md), establish its scope and expected result.
 2. Record prerequisites, tooling/version, UTC date (or date only when exact time is unknown), firmware and safety conditions.
-3. Execute only authorized, bounded, read-only observations or offline tests. Stop on unexpected changes, identity mismatch, or unsafe conditions.
+3. Execute only bounded, read-only observations or offline tests within the documented safety scope. Stop on unexpected changes, identity mismatch, or unsafe conditions.
 4. Preserve raw evidence locally; calculate hashes for files when appropriate.
 5. Extract only the minimum necessary redacted fields into a public result; document negative and inconclusive findings.
 6. Link the result to the [evidence ledger](evidence-log.md) and update [status](../STATUS.md) only for meaningful changes.
@@ -33,4 +33,4 @@ For external sources record title, URL, access date, model/firmware scope and wh
 
 ## Publication gate
 
-Use neutral third-person technical prose. Remove operator-specific instructions, identifiers, host paths, personal comments, screenshots containing identifying information and secrets. Review the actual staged diff and run the offline checks. See [data management](data-management.md).
+Use neutral third-person technical prose. Remove personal or workstation-specific instructions, identifiers, host paths, personal comments, screenshots containing identifying information and secrets. Review the actual staged diff and run the offline checks. See [data management](data-management.md).

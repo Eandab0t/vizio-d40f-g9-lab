@@ -6,8 +6,8 @@
 - Test catalog ID: F-016
 - Mode: offline (public-source review) plus local validation against the existing signature oracle
 - Tool and version: repository HTTP client, local Python 3.11.9 `pow()` oracle against the package's first key header
-- Prerequisites and safety conditions: no TV contact, no scan, no pairing, no message; no private key material used; no attempt to break or forge a signature
-- Expected observation: establish whether the modulus for model group `00199D-0156` is obtainable from a source an owner may legitimately use
+- Prerequisites and safety conditions: no TV contact, no scan, no pairing; no private key material used; no attempt to break or forge a signature
+- Expected observation: establish whether the modulus for model group `00199D-0156` is obtainable from a publicly available source
 
 ## Method
 
@@ -22,10 +22,10 @@
 - **F-016 (OBSERVED; no legitimate public source for this group).**
   - The UTV collection contains exactly **two** entries, both for OUI `00199D`: `00199D-0274` and `00199D-3118`. There is no `00199D-0156` entry, no wildcard, and no second key file shipped with the tool. Enumeration was by collection membership, not by grep, so this count is complete for that set.
   - Both existing entries are annotated as Vizio model groups, and the contribution record for one of them states the key was obtained by loading it into a television's memory and dumping that memory. **The public record therefore contains no vendor-published key channel**: these moduli entered the public set through device-side extraction, not through documentation, a specification or a vendor tool.
-  - Vizio's published update procedure for every generation reviewed is on-device: the set downloads and installs on its own, or the owner places `updatelogic.txt` and the `.utv` on a FAT-formatted USB drive and the television performs the update. No PC-side updater, companion application or desktop flasher is documented, so there is no vendor binary in which this modulus would ship.
+  - Vizio's published update procedure for every generation reviewed is on-device: the set downloads and installs on its own, or the user places `updatelogic.txt` and the `.utv` on a FAT-formatted USB drive and the television performs the update. No PC-side updater, companion application or desktop flasher is documented, so there is no vendor binary in which this modulus would ship.
   - The extractor's adjacent Vizio collection covers a **different** container family (JWT-claims based) and holds private keys for `MG3xx` groups. It does not apply to this UpdateLogic container, and private-key material was deliberately not used: recovering a payload with someone else's private key is circumvention, not the legitimate key this thread was asked to find.
   - Oracle run against the package: neither available modulus recovers the header (recorded previously as F-015, unchanged).
-  - Conclusion: the modulus for `00199D-0156` is **not available from any public, owner-downloadable source identified**. The remaining routes are device-side (excluded by the project gates) or an unpublished leak.
+  - Conclusion: the modulus for `00199D-0156` is **not available from any publicly downloadable source identified**. The remaining routes are device-side (excluded by the project gates) or an unpublished leak.
 
 ## Outcome
 

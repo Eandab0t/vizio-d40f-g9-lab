@@ -1,13 +1,13 @@
-# Experiment: F-019/H-012 — Legal basis for the source request, and two exhausted identification routes
+# Experiment: F-019/H-012 — Legal basis for the corresponding-source obligation, and two exhausted identification routes
 
 - Record date / UTC time: 2026-12-08 (UTC date; exact time not recorded)
 - Specimen label: D40F-G9-01 (reference only; no device contact)
 - Model, board, firmware: Vizio D40f-G9 / TP.MT5581.PB761; installed system `4.600.601.0-8`
 - Test catalog IDs: F-019, H-012
 - Mode: offline (public-source review)
-- Tool and version: public web sources; no TV contact, no scan, no messages sent
-- Prerequisites and safety conditions: no device contact, no purchase, no external message
-- Expected observation: establish whether the pending source request rests on a still-valid legal basis, and whether public regulatory or repair material can identify the SoC, RAM or eMMC
+- Tool and version: public web sources; no TV contact, no scan
+- Prerequisites and safety conditions: no device contact, no purchase
+- Expected observation: establish whether the corresponding-source route rests on a still-valid legal basis, and whether public regulatory or repair material can identify the SoC, RAM or eMMC
 
 ## Question
 
@@ -33,11 +33,11 @@ Two questions that were being assumed rather than checked: (1) does the legal ro
 
 - **FCC route closed.** Grantee code `2AAAO` was checked directly and belongs to an unrelated Shenzhen camera maker, so it is not Vizio's. More fundamentally, a television is a Part 15 Subpart B unintentional radiator: it is subject to verification or a supplier's declaration, not certification, so the set itself commonly carries **no FCC ID at all** - only the radio module is certified. That is why the module filing (`2AC23-W7LM1110`) exists and why a television filing search is unlikely to produce internal photographs of this board. Earlier records treated "read the FCC ID off the label" as a promising route; that expectation was overstated.
 - **Repair-photograph route closed.** A search of parts vendors and repair listings for `TP.MT5581.PB761` returned only part cross-references and pricing. No listing or thread names an SoC, RAM or eMMC part, and no photograph with the heatsink removed was located. Vendor listings do add further part numbers for the same board (`6M03A0003E00J`, `6M03C0003K000`, `AWLM994CGRA`, `L18083782`, `A19051169`), which reinforces the revision-fragmentation problem without identifying silicon.
-- Net effect: component identification (Goal A) still depends on the owner's label values, a technician manual, or a shell. No public route was found.
+- Net effect: component identification (Goal A) still depends on the recorded label values, a technician manual, or a shell. No public route was found.
 
 ## Outcome
 
-OBSERVED for both. No live test, no purchase, no message.
+OBSERVED for both. No live test, no purchase.
 
 ## Limitations
 
@@ -48,4 +48,4 @@ OBSERVED for both. No live test, no purchase, no message.
 
 ## Follow-up or stop reason
 
-Stop both sub-threads. The legal question is settled enough to correct the roadmap, and the two identification routes produced nothing further to chase. Recorded as F-019 and H-012; the request draft is tightened to match the actual obligation.
+Stop both sub-threads. The legal question is settled enough to correct the roadmap, and the two identification routes produced nothing further to chase. Recorded as F-019 and H-012.

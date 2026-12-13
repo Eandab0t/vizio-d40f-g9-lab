@@ -19,4 +19,4 @@
 - Evidence reference (redacted): Vizio manual PDF URL: https://cdn.vizio.com/user-manual/PDF/2019/TV/UM/D24h-G9_D40f-G9_D50x-G9_V505-G9_UM-ENG.pdf?language=en_US (pages 9, 25, 42-45, 50). Local extracted text not published.
 - Confidence: Confirmed as manufacturer documentation for the stated model/manual. Not physically verified on specimen D40F-G9-01.
 - Limitations: Manual gives extension examples only; no full codec/container/bitrate/subtitle matrix in cited pages. No physical USB playback, audio output, Wi-Fi, or Ethernet re-test performed in this cycle.
-- Follow-up or stop reason: If needed, locate a Vizio-published spec sheet with codec matrix; otherwise physical verification requires safe/enclosed hardware and authorized read-only/normal-use tests only.
+- Follow-up or stop reason: If needed, locate a Vizio-published spec sheet with codec matrix; otherwise physical verification requires safe/enclosed hardware and read-only/normal-use tests only.

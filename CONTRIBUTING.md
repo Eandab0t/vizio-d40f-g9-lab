@@ -11,4 +11,4 @@ Use a focused issue or pull request describing:
 
 Do not submit private identifiers, device names, workstation paths, personal notes, raw captures, proprietary firmware, credentials, exploit payloads or instructions for bypassing protections. Results from a different model belong in the compatibility matrix, not the target specification.
 
-Run the offline checks in the [README](README.md). Keep public prose neutral and separate operator-specific notes from the repository. No license has been selected; confirm permission before submitting or redistributing third-party material.
+Run the offline checks in the [README](README.md). Keep public prose neutral and separate private notes from the repository. No license has been selected; confirm permission before submitting or redistributing third-party material.

@@ -5,8 +5,8 @@
 - Model, board, firmware: Vizio D40f-G9 / TP.MT5581.PB761 / MT5581 family; installed system `4.600.601.0-8`, platform build `MTK5581-1.3.1127.946.1-b591289-793345a`
 - Test catalog IDs: F-011, F-012, H-007, H-008, H-009, H-010, D-002
 - Mode: offline (public-source review)
-- Tool and version: public web sources, GitHub REST API (org repository list, org commit search, branch list); no TV, network scan, account action or message
-- Prerequisites and safety conditions: no device contact, no scan, no pairing, no firmware/USB action, no messages sent, no exploit executed
+- Tool and version: public web sources, GitHub REST API (org repository list, org commit search, branch list); no TV, network scan or account action
+- Prerequisites and safety conditions: no device contact, no scan, no pairing, no firmware/USB action, no exploit executed
 - Expected observation: establish whether SFC v. Vizio has produced a verdict or a published CCS model list covering MT5581; whether Vizio's public source channel has since published an MT5581 drop; whether independent public sources can identify the SoC, RAM, eMMC or board revision without opening the set; whether transferable sibling prior art or exact service documentation exists
 
 ## Method
@@ -30,7 +30,7 @@
 
 ## Outcome
 
-OBSERVED for F-011, F-012, H-008 and D-002; REPORTED for H-007 and H-009; INCONCLUSIVE for H-010. No live test was performed, no message was sent and no exploit technique was used.
+OBSERVED for F-011, F-012, H-008 and D-002; REPORTED for H-007 and H-009; INCONCLUSIVE for H-010. No live test was performed and no exploit technique was used.
 
 ## Limitations
 

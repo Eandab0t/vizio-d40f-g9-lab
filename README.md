@@ -17,7 +17,7 @@ The project evaluates reversible, documented ways to characterize and repurpose 
 | Vendor update | MG156 archive characterized offline; payload not recovered |
 | Mainline Linux / U-Boot | No matching board target found at reviewed revisions |
 | Terminal access and custom execution | Not established |
-| Corresponding vendor source | Requested from TPV on 2026-12-08; response pending |
+| Public source channel | TPV GPL address documented; no public MT5581 source package obtained |
 
 Baseline system firmware: `4.600.601.0-8`; platform build: `MTK5581-1.3.1127.946.1-b591289-793345a`; SCPL/API: `3.0.9-2450.0001`; Cast: `1.50.243780`.
 
@@ -31,8 +31,7 @@ Baseline system firmware: `4.600.601.0-8`; platform build: `MTK5581-1.3.1127.946
 | Stock network and media | [SmartCast](docs/smartcast-network.md) · [USB](docs/usb-research.md) · [Stock capability baseline](docs/level2-baseline.md) |
 | Reproducible evidence | [Evidence ledger](docs/evidence-log.md) · [Test catalog](docs/test-catalog.md) · [Experiment records](experiments/README.md) |
 | Research methods | [Methodology](docs/methodology.md) · [Data management](docs/data-management.md) · [Research plan](docs/research-plan.md) |
-| Future characterization | [Identification checklist](docs/owner-checklist.md) · [Read-only protocol](docs/live-check-signoff.md) · [Post-access characterization](docs/day-one-checklist.md) |
-| External source requests | [Correspondence register](docs/outreach-log.md) |
+| Future characterization | [Identification checklist](docs/identification-checklist.md) · [Read-only protocol](docs/live-check-protocol.md) · [Post-access characterization](docs/day-one-checklist.md) |
 | Software | [Offline tools](tools/README.md) · [Execution probe](probe/README.md) |
 | Development history | [Research changelog](PROGRESS.md) |
 | Participation | [Contributing](CONTRIBUTING.md) · [Research boundaries](SECURITY.md) |
@@ -53,8 +52,8 @@ The checks validate repository integrity, offline analysis tools, synthetic moni
 
 ## Scope, privacy and safety
 
-Do not infer exact-board compatibility from other MT55xx platforms. Live observations require an electrically safe, enclosed specimen, an isolated network, a verified single target and explicit authorization. Exploits, authentication bypasses, firmware/partition changes, USB writes and unverified electrical connections are excluded.
+Do not infer exact-board compatibility from other MT55xx platforms. Live observations require an electrically safe, enclosed specimen, an isolated network, a verified single target and a reviewed read-only protocol. Exploits, authentication bypasses, firmware/partition changes, USB writes and unverified electrical connections are excluded.
 
-Public records contain technical evidence and source references. Unique identifiers, private correspondence, device addresses, operator notes and raw firmware remain local. Historical public commits are not private.
+Public records contain technical evidence and source references. Unique identifiers, private correspondence, device addresses, private notes and raw firmware remain local. Historical public commits are not private.
 
 This project is independent of Vizio and its suppliers. No repository license has been selected; consult the applicable license before reusing third-party material.
