@@ -25,7 +25,7 @@ HOME_PATH = re.compile(r"/(?:Users|home)/[^/\s]+/")
 PRIVATE_NETWORKS = tuple(ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"))
 PRIVATE_DIRS = {"local-only", "private", "notes-private", "raw", "firmware", "captures", "logs", "secrets", "vendor-blobs", "flash-dumps"}
 FORBIDDEN_SUFFIXES = {".utv", ".bin", ".img", ".rom", ".dump", ".raw", ".flash", ".emmc", ".zip", ".7z", ".pcap", ".pcapng", ".pem", ".key", ".p12", ".pfx", ".jsonl", ".sqlite", ".db", ".log"}
-TEXT_SCAN_SUFFIXES = {".md", ".txt", ".csv", ".json", ".yaml", ".yml", ".toml", ".ini", ".cfg", ".py", ".ps1", ".sh", ".js", ".ts"}
+TEXT_SCAN_SUFFIXES = {".md", ".txt", ".csv", ".json", ".yaml", ".yml", ".toml", ".ini", ".cfg", ".py", ".ps1", ".sh", ".c", ".h", ".js", ".ts"}
 # A cited firmware version happens to start with a valid private IPv4.
 VERSION_LITERAL = "10.0.31.4-2"
 # Narrowly scoped synthetic fixtures used by offline tests (not real device identifiers).
