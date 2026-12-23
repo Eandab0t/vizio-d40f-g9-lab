@@ -36,6 +36,10 @@ check "GET /"             200 "$(code "$BASE/")"
 check "HEAD /health"      200 "$(curl -s -I -o /dev/null -w '%{http_code}' "$BASE/health")"
 check "POST /health"      404 "$(code -X POST -d x=1 "$BASE/health")"
 check "GET /nope"         404 "$(code "$BASE/nope")"
+check "GET /healthz"      404 "$(code "$BASE/healthz")"
+check "GET /health/info"  404 "$(code "$BASE/health/info")"
+check "GET /health?x=1"   200 "$(code "$BASE/health?x=1")"
+check "HEAD /healthz"     404 "$(curl -s -I -o /dev/null -w '%{http_code}' "$BASE/healthz")"
 check "8 KiB path"        404 "$(code "$BASE/$(printf 'a%.0s' $(seq 8000))")"
 
 body=$(curl -s "$BASE/health")
