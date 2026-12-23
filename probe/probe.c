@@ -276,6 +276,25 @@ static void report(void)
 
 /* ---- single-shot health server ----------------------------------------- */
 
+/* True when the request-target is exactly `path`, optionally followed by a query
+ * string. A plain prefix test made /healthz and /health/info answer 200 too. */
+static int path_is(const char *target, const char *path)
+{
+    size_t n = strlen(path);
+    if (strncmp(target, path, n) != 0)
+        return 0;
+    switch (target[n]) {
+    case ' ':
+    case '\r':
+    case '\n':
+    case '\0':
+    case '?':
+        return 1;
+    default:
+        return 0;
+    }
+}
+
 static void serve(const char *bind_addr, int port)
 {
     int ls, one = 1;
@@ -381,7 +400,7 @@ static void serve(const char *bind_addr, int port)
             else if (strncmp(req, "GET ", 4) == 0)
                 m = req + 4;
 
-            if (strncmp(m, "/health", 7) == 0) {
+            if (path_is(m, "/health")) {
                 status = "200 OK";
                 /* MemAvailable arrived in Linux 3.14; a 3.x-era vendor kernel
                  * may not have it, and -1 is not a memory size. */
@@ -395,7 +414,7 @@ static void serve(const char *bind_addr, int port)
                              up, ncpu, avail);
                 body = is_head ? "" : bodybuf;
                 head_len_override = (int)strlen(bodybuf);
-            } else if (strncmp(m, "/", 1) == 0 && (m[1] == ' ' || m[1] == '\r' || m[1] == '\n' || m[1] == '\0')) {
+            } else if (path_is(m, "/")) {
                 status = "200 OK";
                 snprintf(json, sizeof json, "%s", "{\"probe\":\"ok\",\"endpoints\":[\"/health\"]}");
                 body = is_head ? "" : json;
